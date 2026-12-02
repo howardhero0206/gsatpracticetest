@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>學測複習小考 詳解｜114學測</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E7EBEE; --card:#FDFDFC;
+  --ink:#10202F; --ink-2:#56687A; --ink-3:#7C8B99;
+  --rule:#C6D0D8; --pen:#17457E; --hl:#FFE773; --miss:#A34234;
+  --mono:'IBM Plex Mono',ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace;
+  --read:'Literata',Georgia,'Times New Roman',serif;
+  --han:'PingFang TC','Microsoft JhengHei','Noto Sans TC',system-ui,sans-serif;
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--han);font-size:16px;line-height:1.75}
+:focus-visible{outline:2px solid var(--pen);outline-offset:3px;border-radius:2px}
+
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule)}
+.top-in{max-width:var(--maxw);margin:0 auto;padding:14px 24px 0}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);margin:0 0 4px}
+.title{font-size:23px;font-weight:600;margin:0;line-height:1.3}
+.meta{font-family:var(--mono);font-size:12px;color:var(--ink-2);margin:4px 0 0;letter-spacing:.04em}
+.bar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:12px 0 11px;margin-top:10px;border-top:1px solid var(--rule)}
+.chip{font-family:var(--mono);font-size:12px;letter-spacing:.04em;border:1px solid var(--rule);background:transparent;color:var(--ink-2);padding:5px 10px;border-radius:999px;cursor:pointer;text-decoration:none;transition:border-color .15s,color .15s,background .15s}
+.chip:hover{border-color:var(--pen);color:var(--pen)}
+.chip.solid{margin-left:auto;border-color:var(--ink);color:var(--ink);font-weight:500}
+.chip.solid:hover{background:var(--ink);color:var(--card)}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:28px 24px 96px;display:grid;gap:36px;grid-template-columns:minmax(0,1fr) 288px}
+@media (max-width:1020px){.wrap{grid-template-columns:minmax(0,1fr);gap:44px}}
+
+.sec{margin:0 0 48px;scroll-margin-top:136px}
+.sec-head{display:flex;align-items:baseline;gap:12px;padding-bottom:9px;border-bottom:2px solid var(--ink);flex-wrap:wrap}
+.sec-num{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--ink-3)}
+.sec-label{font-size:18px;font-weight:600;margin:0}
+.sec-score{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin-left:auto}
+.sec-inst{font-size:13.5px;color:var(--ink-2);margin:9px 0 0}
+
+.bank{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin:16px 0 0}
+@media (max-width:760px){.bank{grid-template-columns:repeat(2,1fr)}}
+.bank-i{background:var(--card);padding:8px 10px;font-family:var(--read);font-size:14.5px}
+.bank-i span{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin-right:5px}
+.bank-i.used{background:#F2F5F6;color:var(--ink-3)}
+
+.passage{background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--ink);padding:22px 26px;margin:18px 0 0;font-family:var(--read);font-size:16.5px;line-height:1.95;color:#1a2836}
+.passage p{margin:0 0 1em}
+.passage p:last-child{margin-bottom:0}
+.blank{display:inline-block;min-width:70px;text-align:center;border:0;border-bottom:1.5px solid var(--ink);font-family:var(--mono);font-size:13px;color:var(--pen);cursor:pointer;background:none;padding:0 4px;line-height:1.4}
+.blank:hover{background:rgba(23,69,126,.07)}
+.blank.filled{font-family:var(--read);font-size:16.5px;color:var(--ink);border-bottom-color:transparent;min-width:0}
+.blank sup{font-family:var(--mono);font-size:10px;color:var(--ink-3);margin-right:2px}
+.zhbtn{display:block;margin:0 0 18px;background:var(--card);border:1px solid var(--rule);border-top:0;width:100%;text-align:left;padding:8px 26px;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--pen);cursor:pointer}
+.zhbtn:hover{color:var(--ink)}
+.zhbtn::after{content:' ▾'}
+.zhbtn.on::after{content:' ▴'}
+.zhbox{display:none;background:#F7F9FA;border:1px solid var(--rule);border-top:0;padding:18px 26px;margin:0 0 18px;font-size:15px;line-height:1.95;color:#22323F}
+.zhbox.on{display:block}
+.zhbox p{margin:0 0 .9em}
+.zhbox p:last-child{margin:0}
+
+.q{background:var(--card);border:1px solid var(--rule);margin:14px 0 0;scroll-margin-top:142px}
+.q-top{padding:16px 22px 14px}
+.q-tag{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.q-n{font-family:var(--mono);font-size:13px;font-weight:600}
+.q-kind{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.prompt{font-size:14.5px;line-height:1.85;color:var(--ink-2);margin:0 0 11px;padding-left:11px;border-left:2px solid var(--rule)}
+.stem{font-family:var(--read);font-size:16.5px;line-height:1.85;margin:0 0 13px;color:#1a2836}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:2px 20px}
+@media (max-width:640px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;gap:9px;font-family:var(--read);font-size:15.5px;line-height:1.6;padding:3px 0;color:#243342}
+.opt-k{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);padding-top:2px;flex:none}
+.reveal{display:block;width:100%;text-align:left;margin-top:14px;background:none;border:0;border-top:1px dashed var(--rule);padding:11px 0 0;font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--pen);cursor:pointer}
+.reveal:hover{color:var(--ink)}
+.reveal::after{content:' ▾'}
+.q.open .reveal::after{content:' ▴'}
+.q.open .reveal{color:var(--ink-3)}
+
+.body{display:none;border-top:1px solid var(--rule);background:#F7F9FA;padding:18px 22px 20px}
+.q.open .body{display:block}
+.ans{display:flex;align-items:baseline;gap:10px;margin:0 0 13px;flex-wrap:wrap}
+.ans-k{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--ink-3);flex:none;padding-top:2px}
+.ans-v{font-family:var(--read);font-size:18px;font-weight:600}
+.fills{list-style:none;margin:0 0 13px;padding:0}
+.fill{display:flex;gap:11px;align-items:baseline;padding:7px 0;border-bottom:1px dotted var(--rule)}
+.fill-k{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);flex:none;width:26px}
+.fill-w{font-family:var(--read);font-size:17px;font-weight:600;flex:none}
+.fill-n{font-size:13.5px;color:var(--ink-2);line-height:1.7}
+.zh{font-size:15px;line-height:1.85;margin:0 0 14px;color:#22323F}
+.why{font-size:14.5px;line-height:1.85;margin:0 0 4px;color:#22323F;border-top:1px solid var(--rule);padding-top:12px}
+.lines{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.line{display:flex;gap:11px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:14.5px;line-height:1.75;color:var(--ink-2)}
+.line-k{font-family:var(--mono);font-size:12.5px;flex:none;width:28px;color:var(--ink-3);padding-top:2px}
+.line.right{color:var(--ink)}
+.line.right .line-k{color:var(--ink);font-weight:600}
+.line.right .line-k::after{content:'✓';display:block;font-size:12px;line-height:1.3}
+.line.wrong .line-k{color:var(--miss);opacity:.85}
+.line.wrong .line-k::after{content:'✗';display:block;font-size:12px;line-height:1.3}
+.evid{margin:15px 0 0;font-family:var(--read);font-size:14.5px;line-height:1.8;color:var(--ink-2);padding-left:13px;border-left:2px solid var(--hl)}
+.evid span{font-family:var(--han);font-size:11px;letter-spacing:.14em;color:var(--ink-3);display:block;margin-bottom:3px}
+
+.hl{background-image:linear-gradient(transparent 12%,var(--hl) 12%,var(--hl) 90%,transparent 90%);background-repeat:no-repeat;background-size:0% 100%;transition:background-size .55s cubic-bezier(.2,.75,.3,1);border-radius:1px}
+.hl.on{background-size:100% 100%}
+
+.sample{margin:15px 0 0;border:1px solid var(--rule);border-left:3px solid var(--ink);background:var(--card);padding:16px 20px}
+.sample p:not(.note-h){font-family:var(--read);font-size:15.5px;line-height:1.9;color:#1a2836;margin:0 0 1em}
+.sample p:last-child{margin-bottom:0}
+.bank.wide{grid-template-columns:1fr}
+.bank.wide .bank-i{font-size:15px;line-height:1.7;padding:10px 14px}
+.note{margin:15px 0 0;border:1px solid var(--rule);background:var(--card);padding:13px 16px}
+.note-h{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin:0 0 9px}
+.note-i{margin:0;padding:9px 0 0;border-top:1px dotted var(--rule)}
+.note-i:first-of-type{border-top:0;padding-top:0}
+.term{font-family:var(--read);font-size:16px;font-weight:600}
+.pos{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:0 6px}
+.gloss{font-size:14.5px}
+.ex{font-family:var(--read);font-size:14px;color:var(--ink-2);line-height:1.7;margin:3px 0 0;display:block}
+.ex i{font-family:var(--han);font-style:normal;font-size:13px;color:var(--ink-3);display:block}
+
+.side{position:sticky;top:136px;align-self:start;max-height:calc(100vh - 164px);overflow:auto;padding-right:4px}
+@media (max-width:1020px){.side{position:static;max-height:none;scroll-margin-top:136px}}
+.side-h{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);margin:0 0 3px}
+.side-t{font-size:16px;font-weight:600;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.card-list{margin:0;padding:0;list-style:none}
+.card-item{border-bottom:1px solid var(--rule);padding:11px 0}
+.card-item a{display:block;text-decoration:none;color:inherit}
+.card-item a:hover .term{background:var(--hl)}
+.jump{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);float:right;padding-top:5px}
+.side-note{font-size:12.5px;color:var(--ink-3);line-height:1.7;margin:16px 0 0}
+.foot{max-width:var(--maxw);margin:0 auto;padding:0 24px 48px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink-3)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+@media print{
+  body{background:#fff;font-size:10.5pt}
+  .top,.side,.reveal,.foot,.zhbtn{display:none!important}
+  .wrap{display:block;max-width:none;padding:0}
+  .q .body{display:block!important}
+  .zhbox{display:block!important}
+  .q{break-inside:avoid;border-color:#999;margin-bottom:9pt}
+  .passage{break-inside:avoid}
+  .hl{background-size:100% 100%!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <p class="eyebrow" id="brand"></p>
+    <h1 class="title" id="examTitle"></h1>
+    <p class="meta" id="examMeta"></p>
+    <nav class="bar" id="nav"></nav>
+  </div>
+</header>
+
+<div class="wrap"><main id="main"></main><aside class="side" id="side"></aside></div>
+<p class="foot" id="foot"></p>
+
+<script>
+/* ==========================================================================
+   ①  題目與詳解全部寫在下面的 EXAM 物件裡。要改題、加題、修字，只動這裡。
+
+   section（大題）：{ id, label, score, instruction, bank?, groups: [...] }
+   group（同一篇文章的題組）：{ passage?, zh?, questions: [...] }
+       passage 裡寫 __7__ 就會變成可點的空格，數字對應題號。
+       zh 是全文中譯，會做成可展開的按鈕。
+
+   question 依題型三選一：
+     選擇題   { n, kind, stem, options:{A..D}, answer:"B", translation, explain:{A..D}, evidence?, notes? }
+     單一填答 { n, kind, stem, answerText:"prejudice", why, notes? }
+     多格填答 { n, kind, prompt, stem, answers:[{k:"①", w:"字", note:"說明"}], notes? }
+   ========================================================================== */
+const EXAM = {
+  brand: "學測複習小考",
+  title: "學測複習小考 詳解｜114學測",
+  meta: "Instructor: Howard Chang　·　範圍：114學測",
+  footer: "115-1 KGHS 114 學測小考",
+  sections: [
+  {
+    id:"voc", label:"一、詞彙題",
+    groups:[{
+      questions:[
+        { n:1, kind:"名詞（擦身而過）",
+          stem:"After a close __________ with death in a car accident last year, Kevin learned to treasure every moment with his family.",
+          options:{A:"crash 碰撞、墜毀",B:"strike 罷工、打擊；（災害）襲擊",C:"brush 擦過、短暫接觸；刷子",D:"match 比賽；火柴；相配"}, answer:"C",
+          translation:"去年在一場車禍中與死神擦身而過之後，Kevin 學會了珍惜與家人相處的每一刻。",
+          explain:{C:"✔ a close brush with death 是固定說法，意思是「與死神擦身而過、死裡逃生」。brush 原義是「輕輕擦過」，引申為「短暫而危險的接觸」。語意上 learned to treasure every moment with his family（學會珍惜與家人的每一刻）正是劫後餘生的典型反應。",A:"✘ crash 雖然與車禍有關（a car crash），但 a close crash with death 不是搭配；而且題幹已經有 a car accident，空格要填的是「與死亡的接觸」而不是再講一次撞擊。",B:"✘ strike 是「罷工、打擊」；a close strike with death 不成立，而且 strike 當「襲擊」時主詞通常是災害或疾病（Disaster struck.）。",D:"✘ match 是「比賽、火柴」；a close match 確實是「勢均力敵的比賽」，但它不能接 with death 表示瀕死經驗，這是本題最容易被 close 這個字誤導的選項。"},
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) crash ← 綜合測驗第 16 題 (A)；(B) strike ← 綜合測驗第 16 題 (D)；(C) brush ← 詞彙題第 5 題 (B)；(D) match ← 綜合測驗第 17 題 (C) do not match。本題把學測第 16 題的兩個選項與第 5 題的 brush 重新組合，考的是 brush 另一個搭配。"},{term:"a close brush with", pos:"片語", gloss:"與…擦身而過（a close brush with death／with disaster／with the law 差點觸法）。n. brush 刷子、短暫接觸；v. brush 刷、輕擦（brush up on sth 重溫、複習）。同義：a narrow escape 死裡逃生／a close call／a close shave 千鈞一髮。", ex:"After a close brush with bankruptcy, the firm changed its strategy.", exZh:"在差點破產之後，這家公司改變了策略。"},{term:"treasure", pos:"v. / n.", gloss:"v. 珍惜（treasure every moment／treasure the memory）；n. 寶藏。同義：cherish／value／hold sth dear。相關：close 在此是「接近的、驚險的」（a close call 千鈞一髮）而不是「關閉」。"}]},
+
+        { n:2, kind:"動詞（耗盡）",
+          stem:"Long hours at her part-time job have completely __________ Amy's energy, which explains why she keeps falling asleep in class.",
+          options:{A:"drained 耗盡、抽乾",B:"furthered 促進、推動（事業、目標）",C:"trimmed 修剪；削減",D:"recovered 恢復、取回"}, answer:"A",
+          translation:"長時間的打工把 Amy 的精力完全耗盡了，這就說明了為什麼她在課堂上一直打瞌睡。",
+          explain:{A:"✔ 受詞是 Amy's energy（Amy 的精力），而關係子句 which explains why she keeps falling asleep in class（這說明了她為何在課堂上一直打瞌睡）說明精力被抽乾了。drain 正是「耗盡、抽乾」，drain one's energy 是固定搭配。",D:"✘ recovered 是「恢復、取回」，方向正好相反：若精力恢復了，就不會在課堂上打瞌睡。這是本題最主要的反向陷阱。",B:"✘ furthered 是「促進、推動」，受詞是事業、目標或利益（further one's career）；精力不是被推動的對象，而且語氣是正面的。",C:"✘ trimmed 是「修剪、削減」，受詞是頭髮、樹枝或預算（trim the budget）；精力不是用剪的，而且 completely trimmed 的程度副詞搭配也不自然。"},
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) drained ← 詞彙題第 3 題 (C) draining；(B) furthered ← 綜合測驗第 15 題 (C) further；(C) trimmed ← 詞彙題第 3 題 (B) trimming；(D) recovered ← 綜合測驗第 13 題 (C) recover。四個選項全部出自學測，而且 (A)(C) 來自同一題（學測第 3 題），只是改成過去分詞形式。"},{term:"drain", pos:"v. / n.", gloss:"① 耗盡（drain one's energy／drain resources）② 排水、流乾（drain the pasta）；n. 排水管、消耗（a drain on resources／go down the drain 付諸流水）。adj. draining 令人精疲力竭的。學測第 3 題考的是 draining 當「（記憶）變模糊」的誘答，本題則考它的本義。", ex:"Caring for two toddlers drained her completely.", exZh:"照顧兩個幼兒把她完全累垮了。"},{term:"which 引導非限定子句", pos:"句型", gloss:"…have drained Amy's energy, which explains why she keeps falling asleep.（…耗盡了她的精力，這就說明了她為何一直打瞌睡。）這裡的 which 以「前面整件事」為先行詞，所以動詞用單數 explains。注意逗號之後不可用 that。", ex:"He missed the deadline, which cost him the contract.", exZh:"他錯過了截止日，這讓他失去了那份合約。"}]},
+
+        { n:3, kind:"形容詞（熟悉）",
+          stem:"The guide, who grew up in the old town, has a(n) __________ knowledge of its narrow streets.",
+          options:{A:"casual 隨意的、非正式的；偶然的",B:"excessive 過度的、過量的",C:"remote 遙遠的、偏僻的；（可能性）微小的",D:"intimate 親密的；（知識）深入詳盡的"}, answer:"D",
+          translation:"這位在老城區長大的導遊，對它那些狹窄的街道瞭若指掌。",
+          explain:{D:"✔ 關係子句 who grew up in the old town（在老城區長大）說明他對這裡非常熟悉。intimate 除了「親密的」之外，與 knowledge 搭配時正是「深入詳盡的、瞭若指掌的」，an intimate knowledge of sth 是固定搭配。",A:"✘ casual 是「隨意的、非正式的」；casual knowledge 會變成「只是隨便知道一點」，與「在這裡長大」的深厚背景完全矛盾。這是本題最主要的反向陷阱。",B:"✘ excessive 是「過度的」，用於數量或程度（excessive drinking）；知識不會「過多」到需要被批評，搭配也不自然。",C:"✘ remote 是「遙遠的、偏僻的」；remote knowledge 不是標準搭配，而且「遙遠」與在當地長大的親身經驗相反。"},
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) casual ← 詞彙題第 6 題 (A)；(B) excessive ← 詞彙題第 4 題 (A)（閱讀測驗第 43-46 題組內文也用過 indulge in excessive drinking）；(C) remote ← 詞彙題第 6 題 (C)；(D) intimate ← 綜合測驗第 11-15 題組內文 intimate table conversations。三個誘答直接取自學測詞彙題，正解則取自綜合測驗的文章內文。"},{term:"an intimate knowledge of", pos:"片語", gloss:"對…瞭若指掌（an intimate knowledge of the city／an intimate understanding of sth）。adj. intimate 親密的（an intimate friend）、私密的（intimate details）、深入的（此義）。n. intimacy 親密。注意這個字在閱讀中出現時要先判斷是「親密」還是「深入詳盡」。", ex:"Years at sea gave him an intimate knowledge of the coastline.", exZh:"多年的航海生涯讓他對這段海岸線瞭若指掌。"},{term:"a(n) 的提示", pos:"解題技巧", gloss:"題幹寫 a(n) 表示出題者不想用冠詞洩漏答案的字首是子音還是母音。看到 a(n) 就不能用冠詞刷選項，必須完全靠語意判斷。本卷第 12、39 題也用了同樣的寫法。"}]},
+
+        { n:4, kind:"名詞（方式）",
+          stem:"Customer complaints should be answered in a timely __________, since delays often turn small problems into angry online reviews.",
+          options:{A:"measure 措施；程度；測量",B:"fashion 方式、樣子；流行、時尚",C:"course 課程；過程；路線",D:"brand 品牌；烙印"}, answer:"B",
+          translation:"客訴應該及時回覆，因為拖延常常會把小問題變成憤怒的網路負評。",
+          explain:{B:"✔ in a timely fashion 是固定說法，意思是「及時地」。fashion 在此不是「流行」而是「方式、樣子」（＝manner／way）。語意上 since delays often turn small problems into angry online reviews（因為拖延常把小問題變成負評）正是在強調要快。",A:"✘ measure 是「措施、程度」；in a timely measure 不是搭配。注意 in large measure（在很大程度上）是另一個固定片語，但意思完全不同。",C:"✘ course 是「課程、過程」；in a timely course 不成立。相關的固定片語是 in due course（在適當的時候），與 timely 併用會語意重複。",D:"✘ brand 是「品牌」；in a timely brand 完全不成立，是四個選項中最容易排除的。"},
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) measure ← 綜合測驗第 19 題 (B) preventive measures；(B) fashion ← 詞彙題第 2 題 (B)；(C) course ← 綜合測驗第 11-15 題組內文 Over the course of the morning；(D) brand ← 詞彙題第 2 題 (C)。(B)(D) 同樣出自學測詞彙題第 2 題，本題考的是 fashion 的另一個意思。"},{term:"in a timely fashion", pos:"片語", gloss:"及時地（respond in a timely fashion／in a timely manner）。fashion 在此是「方式」：in this fashion 以這種方式／after a fashion 勉強算是。adj. timely 及時的（timely help／a timely reminder）。同義：promptly／without delay。", ex:"Please submit the report in a timely fashion.", exZh:"請及時提交報告。"},{term:"turn A into B", pos:"片語", gloss:"把 A 變成 B（turn small problems into angry reviews）。相關：delays 拖延（v. delay）／complaint 抱怨、客訴（v. complain about sth）／online reviews 網路評價。注意 since 在此是連接詞「因為」而不是「自從」。", ex:"One bad review can turn a quiet week into a crisis.", exZh:"一則負評就可能把平靜的一週變成一場危機。"}]},
+
+        { n:5, kind:"動詞（標繪）",
+          stem:"Before the voyage, the captain carefully __________ the safest route on the map so that the ship could avoid the rocks near the island.",
+          options:{A:"sounded 聽起來；測量（水深）",B:"hatched 孵化；策劃（陰謀）",C:"plotted 標繪（路線、位置）；密謀",D:"aired 播出；晾乾；公開表達"}, answer:"C",
+          translation:"在航行之前，船長在地圖上仔細標繪出最安全的航線，好讓船隻能避開島嶼附近的礁石。",
+          explain:{C:"✔ 受詞是 the safest route（最安全的航線）、地點是 on the map（在地圖上），而目的是 avoid the rocks near the island（避開礁石）。plot 當動詞正是「在圖上標繪出（路線或位置）」，plot a route/course on a map 是航海與製圖的標準用語。",A:"✘ sounded 當「測量水深」時受詞是水域而不是航線（sound the depth of the channel）；而且它無法搭配 on the map。",B:"✘ hatched 是「孵化」或「策劃（陰謀）」（hatch a plot／hatch a scheme）；雖然 plot 也有「陰謀」之義，但 hatch 的受詞是陰謀本身而不是地圖上的航線。",D:"✘ aired 是「播出、公開表達」（air a program／air one's views）；航線不是被播出或公開發表的內容。"},
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) sounded ← 文意選填第 21-30 題組內文 excellent sound（名詞）；(B) hatched ← 詞彙題第 8 題 (B)；(C) plotted ← 詞彙題第 5 題 (D) plot；(D) aired ← 文意選填第 21-30 題組內文 filled the air（名詞）。正解把學測第 5 題的名詞 plot 轉成動詞用法，是本卷最典型的「同字不同詞性」設計。"},{term:"plot", pos:"v. / n.", gloss:"v. ① 標繪（plot a route／plot the data on a graph）② 密謀（plot to overthrow the government）／n. ① 情節（the plot of the novel）② 陰謀 ③ 一小塊土地（a vegetable plot）。學測第 5 題把 plot 當名詞「情節」放在誘答，本題則考動詞「標繪」。", ex:"She plotted the storm's path on a weather map.", exZh:"她在氣象圖上標繪出暴風的路徑。"},{term:"so that + 子句（目的）", pos:"句型", gloss:"以便、好讓（so that the ship could avoid the rocks）。表目的時常搭配 can／could／may／will。對照 so…that（如此…以致於），中間要插形容詞或副詞。相關：voyage 航行／route 路線／rocks 礁石。"}]},
+
+        { n:6, kind:"副詞（一夕之間）",
+          stem:"Thanks to a single viral video, the street singer rose to fame __________; only a day earlier, hardly anyone had known her name.",
+          options:{A:"overnight 一夕之間、一夜成名地",B:"gradually 逐漸地",C:"steadily 穩定地、持續地",D:"alike 同樣地；兩者皆"}, answer:"A",
+          translation:"多虧了一支爆紅的影片，這位街頭歌手一夕之間成名；就在一天之前，幾乎沒有人知道她的名字。",
+          explain:{A:"✔ 決定性線索是分號後面的 only a day earlier, hardly anyone had known her name（就在一天前幾乎沒人知道她的名字），這個時間對比說明成名快得驚人。overnight 正是「一夕之間」，rise to fame overnight 是固定說法。",B:"✘ gradually 是「逐漸地」，方向正好相反：如果是慢慢累積，就不會前一天還沒沒無聞。這是本題最主要的反向陷阱。",C:"✘ steadily 是「穩定地、持續地」，同樣強調長時間的累積，與 a single viral video（單單一支影片）造成的突發效果矛盾。",D:"✘ alike 是「同樣地、兩者皆」，用於比較兩方（children and adults alike），不能修飾成名的速度。"},
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) overnight ← 篇章結構第 31-34 題組選項 (D) overnight lodging；(B) gradually ← 篇章結構第 31-34 題組內文 gradually brightening the lights；(D) alike ← 混合題第 47-50 題組 Cathy 的留言 children and adults alike。(C) steadily 是本卷新增的誘答，學測中未出現。"},{term:"overnight", pos:"adv. / adj.", gloss:"adv. 一夕之間、一夜之間（rise to fame overnight／stay overnight 過夜）／adj. 一夜的、突然的（an overnight success 一夕成名的人／overnight lodging 過夜住宿）。學測篇章結構用的是形容詞的 overnight lodging，本題考的是副詞用法。", ex:"The app became an overnight sensation.", exZh:"這個應用程式一夕之間爆紅。"},{term:"viral / go viral", pos:"adj.", gloss:"viral 病毒式的、爆紅的（a viral video／go viral 爆紅）。n. virus 病毒。相關：rise to fame 成名／Thanks to 多虧了（介系詞片語，正負面都可用，但多用於正面）／hardly anyone 幾乎沒有人（hardly 本身帶否定，不與 not 連用）。", ex:"The clip went viral within hours.", exZh:"這段影片幾小時內就爆紅了。"}]},
+
+        { n:7, kind:"名詞（關聯）",
+          stem:"The judge reminded the jury that the suspect's family background had no __________ on whether he was guilty of the crime.",
+          options:{A:"emphasis 強調、重視（搭配 on）",B:"focus 焦點、重點（搭配 on）",C:"monopoly 壟斷、專賣（搭配 on/of）",D:"bearing 關聯、影響（搭配 on）"}, answer:"D",
+          translation:"法官提醒陪審團，嫌犯的家庭背景與他是否犯下這項罪行無關。",
+          explain:{D:"✔ have no bearing on sth 是固定說法，意思是「與…無關、對…沒有影響」。語意上法官提醒陪審團不要把 family background（家庭背景）與 whether he was guilty（是否有罪）混為一談，正是在切割兩者的關聯。",A:"✘ emphasis 的搭配雖然也是 on（place emphasis on sth），但 have no emphasis on 不是慣用說法，而且語意是「不強調」而非「無關聯」，兩者程度不同。這是本題最需要留意的誘答，因為介系詞相同。",B:"✘ focus 的搭配同樣是 on，但 have no focus on 語意是「沒有把焦點放在上面」，描述的是注意力的分配而不是因果上的關聯。",C:"✘ monopoly 是「壟斷」（a monopoly on the market）；家庭背景不會壟斷有罪與否，語意完全不通。"},
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) emphasis ← 混合題第 47-50 題組內文 put emphasis on displaying；(B) focus ← 混合題內文 focus on conservation and education；(C) monopoly ← 閱讀測驗第 43-46 題組內文 a state monopoly（也是第 45 題 (D) 的答案）；(D) bearing ← 文意選填第 21-30 題組單字庫 (B) bearing。四個選項的介系詞都是 on，所以完全靠語意判斷。"},{term:"have no bearing on", pos:"片語", gloss:"與…無關、對…沒有影響（have no bearing on the decision／have a direct bearing on sth 與…直接相關）。n. bearing 關聯、方位、舉止（lose one's bearings 迷失方向／a dignified bearing 有尊嚴的舉止）。注意學測把 bearing 放在文意選填的單字庫裡當誘答，本題則考它最常考的搭配。", ex:"His age has no bearing on his ability to do the job.", exZh:"他的年齡與他能否勝任這份工作無關。"},{term:"be guilty of", pos:"片語", gloss:"犯了…罪、有…的過錯（be guilty of the crime／be guilty of negligence）。n. guilt 罪責、罪惡感；反義 be innocent of sth 無辜。相關：jury 陪審團／suspect 嫌犯（v. 懷疑，重音位置不同）／remind sb that… 提醒某人。"}]},
+
+        { n:8, kind:"動詞（忍受）",
+          stem:"The war film was so bloody that many viewers could not __________ it and walked out halfway through.",
+          options:{A:"evoke 喚起（情感、記憶）",B:"stomach 忍受、嚥得下（n. 胃）",C:"retain 保留、留住",D:"possess 擁有、持有"}, answer:"B",
+          translation:"這部戰爭片血腥到許多觀眾都看不下去，看到一半就走出場了。",
+          explain:{B:"✔ so bloody that…（血腥到…）加上 and walked out halfway through（看到一半就走了）說明觀眾受不了。stomach 當動詞正是「忍受、嚥得下」，常用於否定（can't stomach sth），而且它由名詞「胃」引申而來，與 bloody（血腥）的生理不適感呼應。",A:"✘ evoke 是「喚起（情感、記憶）」，主詞通常是作品、音樂或氣味（The film evoked painful memories.）；本句主詞是觀眾，而且喚起回憶不會讓人中途離場。",C:"✘ retain 是「保留、留住」，受詞是資訊、水分或權利（retain information）；觀眾不是「保留」這部電影。",D:"✘ possess 是「擁有」，受詞是財物或能力；觀眾無法「擁有」一部在戲院播放的電影，而且擁有與離場沒有因果關係。"},
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) evoke ← 閱讀測驗第 39-42 題組內文 the residual fear and anxiety they evoke；(B) stomach ← 綜合測驗第 16-20 題組內文 sick to your stomach（名詞）；(C) retain ← 文意選填第 21-30 題組單字庫 (D) retained；(D) possess ← 詞彙題第 8 題 (C) possessed。正解把學測綜合測驗的名詞 stomach 轉成動詞，與本卷第 5 題是同一種「詞性轉換」的設計。"},{term:"stomach", pos:"v. / n.", gloss:"v. 忍受、嚥得下（can't stomach the violence／can't stomach his attitude；多用於否定）／n. 胃（a sick stomach／on an empty stomach 空腹）。同義（忍受）：tolerate／put up with／bear／endure。學測綜合測驗用的是 sick to your stomach（想吐）這個名詞片語。", ex:"I can't stomach films that glorify war.", exZh:"我受不了美化戰爭的電影。"},{term:"halfway through", pos:"片語", gloss:"（進行到）一半時（walked out halfway through／halfway through the meeting）。相關：meet sb halfway 各讓一步／be halfway there 完成一半。相關：bloody 血腥的／walk out 離席、罷工／so…that 如此…以致於。", ex:"She fell asleep halfway through the second act.", exZh:"她在第二幕進行到一半時睡著了。"}]},
+
+        { n:9, kind:"形容詞（無氣泡）",
+          stem:"The waiter asked whether we preferred sparkling water or __________ water to go with our meal.",
+          options:{A:"common 常見的、普通的",B:"still 無氣泡的（水）；靜止的",C:"liquid 液體的",D:"bare 光禿的、赤裸的；僅僅的"}, answer:"B",
+          translation:"服務生問我們佐餐想喝氣泡水還是無氣泡的水。",
+          explain:{B:"✔ 決定性線索是 sparkling water（氣泡水）這個對照項。在餐飲用語中，氣泡水的相對詞就是 still water（無氣泡的水），still 在此是形容詞「不起泡的、靜止的」。sparkling or still 是點餐時最標準的二選一。",A:"✘ common 是「常見的、普通的」；common water 不是飲用水的分類用語，而且它與 sparkling 不構成對照。",C:"✘ liquid 是「液體的」；水本來就是液體，liquid water 是多餘的描述（只有在與冰、水蒸氣對照的科學語境才會這樣說），無法回答服務生的二選一。",D:"✘ bare 是「光禿的、赤裸的」；bare water 完全不成立，是四個選項中最容易排除的。"},
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) common ← 篇章結構第 31-34 題組內文 common facilities；(B) still ← 綜合測驗第 15 題 (A)；(C) liquid ← 閱讀測驗第 43-46 題組內文 The liquid was originally a grape alcohol；(D) bare ← 篇章結構第 31-34 題組內文 the traditional bare pod-sized style。正解取自學測綜合測驗第 15 題的誘答 still（當時考的是副詞「仍然」），本題改考形容詞「無氣泡的」。"},{term:"still", pos:"adj. / adv. / n.", gloss:"adj. ① 無氣泡的（still water；反義 sparkling／carbonated 有氣泡的）② 靜止的、不動的（sit still 坐著別動／a still lake）／adv. 仍然（He is still waiting.）／n. 劇照。學測第 15 題考的是副詞用法，本題考形容詞，同一個字兩種考法值得並看。", ex:"Would you like sparkling or still?", exZh:"您要氣泡水還是無氣泡的水？"},{term:"go with", pos:"片語動詞", gloss:"① 佐（餐）、與…相配（water to go with our meal／This wine goes well with fish.）② 選擇、採用（Let's go with plan B.）③ 與…同行。相關：sparkling 有氣泡的、閃亮的／prefer A or B 偏好（prefer A to B 才是標準比較用法）。", ex:"What wine goes with lamb?", exZh:"羊肉配什麼酒？"}]},
+
+        { n:10, kind:"名詞（最後手段）",
+          stem:"Not until medicine and physical therapy have both failed will most doctors consider surgery, which they see as a last __________.",
+          options:{A:"resort 手段、辦法；度假勝地",B:"spectacle 奇觀、場面",C:"haunt 常去的地方（n.）；縈繞（v.）",D:"cue 暗示、提示；（戲劇）提詞"}, answer:"A",
+          translation:"除非藥物和物理治療都失敗了，大多數醫生才會考慮開刀，他們把開刀視為最後的手段。",
+          explain:{A:"✔ a last resort 是固定說法，意思是「最後的手段、不得已的辦法」。語意上 Not until medicine and physical therapy have both failed（直到藥物與物理治療都失敗之後）說明開刀是排在最後才考慮的選項，完全吻合。",B:"✘ spectacle 是「奇觀、場面」（a fear spectacle／make a spectacle of oneself 出洋相）；手術不是供人觀賞的場面。",C:"✘ haunt 當名詞是「常去的地方」（a favorite haunt）；a last haunt 不是搭配，而且醫生不會把手術當成常去的地方。",D:"✘ cue 是「暗示、提示」（take one's cue from sb 照某人的樣子做）；a last cue 不是慣用語，而且提示與治療順序無關。"},
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) resort ← 篇章結構第 31-34 題組內文 resort islands like Bali（名詞「度假勝地」，與本題的「手段」是不同意思）；(B) spectacle ← 閱讀測驗第 39-42 題組內文 a good fear spectacle；(C) haunt ← 混合題第 47-50 題組 Eddie 的留言 keeps haunting me（動詞）；(D) cue ← 綜合測驗第 17 題 (D) are rarely cued（動詞）。四個選項都出自學測，但 (A)(C)(D) 在學測裡的詞性或意思都與本題不同。"},{term:"a last resort", pos:"片語", gloss:"最後的手段、不得已的辦法（surgery as a last resort／as a last resort, we could walk）。n. resort ① 手段（have resort to sth 訴諸）② 度假勝地（a ski resort）；v. resort to sth 訴諸、不得已採用（resort to violence）。學測用的是「度假勝地」那個意思，本題考的是「手段」。", ex:"Antibiotics should be a last resort, not a first choice.", exZh:"抗生素應該是最後手段，而不是第一選擇。"},{term:"Not until…助動詞倒裝", pos:"句型", gloss:"Not until medicine and physical therapy have both failed will most doctors consider surgery.（直到藥物與物理治療都失敗，大多數醫生才會考慮開刀。）否定詞組 Not until 置於句首時，主要子句要倒裝（will most doctors consider），而 until 引導的子句本身不倒裝。另一種寫法是 It is not until…that…。", ex:"Not until the rain stopped did we set off.", exZh:"直到雨停了，我們才出發。"}]},
+
+        { n:11, kind:"動詞（從容應答）",
+          stem:"At the press conference, the new coach calmly __________ questions from reporters for nearly an hour without once checking his notes.",
+          options:{A:"voiced 說出、表達（意見）",B:"raised 提出（問題）；舉起；養育",C:"lodged 提出（正式申訴）；投宿",D:"fielded 從容應答（提問）；接（球）"}, answer:"D",
+          translation:"在記者會上，這位新教練從容地回答了記者將近一個小時的提問，期間一次也沒有看他的小抄。",
+          explain:{D:"✔ 關鍵是方向：questions from reporters（來自記者的提問）說明問題是別人提出的，而教練是「接招」的一方。field questions 正是「從容應答提問」，原義是棒球的「接球」，引申為一題一題接下來回答。語意上 calmly（從容地）與 without once checking his notes（一次都沒看小抄）更確認了他應付自如。",A:"✘ voiced 是「說出、表達（意見）」（voice one's concerns）；教練表達的不是「來自記者的問題」，方向顛倒。",B:"✘ raised 是「提出問題」，但提出問題的人是記者而不是教練；若用 raised，questions from reporters 這個來源說明就自相矛盾。這是本題最主要的方向陷阱。",C:"✘ lodged 是「提出（正式申訴）」（lodge a complaint／lodge an appeal），受詞限於申訴、抗議這類正式文件，而且提出者同樣應該是記者。"},
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) voiced ← 文意選填第 21-30 題組內文 the cathedral's voice（名詞）；(B) raised ← 篇章結構第 31-34 題組選項 (A) 附近內文 raises the sleeping guests；(C) lodged ← 篇章結構第 31-34 題組選項 (D) overnight lodging（名詞）；(D) fielded ← 閱讀測驗第 39 題 What field of study（名詞）。四個選項在學測中全是名詞或不同意思，本題把它們全部改考動詞，是整份考卷詞性轉換最集中的一題。"},{term:"field questions", pos:"片語", gloss:"從容應答（一連串提問）（field questions from reporters／field calls）。n. field 田野、領域（a field of study 研究領域，正是學測第 39 題的用法）；v. field 接（球）、派出（field a team）。同義：handle／deal with／take questions。", ex:"The spokesperson fielded questions for half an hour.", exZh:"發言人應答提問長達半小時。"},{term:"提出問題的四種說法", pos:"整理", gloss:"raise a question 提出問題（提問者）／pose a question 提出（較正式）／field a question 回答提問（被問者）／address a question 處理、回應問題。本題的關鍵就是分辨「誰提問、誰回答」，看到 questions from reporters 就知道主詞是回答的一方。"}]},
+
+        { n:12, kind:"形容詞（茫然）",
+          stem:"Ben had no idea what the teacher was talking about, so when she called on him, he gave her a(n) __________ look.",
+          options:{A:"stubborn 固執的、頑強的",B:"furious 暴怒的",C:"vacant 茫然的、空洞的；空的",D:"offensive 冒犯的、無禮的；攻勢的"}, answer:"C",
+          translation:"Ben 完全不知道老師在講什麼，所以當老師點他回答時，他給了她一個茫然的眼神。",
+          explain:{C:"✔ 決定性線索是 Ben had no idea what the teacher was talking about（完全不知道老師在講什麼）。a vacant look 正是「茫然、空洞的眼神」，vacant 的本義是「空的」，用在表情上就是「腦袋一片空白」。",A:"✘ stubborn 是「固執的」，描述的是不肯讓步的態度；但 Ben 的問題是聽不懂而不是不服氣。",B:"✘ furious 是「暴怒的」；被點名回答不會讓人憤怒，而且題幹沒有任何生氣的線索。",D:"✘ offensive 是「冒犯的」；Ben 只是不知所措，並沒有要冒犯老師的意思，這個選項把「茫然」誤讀成「挑釁」。"},
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) stubborn ← 詞彙題第 4 題 (D)；(B) furious ← 詞彙題第 4 題 (B)；(C) vacant ← 詞彙題第 6 題 (D)；(D) offensive ← 詞彙題第 4 題 (C)（也是該題的答案）。本題四個選項全部取自學測詞彙題第 4、6 兩題，是整份考卷與學測重疊度最高的一題。"},{term:"vacant", pos:"adj.", gloss:"① 茫然的、空洞的（a vacant look／a vacant stare／a vacant expression）② 空的、無人使用的（a vacant seat／a vacant house／the vacant position 出缺的職位）。n. vacancy 空缺、空房（No vacancy 客滿）。學測第 6 題考的是「空屋」那個意思（Left vacant for years），本題考的是表情。", ex:"He stared at the question with a vacant look.", exZh:"他一臉茫然地盯著那道題目。"},{term:"call on sb", pos:"片語動詞", gloss:"① 點名（學生）回答（when she called on him）② 拜訪（call on a client）③ 呼籲（call on sb to do sth）。對照 call sb names 辱罵某人／call off 取消／call for 需要、要求。相關：have no idea 完全不知道／a look 一個眼神、表情（give sb a look）。"}]},
+
+        { n:13, kind:"名詞（疑慮）",
+          stem:"Although most committee members supported the new dress code, a few had serious __________ about it and refused to vote in favor.",
+          options:{A:"reservations 疑慮、保留（複數）；預約",B:"assumptions 假設、臆測",C:"inclinations 傾向、意願",D:"observations 觀察、評論"}, answer:"A",
+          translation:"雖然大多數委員支持新的服裝規定，少數幾位對它有嚴重的疑慮，並拒絕投贊成票。",
+          explain:{A:"✔ 兩個線索鎖定答案：Although most committee members supported（雖然多數委員支持）的轉折，加上 and refused to vote in favor（並拒絕投贊成票），說明這幾位心裡有不以為然之處。have reservations about sth 正是「對…有疑慮、有所保留」，而且用複數。",B:"✘ assumptions 是「假設、臆測」；have assumptions about sth 的語意是「對某事有先入為主的看法」，它本身不帶反對的意味，無法解釋為什麼拒絕投贊成票。這是本題最需要留意的誘答。",C:"✘ inclinations 是「傾向、意願」；have inclinations about 不是標準搭配（要說 have an inclination to V 或 toward sth），而且「傾向」沒有指出是贊成還是反對。",D:"✘ observations 是「觀察、評論」；對服裝規定有觀察心得不等於反對它，與 refused to vote in favor 的因果接不上。"},
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) reservations ← 閱讀測驗第 40 題 (A) Making inquiries without reservation（也見於篇章結構內文 making a reservation）；(B) assumptions ← 閱讀測驗第 43 題 (C) the assumption that Russians are born drinkers；(C) inclinations ← 閱讀測驗第 43-46 題組內文 Russians' inclination toward alcohol；(D) observations ← 閱讀測驗第 40 題 (B) Gaining knowledge through observation。四個選項全部出自學測的閱讀測驗，而 (A)(D) 來自同一題。"},{term:"have reservations about", pos:"片語", gloss:"對…有疑慮、有所保留（have serious reservations about the plan；用複數）。n. reservation ① 疑慮、保留（without reservation 毫無保留地，正是學測第 40 題的用法）② 預約（make a reservation）③ 保留區。v. reserve 保留、預訂。", ex:"The board expressed reservations about the timeline.", exZh:"董事會對這個時程表示疑慮。"},{term:"vote in favor / against", pos:"片語", gloss:"投贊成票／投反對票（refused to vote in favor／vote against the proposal）。相關：in favor of sth 贊成（反義 opposed to）／be in sb's favor 對某人有利。相關：committee 委員會（集體名詞）／dress code 服裝規定。", ex:"Seven members voted in favor and two against.", exZh:"七位成員投贊成票，兩位反對。"}]},
+
+        { n:14, kind:"動詞（比…活得久）",
+          stem:"Grandpa __________ his wife by twelve years and visited her grave every Sunday until he died.",
+          options:{A:"mourned 哀悼、為…悲傷",B:"outweighed 重要性勝過、比…更有分量",C:"survived 比…活得久；倖存",D:"proceeded 繼續進行、前往"}, answer:"C",
+          translation:"爺爺比奶奶多活了十二年，而且每個星期天都去掃她的墓，直到他自己過世為止。",
+          explain:{C:"✔ 決定性線索是 by twelve years（多了十二年）這個差距的表達，以及 until he died（直到他自己去世）。survive sb by + 一段時間 正是「比某人多活多久」的固定用法，而且 visited her grave every Sunday（每週去掃墓）也確認了奶奶先走、爺爺還在世。",A:"✘ mourned 是「哀悼」，語意雖然與掃墓吻合，但它無法搭配 by twelve years 這個時間差；哀悼要說 mourn for twelve years（哀悼了十二年），介系詞不同。這是本題最需要留意的誘答。",B:"✘ outweighed 是「重要性勝過」，用於比較分量或利弊（The benefits outweigh the risks.）；它不能用來比較兩個人的壽命長短。",D:"✘ proceeded 是「繼續進行、前往」，不及物或接 to V／with sth；寫成 proceeded his wife 文法不成立。"},
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) mourned ← 文意選填第 21-30 題組內文 in times of celebration and of mourning；(B) outweighed ← 混合題第 47-50 題組內文 the cost of confining animals outweighs the benefits；(C) survived ← 文意選填第 21-30 題組單字庫 (F) survived（也是第 24 題的答案）；(D) proceeded ← 閱讀測驗第 35-38 題組內文 proceed with caution。正解在學測裡考的是「（鐘）倖存於法國大革命」，本題改考「比某人多活幾年」。"},{term:"survive sb by + 時間", pos:"句型", gloss:"比某人多活（多久）（survived his wife by twelve years）。v. survive ① 倖存、挺過（survive the war／survive the French Revolution，正是學測第 24 題的用法）② 比…活得久。n. survival 生存；n. survivor 倖存者。注意 survive 是及物動詞，不加 from（不說 survive from the accident）。", ex:"She survived her husband by nearly thirty years.", exZh:"她比她丈夫多活了將近三十年。"},{term:"by + 差距", pos:"句型", gloss:"by twelve years（多了十二年）。介系詞 by 用來表示「增減或差距的幅度」：win by two goals／miss the train by five minutes／rise by three percent。這個用法在數據與比較的敘述中很常見，也是寫作時容易漏掉的細節。相關：grave 墳墓（visit sb's grave 掃墓）。"}]},
+
+        { n:15, kind:"副詞（粗暴地）",
+          stem:"The security guard lost his job after a video showed him treating an elderly customer __________ and pushing her out of the store.",
+          options:{A:"verbally 言語上地、口頭上地",B:"roughly 粗暴地；大約",C:"legitimately 合法地、正當地",D:"unconsciously 無意識地、不自覺地"}, answer:"B",
+          translation:"這名警衛在一段影片顯示他粗暴對待一位年長顧客、還把她推出店外之後，丟了工作。",
+          explain:{B:"✔ 決定性線索是並列的 and pushing her out of the store（還把她推出店外），這是肢體上的粗暴行為，而結果是 lost his job（丟了工作）。roughly 正是「粗暴地」，treat sb roughly 是固定搭配。",A:"✘ verbally 是「言語上地」；但題幹描述的 pushing her out of the store 是動手而不是動口，若只是言語不當，與「推人」這個並列動作不一致。這是本題最主要的陷阱，因為 verbally abusing 在學測原題中正是這樣用的。",C:"✘ legitimately 是「合法地、正當地」，方向完全相反：若他的作法正當，就不會丟工作。",D:"✘ unconsciously 是「無意識地」；把人推出店外是刻意的行為，而且無意識也不構成被解僱的理由。"},
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) verbally ← 詞彙題第 10 題 (A)（也是該題的答案 verbally abusing his colleagues）；(B) roughly ← 篇章結構第 31-34 題組內文 roughly the length and width of a single bed；(C) legitimately ← 詞彙題第 10 題 (C)；(D) unconsciously ← 閱讀測驗第 39-42 題組內文 rehearse the plot unconsciously。本題刻意把學測第 10 題的答案 verbally 放進誘答，考的是能否從 pushing 判斷出這裡要的是「肢體」而非「言語」。"},{term:"roughly", pos:"adv.", gloss:"① 粗暴地（treat sb roughly／handle sth roughly）② 大約（roughly 40%／roughly the same size，正是學測篇章結構的用法）。adj. rough 粗糙的、粗暴的、大概的（a rough estimate 粗估／a rough draft 草稿）。一個字兩個常用意思，本卷第 16 題的題幹也用了 roughly 的「大約」義。", ex:"The parcel had clearly been handled roughly.", exZh:"這個包裹顯然被粗暴地對待過。"},{term:"treat sb + 副詞", pos:"句型", gloss:"以某種方式對待某人（treating an elderly customer roughly／treat sb fairly／treat sb with respect）。注意修飾動詞 treat 要用副詞；若要用名詞則說 treat sb with kindness。相關：security guard 警衛／elderly 年長的（比 old 禮貌）／push sb out of sth 把某人推出。"}]}
+      ]
+    }]
+  },
+  {
+    id:"rd", label:"二、閱讀測驗",
+    groups:[{
+      passage:`Located between two lines of latitude, the tropics form an enormous belt around the planet's middle. The Tropic of Cancer marks its northern edge, and the Tropic of Capricorn marks its southern edge. Embracing the Equator, this zone occupies about 40% of Earth's surface. Because it receives more direct sunlight on average than other regions, it stays warm throughout the year, with little seasonal variation in temperature. Also, in many areas, rainfall patterns divide the year into a dry season and a wet season. This climate has fostered distinctive ecosystems, such as the Amazon rainforest and the tropical savannas of Africa.
+
+The Sun shines directly over the Tropic of Cancer at the June solstice and over the Tropic of Capricorn at the December solstice. Both lines were named after constellations recorded by ancient astronomers. When the names were given, the Sun was positioned in Cancer and Capricorn, respectively, at these two solstices. Although it no longer appears in those constellations at such times, the names remain in use.
+
+Ecologically, the tropics are the most biologically diverse region on Earth, home to about 80% of all terrestrial species and over 95% of the world's corals and mangroves. This variety of life keeps ecosystems functioning and serves as a key source of food and medicine for humans. Yet many tropical species are particularly vulnerable to climate change. Those with narrow habitat requirements may struggle to adapt to rising temperatures, and even slight warming can disrupt their life cycles and push some species toward extinction.
+
+Beyond biodiversity, the tropics have the greatest cultural diversity on Earth and the largest population of children. Most of the world's languages are spoken in the tropics. Africa, much of which lies within this region, is home to over 2,000 languages, whereas Europe has only about 200. This cultural wealth, combined with such a young population, gives the tropics unmatched potential. Ultimately, the health of the tropics is tied to that of the whole planet, so preserving the region is essential for generations to come.`,
+      zh:`熱帶位於兩條緯線之間，在地球的中段形成一條巨大的帶狀區域。北回歸線標示出它的北緣，南回歸線標示出它的南緣。這個地帶環抱著赤道，佔據了地球表面大約百分之四十。因為它平均接收到比其他地區更直接的日照，所以全年都維持溫暖，氣溫的季節變化很小。此外，在許多地區，降雨型態把一年劃分成乾季與雨季。這樣的氣候孕育出獨特的生態系，例如亞馬遜雨林與非洲的熱帶莽原。
+
+太陽在六月的至日直射北回歸線，在十二月的至日直射南回歸線。這兩條線都是以古代天文學家所記錄的星座命名的。當這些名字被取定時，太陽在這兩個至日分別位於巨蟹座與摩羯座。雖然現在太陽在這些時候已經不再出現在那些星座中，這些名稱仍然沿用至今。
+
+在生態上，熱帶是地球上生物多樣性最高的區域，是大約百分之八十陸生物種，以及全世界超過百分之九十五的珊瑚與紅樹林的家園。這樣的生命多樣性維持著生態系的運作，也是人類食物與藥物的重要來源。然而許多熱帶物種對氣候變遷特別脆弱。那些棲地需求狹窄的物種可能難以適應上升的氣溫，而即使只是輕微的暖化，也可能打亂牠們的生命週期，把某些物種推向滅絕。
+
+除了生物多樣性之外，熱帶還擁有地球上最高的文化多樣性，以及最龐大的兒童人口。世界上大多數的語言都在熱帶地區被使用。非洲有很大一部分位於這個區域之內，是超過兩千種語言的家園，而歐洲卻只有大約兩百種。這樣的文化財富，加上如此年輕的人口結構，賦予了熱帶無可比擬的潛力。歸根究柢，熱帶的健康與整個地球的健康是連在一起的，所以保護這個區域對後代子孫而言至關重要。`,
+      questions:[
+        { n:16, kind:"事實與意見辨別",
+          prompt:"According to the article, which of the following statements is an opinion, NOT a fact?",
+          options:{
+            A:"The tropics' cultural diversity and young population give the region exceptional potential. 熱帶的文化多樣性與年輕人口賦予該區域非凡的潛力。",
+            B:"Most of the world's land species, along with nearly all corals and mangroves, are found in the tropics. 全世界大多數的陸生物種，連同幾乎所有的珊瑚與紅樹林，都位於熱帶。",
+            C:"Africa is home to thousands of spoken languages, far more than Europe. 非洲是數千種口說語言的家園，遠多於歐洲。",
+            D:"The tropics cover roughly 40% of the planet's surface. 熱帶涵蓋了地球表面大約百分之四十。"
+          }, answer:"A",
+          evidence:"gives the tropics unmatched potential",
+          translation:"根據本文，下列哪一項敘述是意見而非事實？",
+          explain:{
+            A:"✔ 事實與意見的分界在於「能不能被客觀驗證」。unmatched potential（無可比擬的潛力）是一種價值判斷：潛力有多大、算不算「無可比擬」，沒有客觀標準可以量測，不同人會有不同看法。選項把原文的 unmatched 改寫成 exceptional（非凡的），同樣是評價性的形容詞，所以這是意見。",
+            B:"✘ 這是可以查證的統計數據：原文第三段明確寫 home to about 80% of all terrestrial species and over 95% of the world's corals and mangroves（約百分之八十的陸生物種與超過百分之九十五的珊瑚與紅樹林），屬於事實陳述。",
+            C:"✘ 同樣是可查證的數字：原文第四段寫 Africa…is home to over 2,000 languages, whereas Europe has only about 200（非洲超過兩千種語言，歐洲只有約兩百種），兩者的比較有明確數據支撐，屬於事實。",
+            D:"✘ 原文第一段寫 this zone occupies about 40% of Earth's surface（佔地球表面約百分之四十），是地理測量的結果，屬於事實。"
+          },
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"本篇熱帶文章並非 114 學測原文，而是自編的新文章（學測中沒有任何一篇以 tropics 為主題）。本題的「事實 vs 意見」題型在 114 學測未出現，屬於加強練習的題型；但四個選項都是改寫自本篇文章第一、三、四段的句子，解題方式與學測閱讀測驗第 37 題（哪一項敘述為真）同樣是回文章核對。"},{term:"事實與意見的判斷標準", pos:"解題技巧", gloss:"① 事實（fact）：可以用數據、文獻或觀察驗證，常含數字、年代、地名、統計（about 40%／over 2,000 languages）。② 意見（opinion）：含有評價性的形容詞或副詞，無法客觀量測，常見訊號詞有 best／most important／unmatched／exceptional／essential／should／deserve。③ 解題步驟：先把四個選項裡的「形容詞」圈出來，帶評價色彩的那一個就是意見。本題的 exceptional 正是這個訊號。"},{term:"unmatched / exceptional", pos:"adj.", gloss:"unmatched 無可比擬的、無人能及的（unmatched potential／unmatched skill；match 原義是「匹敵」）／exceptional 非凡的、傑出的（exceptional talent）；也指「例外的」。相關：potential 潛力（n. / adj. 潛在的）／diversity 多樣性（adj. diverse；v. diversify）。", ex:"Her command of the language is unmatched in the department.", exZh:"她對這個語言的掌握在系上無人能及。"}]},
+
+        { n:17, kind:"文章結構",
+          prompt:"Which of the following best describes the organization of the passage?",
+          options:{
+            A:"Astronomy → naming → history → linguistics. 天文學 → 命名 → 歷史 → 語言學。",
+            B:"Climate → ancient astronomy → climate threat → language evolution. 氣候 → 古代天文學 → 氣候威脅 → 語言演變。",
+            C:"Historical contexts → astronomical traditions → ecosystems → population. 歷史脈絡 → 天文傳統 → 生態系 → 人口。",
+            D:"Geographic overview → naming origins → ecological value → global importance. 地理概述 → 命名由來 → 生態價值 → 全球重要性。"
+          }, answer:"D",
+          translation:"下列哪一項最能描述本文的組織架構？",
+          explain:{
+            D:"✔ 四段逐一對應：第一段先交代熱帶的位置、範圍與氣候（地理概述）；第二段說明南北回歸線名稱的由來與星座的關係（命名由來）；第三段談生物多樣性與物種面臨的威脅（生態價值）；第四段談文化多樣性、兒童人口，並以 the health of the tropics is tied to that of the whole planet（熱帶的健康與整個地球相連）收尾（全球重要性）。四個環節完全吻合。",
+            A:"✘ 第一段談的是地理位置與氣候而不是天文學；天文學的內容是在第二段才出現。而且第三段是生態而不是「歷史」，第四段雖提到語言，但重點是文化多樣性與全球重要性而不是語言學本身。順序錯了一格。",
+            B:"✘ 前兩段的 Climate → ancient astronomy 大致可通，但第三段的重點是「生物多樣性的價值」，氣候威脅只是其中一部分；而第四段完全沒有談 language evolution（語言演變），只是用語言數量當作文化多樣性的例證。",
+            C:"✘ 第一段不是 historical contexts（歷史脈絡）而是地理概述，開頭就錯；第四段也不只是 population（人口），而是把文化與人口連到整個地球的命運。這個選項把第二、三段抓對了，但頭尾兩段都偏掉。"
+          },
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"本題題型對應 114 學測閱讀測驗第 42 題 How does the author develop the ideas in this passage?（作者如何鋪陳想法）與第 46 題 How does the author conclude the passage?（作者如何收尾）。學測是問「發展方式」與「結尾手法」，本題則是把整篇拆成四段逐一對應，屬於同一家族的「文章結構題」。"},{term:"文章結構題的解題步驟", pos:"解題技巧", gloss:"① 先替每一段寫一個兩三字的關鍵詞（本篇：位置氣候／命名／生態／文化全球）。② 再看選項的「第一格」，因為開頭最容易分辨，常常一步就刷掉一半。③ 最後檢查「最後一格」，因為結論段的功能（呼籲、展望、總結）最明確。④ 注意選項可能只錯一格就整個不能選。"},{term:"組織結構的常見詞彙", pos:"整理", gloss:"overview 概述／origin 由來（naming origins 命名由來）／context 脈絡、背景／threat 威脅／evolution 演變／implication 意涵／significance 重要性。這些字是結構題選項的常客，認得它們就能快速比對段落功能。"}]},
+
+        { n:18, kind:"圖表判讀",
+          prompt:"Which of the following diagrams correctly illustrates the information about the two solstices in the second paragraph?（請對照考卷上的四張圖）",
+          options:{
+            A:"北緣標成南回歸線、南緣標成北回歸線；六月至日的箭頭指向北側那條線，十二月至日指向南側那條線。（名稱位置錯，配對也錯）",
+            B:"北緣標成南回歸線、南緣標成北回歸線；十二月至日的箭頭指向北側那條線，六月至日指向南側那條線。（名稱位置錯，但六月配巨蟹、十二月配摩羯）",
+            C:"北緣標成北回歸線、南緣標成南回歸線；六月至日的箭頭指向北回歸線，十二月至日指向南回歸線。（名稱位置與配對都正確）",
+            D:"北緣標成北回歸線、南緣標成南回歸線；十二月至日的箭頭指向北回歸線，六月至日指向南回歸線。（名稱位置對，但配對顛倒）"
+          }, answer:"C",
+          evidence:"The Sun shines directly over the Tropic of Cancer at the June solstice and over the Tropic of Capricorn at the December solstice.",
+          translation:"下列哪一張圖正確說明了第二段中關於兩個至日的資訊？",
+          explain:{
+            C:"✔ 本題要同時滿足兩個條件。條件一來自第一段：The Tropic of Cancer marks its northern edge, and the Tropic of Capricorn marks its southern edge（北回歸線在北緣、南回歸線在南緣），所以圖上靠近 N 的那條線必須標 Tropic of Cancer。條件二來自第二段：The Sun shines directly over the Tropic of Cancer at the June solstice and over the Tropic of Capricorn at the December solstice（六月至日直射北回歸線、十二月至日直射南回歸線），所以六月的箭頭要指向北側那條線。只有 (C) 兩個條件都符合。",
+            A:"✘ 兩個條件都不符：圖上把南回歸線畫在北緣、北回歸線畫在南緣，與第一段相反；而六月至日又指向被標成「南回歸線」的北側線，與第二段也不符。這是錯得最徹底的一張。",
+            B:"✘ 名稱位置仍然顛倒（南回歸線被畫在北緣），違反第一段。雖然箭頭的配對湊巧變成「六月對巨蟹、十二月對摩羯」，但那是因為兩個錯誤互相抵消，圖上的地理位置依然是錯的。這是本題最具迷惑性的選項，必須回第一段核對南北才能排除。",
+            D:"✘ 名稱位置正確，但箭頭配對顛倒：圖上畫成十二月至日直射北回歸線、六月至日直射南回歸線，與第二段的敘述完全相反。只核對了第一段而沒讀第二段的人最容易選它。"
+          },
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"本題題型直接對應 114 學測閱讀測驗第 36 題 Which of the following pictures shows Knight's proposed traffic signal?（哪一張圖顯示 Knight 所提出的號誌）。學測那題要從文字敘述（手臂水平表示停、下垂四十五度表示通行）判讀四張圖，本題的作法完全相同，只是換成南北回歸線與至日的對應。"},{term:"圖表判讀題的解題步驟", pos:"解題技巧", gloss:"① 先把文章裡的條件「條列化」，本題有兩條：南北位置、至日配對。② 回圖上逐條核對，不要只看一眼就決定。③ 特別小心「兩個錯誤互相抵消」的選項（本題的 (B)），它某個局部看起來對，但另一個條件是錯的。④ 也要小心「只對一半」的選項（本題的 (D)）。這類題目的誘答幾乎都是「對一半」。"},{term:"solstice / equinox", pos:"n.", gloss:"solstice 至日（the June solstice 夏至／the December solstice 冬至；因南北半球季節相反，國際寫法多用月份而不用 summer/winter）／equinox 分日（the spring equinox 春分／the autumn equinox 秋分）。相關：Tropic of Cancer 北回歸線（Cancer 巨蟹座）／Tropic of Capricorn 南回歸線（Capricorn 摩羯座）／the Equator 赤道／constellation 星座／latitude 緯度（longitude 經度）。"}]}
+      ]
+    }]
+  },
+  {
+    id:"cl", label:"三、綜合測驗",
+    groups:[{
+      passage:`When Notre-Dame de Paris reopened in December 2024, crowds gathered to hear its bells ring out over the city again. It was no surprise that many listeners had tears in their eyes. __19__ , for more than 800 years, the bells had been part of everyday life in Paris. They had told people the time, called the faithful to prayer, and warned residents of fires and invasions. They had also __20__ royal weddings and state funerals with their music.
+
+The bells fell silent in April 2019, when a fire destroyed the cathedral's roof. Without the firefighters who raced up the north tower that night, the flames __21__ the wooden frame holding the bells and brought the tower crashing down. Yet this was not the first time the bells had faced destruction. During the French Revolution, all but one of them were melted down to make weapons. The lucky survivor was Emmanuel, a 13-ton giant whose deep F-sharp __22__ is renowned for its remarkable beauty.
+
+The bells cast in the 19th century to replace the lost ones never sounded quite right. In 2013, they gave way to a new set designed to be __23__ to the bells destroyed in the Revolution, so that Parisians could hear what their ancestors had once heard. Emmanuel, meanwhile, has kept its place in the south tower, where it still rings today.`,
+      zh:`當巴黎聖母院在二○二四年十二月重新開放時，群眾聚集起來，再次聆聽它的鐘聲響徹這座城市。許多聆聽者眼中泛著淚光，這並不令人意外。畢竟，八百多年來，這些鐘一直是巴黎日常生活的一部分。它們曾經為人們報時、召喚信徒祈禱，也曾警告居民火災與入侵。它們還曾用自己的樂音為皇室婚禮與國葬增添光彩。
+
+這些鐘在二○一九年四月沉寂了下來，當時一場大火摧毀了主教座堂的屋頂。要不是那晚衝上北塔的消防員，火舌本來會摧毀支撐這些鐘的木造結構，並讓整座塔轟然倒塌。然而這並不是這些鐘第一次面臨毀滅。在法國大革命期間，除了其中一座之外，全都被熔掉做成武器。那個幸運的倖存者是 Emmanuel，一座十三噸重的巨鐘，它低沉的升 F 音以其非凡的美感而聞名。
+
+十九世紀為了取代失去的那些鐘而鑄造的新鐘，聲音始終不太對。在二○一三年，它們讓位給了一組新鐘，這組新鐘的設計力求忠實還原大革命時被毀的那些鐘，好讓巴黎人能夠聽到他們祖先曾經聽過的聲音。至於 Emmanuel，則一直保有它在南塔的位置，至今仍在那裡鳴響。`,
+      questions:[
+        { n:19, kind:"轉折語（補述理由）",
+          options:{A:"Once again 再一次",B:"After all 畢竟（補上一個理由）",C:"Thus 因此",D:"However 然而"}, answer:"B",
+          translation:"畢竟，八百多年來，這些鐘一直是巴黎日常生活的一部分。",
+          explain:{B:"✔ 前句 It was no surprise that many listeners had tears in their eyes（許多人眼中泛淚並不令人意外）提出一個現象，空格後面則說明這些鐘八百多年來一直是巴黎生活的一部分，正是在替前句「補上理由」。After all 放在句首正是「畢竟」，用來補充一個支持前面說法的原因。",A:"✘ Once again 是「再一次」，強調動作的重複；雖然第一句提到 ring out over the city again，但空格後面講的是八百年來的歷史背景，不是某個動作再度發生。",C:"✘ Thus 是「因此」，表示前因後果；但空格後面的歷史背景是「原因」而不是「結果」，方向正好顛倒。這是本題最主要的陷阱。",D:"✘ However 是「然而」，表示轉折；但前後兩句方向一致（都在解釋為什麼會感動），沒有任何對立關係。"},
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) Once again ← 文意選填第 21-30 題組內文 The sounds of Notre-Dame bells once again filled the air；(B) After all ← 綜合測驗第 20 題 (D)；(C) Thus ← 綜合測驗第 15 題 (D)（也是該題的答案）；(D) However ← 文意選填第 21-30 題組內文 However, after the devastating fire。本篇的主題與 114 學測文意選填第 21-30 題組（巴黎聖母院的鐘）完全相同，是同一篇素材改寫成綜合測驗。"},{term:"After all 的兩種位置", pos:"片語", gloss:"① 放句首：畢竟（補上一個支持前面說法的理由）（After all, the bells had been part of everyday life.）② 放句尾：終究、結果還是（She came after all. 她終究還是來了）。位置不同意思不同，這是最常考的細節。同義（第一義）：in the end 不可互換，要用 after all 或 besides。", ex:"Don't be too hard on him. After all, he is only ten.", exZh:"別對他太嚴厲，畢竟他才十歲。"},{term:"過去完成式的時間軸", pos:"句型", gloss:"the bells had been part of everyday life／They had told people the time／They had also graced royal weddings。整段用過去完成式，是因為這些事都發生在主要時間點（2024 年重新開放）之前。相關：ring out 響徹／call sb to prayer 召喚某人祈禱／warn sb of sth 警告某人某事。"}]},
+
+        { n:20, kind:"動詞（增添光彩）",
+          options:{A:"graced 為…增光、使增色",B:"credited 把功勞歸於；記入帳戶",C:"mounted 安裝、架設；增加",D:"equipped 配備、裝備"}, answer:"A",
+          translation:"它們還曾用自己的樂音為皇室婚禮與國葬增添光彩。",
+          explain:{A:"✔ 受詞是 royal weddings and state funerals（皇室婚禮與國葬），而 with their music（用它們的樂音）說明鐘聲是為這些場合增色的元素。grace 當動詞正是「為…增光、使增色」，受詞通常是場合、建築或版面，語氣帶有敬意，與皇室婚禮和國葬的隆重完全相符。",B:"✘ credited 是「把功勞歸於」（credit sb with sth／be credited to sb）；鐘不會把功勞歸給婚禮，而且搭配的介系詞是 with 或 to 而不是本句的 with their music 這種「工具」用法。",C:"✘ mounted 是「安裝、架設」（學測原文用的正是 Mounted in the two tall towers）；但安裝的受詞是鐘本身而不是婚禮，主客顛倒。",D:"✘ equipped 是「配備」，句型是 equip A with B（替 A 裝上 B）；寫成 equipped royal weddings with their music 語意變成「替婚禮裝上音樂」，與鐘聲為場合增色的意象不合，而且 equip 多用於設備而非樂音。"},
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) graced ← 詞彙題第 9 題 (B)（也是該題的答案 graced the school's graduation ceremony）；(B) credited ← 詞彙題第 9 題 (D)；(C) mounted ← 文意選填第 21-30 題組內文 Mounted in the two tall towers；(D) equipped ← 篇章結構第 31-34 題組內文 Each capsule is equipped with。(A)(B) 同樣出自學測詞彙題第 9 題，本題幾乎是把該題的情境換成鐘聲重考一次。"},{term:"grace", pos:"v. / n.", gloss:"v. 為…增光、使增色（grace the ceremony with his presence／grace the cover of a magazine）；n. 優雅、恩典（move with grace／say grace 飯前禱告）。adj. graceful 優雅的／gracious 親切有禮的。學測第 9 題考的是 graced the graduation ceremony with his presence（以出席為畢業典禮增光），與本題的用法完全一致。", ex:"The violinist graced the opening night with a surprise encore.", exZh:"這位小提琴家以一首安可曲為首演之夜增色。"},{term:"state funeral / royal wedding", pos:"n.", gloss:"state funeral 國葬（state 在此是「國家的」：a state visit 國是訪問／a state monopoly 國家專賣，正是學測閱讀測驗第 43-46 題組的用語）／royal wedding 皇室婚禮。相關：coronation 加冕典禮（學測原文用過）／the faithful 信徒（the + 形容詞表一群人）。"}]},
+
+        { n:21, kind:"假設語氣（Without 引導）",
+          options:{A:"had already destroyed 早已摧毀了（過去完成式，陳述事實）",B:"must have destroyed 一定已經摧毀了（對過去的推測）",C:"would have destroyed 本來會摧毀（與過去事實相反的假設）",D:"should have destroyed 本來應該摧毀卻沒有（責備或遺憾）"}, answer:"C",
+          translation:"要不是那晚衝上北塔的消防員，火舌本來會摧毀支撐這些鐘的木造結構，並讓整座塔轟然倒塌。",
+          explain:{C:"✔ 本題純考假設語氣。句首的 Without the firefighters who raced up the north tower that night（要是沒有那晚衝上北塔的消防員）等於 If it had not been for the firefighters，是與過去事實相反的假設，所以主要子句必須用 would have + 過去分詞。語意上消防員確實救下了鐘樓，所以「摧毀」並沒有真的發生。",A:"✘ had already destroyed 是過去完成式的陳述句，表示「事情真的發生了」；但鐘樓並沒有倒塌，而且它也無法與 Without 引導的假設搭配。這是本題最主要的陷阱。",B:"✘ must have destroyed 是對過去的「肯定推測」（一定已經摧毀了），同樣預設事情真的發生過，與消防員成功搶救的事實矛盾。",D:"✘ should have destroyed 是「本來應該摧毀卻沒有」，帶有責備或遺憾的語氣；但沒有人會遺憾火舌沒燒掉鐘樓，語意完全不合情理。"},
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"本題四個選項（助動詞 + have + p.p. 的四種組合）在 114 學測中並未出現，是本卷新增的文法題；但學測綜合測驗第 11 題考的正是時態與語氣的判斷（had spread／would spread／had been spreading／would have spread），兩題屬於同一個考點家族，可以並看。另外學測原文用的是 damaged the cathedral 與 melted down，destroy 一字並未出現。"},{term:"Without / But for（假設語氣）", pos:"句型", gloss:"Without + 名詞 可以代替 If 子句：① 與現在事實相反 → Without your help, I would be lost.（＝If it were not for your help）② 與過去事實相反 → Without the firefighters, the flames would have destroyed…（＝If it had not been for the firefighters）。同義：But for／Had it not been for。判斷依據是主要子句的助動詞形式。", ex:"Without that warning, we would have missed the deadline.", exZh:"要不是那個提醒，我們本來會錯過截止日。"},{term:"助動詞 + have + p.p. 四種語氣", pos:"整理", gloss:"would have + p.p. 本來會（與過去事實相反）／must have + p.p. 一定已經（對過去的肯定推測）／should have + p.p. 本來應該卻沒有（責備、遺憾）／could have + p.p. 本來可以／can't have + p.p. 不可能已經。這一組是學測文法題的常客，判斷關鍵在於句子是「假設」、「推測」還是「責備」。", ex:"He must have left early. / You should have told me. / It could have been worse.", exZh:"他一定是早走了。／你本來應該告訴我的。／情況本來可能更糟。"}]},
+
+        { n:22, kind:"名詞（音）",
+          options:{A:"theme 主題；主題曲",B:"phrase 片語、語句；樂句",C:"version 版本",D:"note 音、音符；筆記；短箋"}, answer:"D",
+          translation:"那個幸運的倖存者是 Emmanuel，一座十三噸重的巨鐘，它低沉的升 F 音以其非凡的美感而聞名。",
+          explain:{D:"✔ 空格前面是 deep F-sharp（低沉的升 F），而 F-sharp 是一個明確的音高名稱，所以空格要填的是「音」。note 正是音樂上的「音、音符」，a deep F-sharp note 就是「低沉的升 F 音」。語意上 is renowned for its remarkable beauty（以非凡的美感聞名）也是在形容這個音色。",A:"✘ theme 是「主題、主題曲」，指的是一整段旋律或貫穿作品的概念；一座鐘只發出單一音高，不會有「主題曲」。",B:"✘ phrase 當音樂術語是「樂句」，由好幾個音組成；但 F-sharp 是單一音高，不足以構成樂句。這是本題最需要留意的誘答。",C:"✘ version 是「版本」；F-sharp 不是版本的名稱，搭配完全不成立。"},
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) theme ← 閱讀測驗第 39-42 題組內文 the themes and images in the movies；(B) phrase ← 混合題第 50 題 Which phrase on the forum discussion…；(C) version ← 閱讀測驗第 35-38 題組內文 versions of the British traffic lights；(D) note ← 文意選填第 21-30 題組單字庫 (I) noted（動詞「指出」）。正解把學測單字庫裡的動詞 noted 換成名詞「音」的意思，是本卷常見的詞性與語意轉換。"},{term:"note", pos:"n. / v.", gloss:"n. ① 音、音符（a deep F-sharp note／hit the right note 也指「說對話」）② 筆記（take notes）③ 短箋（leave a note）④ 鈔票（英式）／v. 注意到、指出（It should be noted that…）。片語：take note of sth 留意／of note 值得注意的。學測文意選填用的是動詞 noted（文件記載），本題考名詞的音樂義。", ex:"She held the final note for a full five seconds.", exZh:"她把最後一個音整整持續了五秒。"},{term:"all but one", pos:"片語", gloss:"除了一個之外全部（all but one of them were melted down）。注意 all but 另有「幾乎」之義（The project is all but finished. 這個案子幾乎完成了），兩個意思靠後面接什麼判斷：接名詞多是「除…之外」，接形容詞或動詞多是「幾乎」。相關：melt down 熔掉／survivor 倖存者／renowned for 以…聞名。", ex:"All but two of the guests had already left.", exZh:"除了兩位客人之外，其他人都已經離開了。"}]},
+
+        { n:23, kind:"形容詞（忠實還原）",
+          options:{A:"sensitive 敏感的、易受影響的（搭配 to）",B:"faithful 忠實的、如實還原的（搭配 to）",C:"exclusive 獨家的、專屬的（搭配 to）",D:"prone 易於…的、有…傾向的（搭配 to）"}, answer:"B",
+          translation:"在二○一三年，它們讓位給了一組新鐘，這組新鐘的設計力求忠實還原大革命時被毀的那些鐘，好讓巴黎人能夠聽到他們祖先曾經聽過的聲音。",
+          explain:{B:"✔ 四個選項都搭配 to，所以純考語意。決定性線索是目的子句 so that Parisians could hear what their ancestors had once heard（好讓巴黎人聽到祖先曾聽過的聲音），說明新鐘要盡可能重現舊鐘的音色。be faithful to sth 正是「忠實於、如實還原」。",A:"✘ sensitive 是「敏感的、易受影響的」（be sensitive to sunlight）；一組鐘對另一組鐘「敏感」語意不通，而且它無法解釋重現古音的目的。",C:"✘ exclusive 是「獨家的、專屬的」（be exclusive to members）；新鐘不是「專屬於」舊鐘，語意不成立。",D:"✘ prone 是「易於…的」，後面多接負面結果（be prone to errors／be prone to flooding）；鐘不會「易於」另一組鐘，搭配與語意都不合。"},
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) sensitive ← 閱讀測驗第 39-42 題組內文 less sensitive to real-life violence；(B) faithful ← 文意選填第 21-30 題組單字庫 (E) faithful；(C) exclusive ← 詞彙題第 7 題 (B)；(D) prone ← 閱讀測驗第 41 題 (A) prone to aggressive behavior。四個選項的介系詞都是 to，而正解 faithful 正是學測單字庫裡「沒有被用到」的那個誘答字，本卷把它扶正成答案。"},{term:"be faithful to", pos:"片語", gloss:"忠實於、如實還原（a translation faithful to the original／be faithful to one's principles／be faithful to one's spouse 忠於配偶）。n. faith 信念、信任；adj. faithful 也可當名詞用 the faithful（信徒，正是本篇第一段 called the faithful to prayer 的用法）。注意本篇在同一段用了名詞與形容詞兩種 faithful 的相關形式。", ex:"The film stays faithful to the novel's ending.", exZh:"這部電影忠實保留了小說的結局。"},{term:"give way to", pos:"片語動詞", gloss:"① 讓位給、被…取代（they gave way to a new set／Horses gave way to cars.）② 讓步、屈從（give way to pressure）③ 讓行。相關：cast 鑄造（三態 cast-cast-cast，本篇 The bells cast in the 19th century 是過去分詞後位修飾）／replace 取代／ancestor 祖先。", ex:"Gas lamps eventually gave way to electric lights.", exZh:"瓦斯燈最終被電燈取代。"}]}
+      ]
+    },
+    {
+      passage:`Why would anyone pay to spend two hours with zombies and serial killers? Strangely enough, millions of fans happily __24__ in the thrill of watching horror films, and psychologists think they know why. The secret lies in what experts call "safe fear." Sitting in a dark theater or on the living room sofa, viewers feel their hearts race and their palms sweat, even though no real danger is anywhere near them. In other words, the body __25__ while the mind knows that everything is fine.
+
+Such films may do more than entertain, though. Drawn into the story, viewers tend to see events from the __26__ of the characters, quietly rehearsing how they would survive in the same situation. Horror films can also be surprisingly therapeutic. Screaming along with the rest of the audience lets viewers release emotions they have __27__ during a stressful week, so many walk out feeling lighter than when they came in.
+
+Not everyone benefits, however. For people who have lived through frightening events, violent scenes may bring painful memories flooding back and make their symptoms worse. Others find that the fear stays with them long after the film ends, keeping them awake at night. __28__ , children who often watch graphic violence may grow less sensitive to real-life cruelty. Like any thrill, horror is best enjoyed by viewers who know their own limits.`,
+      zh:`為什麼會有人付錢去和殭屍與連續殺人犯共度兩個小時？說來奇怪，數以百萬計的影迷樂於沉溺在看恐怖片的刺激感中，而心理學家認為他們知道原因。祕密就在於專家所稱的「安全的恐懼」。坐在漆黑的戲院裡或客廳的沙發上，觀眾會感到心跳加速、手心冒汗，即使附近根本沒有任何真正的危險。換句話說，身體的反應就像威脅是真的一樣，而心智卻知道一切都沒事。
+
+不過，這類電影可能不只是娛樂而已。被故事吸引進去之後，觀眾往往會從角色的視角看待事件，暗自演練自己在同樣的處境下要如何存活。恐怖片也可能出乎意料地具有療癒效果。跟著其他觀眾一起尖叫，讓觀眾得以釋放他們在一個充滿壓力的星期裡壓抑下來的情緒，所以許多人走出戲院時，感覺比進場時更輕鬆。
+
+然而，並不是每個人都能受益。對於曾經經歷過可怕事件的人來說，暴力場面可能會讓痛苦的記憶洶湧回流，使他們的症狀惡化。另一些人則發現，恐懼在電影結束後很久仍然纏著他們，讓他們夜裡難以入睡。更糟的是，經常觀看血腥暴力的兒童，可能會對現實生活中的殘酷變得比較不敏感。就像任何刺激一樣，恐怖片最適合那些了解自己界線的觀眾。`,
+      questions:[
+        { n:24, kind:"動詞（搭配 in）",
+          options:{A:"specialize 專門從事、專攻（搭配 in）",B:"originate 起源、發源（搭配 in/from）",C:"major 主修（搭配 in）",D:"indulge 縱情、沉溺（搭配 in）"}, answer:"D",
+          translation:"說來奇怪，數以百萬計的影迷樂於沉溺在看恐怖片的刺激感中。",
+          explain:{D:"✔ 四個選項都搭配 in，所以純考語意。受詞是 the thrill of watching horror films（看恐怖片的刺激感），而副詞是 happily（樂於、開心地）。indulge in sth 正是「縱情於、沉溺於」，受詞多是帶來享受的事物，與 happily 和 thrill 完全吻合。",A:"✘ specialize in 是「專門從事、專攻」，受詞是專業領域（specialize in tax law）；看恐怖片不是一門專業。",B:"✘ originate in 是「起源於」，主詞是事物而不是人（The custom originated in Japan.）；影迷不會「起源於」刺激感。",C:"✘ major in 是「主修」，受詞是學科（major in biology）；刺激感不是大學科系。"},
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) specialize ← 閱讀測驗第 35-38 題組內文 Knight specialized in designing the signaling system；(B) originate ← 篇章結構第 31-34 題組內文 Originated in Japan（也見於閱讀測驗第 37 題 (C) originated from the idea of a traffic director）；(C) major ← 閱讀測驗第 35-38 題組內文 A major breakthrough（形容詞）；(D) indulge ← 閱讀測驗第 43-46 題組內文 indulge in excessive drinking。本篇主題與 114 學測閱讀測驗第 39-42 題組（恐怖片）相同，是同一篇素材改寫成綜合測驗。"},{term:"indulge in", pos:"片語動詞", gloss:"縱情於、沉溺於（indulge in the thrill／indulge in luxury／indulge in self-pity）；indulge sb 寵溺某人；adj. indulgent 縱容的；n. indulgence。學測閱讀測驗第 43-46 題組的 Russians indulge in excessive drinking 是現成例句，兩處可以並看。", ex:"On weekends he indulges in long afternoon naps.", exZh:"週末他會縱情於長長的午睡。"},{term:"以 in 結尾的動詞片語", pos:"整理", gloss:"indulge in 沉溺於／specialize in 專攻／major in 主修／originate in 起源於／result in 造成／believe in 相信…的價值／engage in 從事／participate in 參與。本題四個選項全部搭配 in，所以介系詞幫不上忙，必須完全靠語意判斷，這是綜合測驗最乾淨的考法。"},{term:"Strangely enough", pos:"片語", gloss:"說來奇怪（Strangely enough, millions of fans happily indulge in…）。這種「副詞 + enough」的插入語還有：oddly enough 說也奇怪／sure enough 果然／funnily enough 說來好笑／interestingly enough 有趣的是。放句首加逗號，用來鋪陳一個出人意料的事實。", ex:"Oddly enough, nobody noticed the mistake for weeks.", exZh:"說也奇怪，好幾個星期都沒有人注意到那個錯誤。"}]},
+
+        { n:25, kind:"句意填空（身心對比）",
+          options:{
+            A:"detects that the danger is not real 察覺到危險並不是真的",
+            B:"ignores the conflicting signals 忽略那些互相衝突的訊號",
+            C:"behaves as if the threat were real 表現得彷彿威脅是真的一樣",
+            D:"reacts as calmly as the mind does 反應得和心智一樣冷靜"
+          }, answer:"C",
+          evidence:"viewers feel their hearts race and their palms sweat, even though no real danger is anywhere near them",
+          translation:"換句話說，身體的反應就像威脅是真的一樣，而心智卻知道一切都沒事。",
+          explain:{
+            C:"✔ 空格所在的句子以 In other words（換句話說）開頭，所以它是前一句的改寫。前一句說 viewers feel their hearts race and their palms sweat, even though no real danger is anywhere near them（觀眾心跳加速、手心冒汗，即使附近沒有真正的危險），而且本句後半是 while the mind knows that everything is fine（而心智知道一切沒事）。while 要求前後對比，所以空格必須是「身體當真」。behaves as if the threat were real 正好把心跳與冒汗概括起來，而且 as if 後面用 were 的假設語氣也符合「其實不是真的」。",
+            A:"✘ detects that the danger is not real（察覺危險不是真的）說的是「身體看穿了」，那樣就與 while the mind knows that everything is fine 變成同一個方向，破壞了 while 要求的身心對比。這是本題最主要的陷阱。",
+            B:"✘ ignores the conflicting signals（忽略衝突訊號）把重點放在「忽略」，但前一句描述的是身體確實產生了生理反應，不是置之不理；而且這裡還沒有提到任何互相衝突的訊號。",
+            D:"✘ reacts as calmly as the mind does（反應得和心智一樣冷靜）與 hearts race and palms sweat（心跳加速、手心冒汗）直接矛盾，身體顯然一點都不冷靜。"
+          },
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"本題四個選項是依本篇文章新寫的句子，114 學測並未出現；但概念來自兩處：學測綜合測驗第 17 題 (C) do not match（大腦接收到的訊號互相不符）與閱讀測驗第 39-42 題組的 safe fear（安全的恐懼）。本卷把這兩個概念合併成一題「身心反應落差」的句意填空。"},{term:"as if + 假設語氣", pos:"句型", gloss:"behaves as if the threat were real（表現得彷彿威脅是真的）。as if／as though 後面若與事實相反，用假設語氣：現在用過去式（were／knew），過去用過去完成式（had been）。注意 be 動詞一律用 were。若敘述的是可能為真的情況，則可用直說法（It looks as if it is going to rain.）。", ex:"He talks as if he owned the place.", exZh:"他講話的樣子好像這地方是他的一樣。"},{term:"In other words", pos:"片語", gloss:"換句話說（用來把前面的內容改用更清楚的方式重述）。同義：that is (to say)／put differently／namely。解題訊號：前後兩句的「資訊相同、表達不同」，所以看到 In other words 就要回前一句找答案的依據，這正是本題的解法。相關：lie in 在於（The secret lies in…）／palms sweat 手心冒汗。", ex:"The flight is delayed six hours. In other words, we'll miss the wedding.", exZh:"班機延誤六小時。換句話說，我們會錯過婚禮。"}]},
+
+        { n:26, kind:"名詞（視角）",
+          options:{A:"perspective 視角、觀點",B:"aspect 層面、方面",C:"insight 洞見、見解",D:"concept 概念"}, answer:"A",
+          translation:"被故事吸引進去之後，觀眾往往會從角色的視角看待事件，暗自演練自己在同樣的處境下要如何存活。",
+          explain:{A:"✔ 空格前面是 see events from the，後面是 of the characters，而 see sth from the perspective of sb 正是「從某人的視角看某事」的固定搭配。語意上後半句 quietly rehearsing how they would survive in the same situation（暗自演練自己在同樣處境下如何存活）說明觀眾把自己代入角色，正是換位思考。",B:"✘ aspect 是「層面、方面」（from a different aspect 較少用；通常說 in this aspect 或 an aspect of sth）；它指的是事物的某個面向而不是「觀看的角度」，而且 from the aspect of sb 不是標準搭配。這是本題最需要留意的誘答。",C:"✘ insight 是「洞見、見解」，指的是看出來的結果而不是觀看的位置（gain insight into sth）；from the insight of 不成立。",D:"✘ concept 是「概念」（本篇第一段用過 the concept of safe fear 的同義說法）；from the concept of the characters 語意不通。"},
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) perspective ← 閱讀測驗第 39-42 題組內文 they tend to take the perspective of the characters；(B) aspect ← 混合題第 47-50 題組 George 的留言 Zoos have an educational aspect；(C) insight ← 綜合測驗第 11-15 題組內文 recording their insights on paper tablecloths；(D) concept ← 閱讀測驗第 39-42 題組內文 the concept of so-called safe fear。本題的正解與 (D) 都出自學測同一篇恐怖片文章，差別在於搭配的介系詞片語。"},{term:"from the perspective of", pos:"片語", gloss:"從…的視角（see events from the perspective of the characters／from a historical perspective）。也可說 take the perspective of sb（學測原文用的正是這個版本）／put things in perspective 把事情看得更客觀。n. perspective 視角、觀點、透視法。同義：standpoint／point of view／angle。", ex:"Try looking at the problem from the customer's perspective.", exZh:"試著從顧客的角度來看這個問題。"},{term:"Drawn into…（過去分詞構句）", pos:"句型", gloss:"Drawn into the story, viewers tend to see events from…（被故事吸引進去之後，觀眾往往…）。因為主詞 viewers 是「被吸引」的一方，所以用過去分詞。本篇第一段的 Sitting in a dark theater 則是現在分詞（主動），一篇文章內兩種分詞構句都出現，可以對照。相關：be drawn into sth 被捲入、被吸引進去／rehearse 演練、排練。", ex:"Caught up in the argument, they forgot the time.", exZh:"他們陷入爭論，忘了時間。"}]},
+
+        { n:27, kind:"片語動詞（壓抑）",
+          options:{A:"turned down 拒絕；調低（音量）",B:"bottled up 壓抑（情緒）、悶在心裡",C:"sized up 打量、評估",D:"lined up 排隊；安排妥當"}, answer:"B",
+          translation:"跟著其他觀眾一起尖叫，讓觀眾得以釋放他們在一個充滿壓力的星期裡壓抑下來的情緒。",
+          explain:{B:"✔ 受詞是 emotions（情緒），而主要動詞是 release（釋放），加上時間 during a stressful week（在充滿壓力的一週裡）。既然後來要「釋放」，先前就是被「壓抑」著的。bottle up 正是「壓抑情緒、悶在心裡」，字面是「裝進瓶子封起來」，與 release 形成最自然的一組對照。",A:"✘ turned down 是「拒絕」或「調低音量」；情緒不是被拒絕的對象，而且 turn down emotions 不是慣用說法。",C:"✘ sized up 是「打量、評估」（size up the competition）；觀眾不是在評估自己的情緒，而且它無法與 release 搭配成對。",D:"✘ lined up 是「排隊、安排妥當」；情緒不會排隊，而且本篇第一段的 line up to see the latest scary movie 用的才是這個字的本義。"},
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(B) bottled up ← 閱讀測驗第 39-42 題組內文 release bottled-up emotions（本題把學測原文的形容詞 bottled-up 改成動詞片語）；(D) lined up ← 同一題組內文 line up to see the latest scary movie。(A) turned down 與 (C) sized up 是本卷新增的誘答，學測中未出現。本題的正解與誘答 (D) 來自學測同一段落，只隔幾行。"},{term:"bottle up", pos:"片語動詞", gloss:"壓抑（情緒）、悶在心裡（bottle up your anger／bottled-up emotions）。字面是「把…裝進瓶子裡封住」。反義：let it out／release／vent（vent one's frustration 發洩挫折）。相關：pent-up 被壓抑的（pent-up frustration）。學測原文用的是形容詞形式 bottled-up emotions。", ex:"Bottling up stress only makes it worse.", exZh:"把壓力悶在心裡只會讓情況更糟。"},{term:"動名詞片語當主詞", pos:"句型", gloss:"Screaming along with the rest of the audience lets viewers release emotions…（跟著其他觀眾一起尖叫，讓觀眾得以釋放情緒。）動名詞片語當主詞時視為單數，所以動詞用 lets。注意中間插入的 along with the rest of the audience 不影響主詞的單複數。相關：therapeutic 有療癒效果的（n. therapy）／walk out feeling lighter 走出場時覺得輕鬆些。", ex:"Reading before bed helps me fall asleep.", exZh:"睡前閱讀幫助我入睡。"}]},
+
+        { n:28, kind:"轉折語（更進一層）",
+          options:{A:"Instead 相反地、反而",B:"Therefore 因此",C:"Worse yet 更糟的是",D:"At least 至少"}, answer:"C",
+          translation:"更糟的是，經常觀看血腥暴力的兒童，可能會對現實生活中的殘酷變得比較不敏感。",
+          explain:{C:"✔ 本段從 Not everyone benefits, however（並非每個人都受益）開始，一路列出恐怖片的負面影響：創傷者症狀惡化、恐懼讓人失眠，而空格後面又加上一項更嚴重的危害（兒童對真實殘酷變得麻木）。Worse yet 正是「更糟的是」，用來在一連串負面事項上再加一層。",A:"✘ Instead 是「相反地、反而」，用於「不做 A 而做 B」的替代關係；但這裡是在同方向累加負面影響，不是提出替代做法。",B:"✘ Therefore 是「因此」，表示因果；但兒童變麻木並不是前面失眠那件事造成的結果，兩者是並列的不同危害。這是本題最主要的陷阱。",D:"✘ At least 是「至少」，通常用來緩和語氣、提出一個比較正面的角度；但空格後面接的是更嚴重的壞消息，方向完全相反。"},
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) Instead ← 篇章結構第 31-34 題組內文 Instead of the traditional bare pod-sized style；(B) Therefore ← 閱讀測驗第 43-46 題組內文 there were no vineyards and therefore no wine；(C) Worse yet ← 閱讀測驗第 39-42 題組內文 Worse yet, exposure to graphic violence can make them less sensitive to real-life violence；(D) At least ← 綜合測驗第 20 題 (C)。正解與學測原文的位置幾乎一模一樣，連後面接的內容都相同，是本卷與學測重疊最明顯的一題。"},{term:"遞進語氣的連接詞", pos:"整理", gloss:"Worse yet／Worse still／To make matters worse 更糟的是（負面遞進）／What is more／Moreover／Furthermore 此外（中性累加）／Better yet 更好的是（正面遞進）／Above all 最重要的是。解題訊號：先判斷整段是在列「好事」還是「壞事」，再選對應方向的遞進詞。", ex:"The train was late; worse still, it was packed.", exZh:"火車誤點了，更糟的是，車上擠滿了人。"},{term:"grow + 比較級", pos:"句型", gloss:"may grow less sensitive to real-life cruelty（可能變得對現實殘酷比較不敏感）。grow 當不完全不及物動詞時等於 become，後面接形容詞或比較級（grow older／grow less patient）。同類：turn／get／become／go（go bad 壞掉）。相關：graphic violence 血腥暴力（adj. graphic 圖像的、血腥寫實的）／cruelty 殘酷（adj. cruel）。", ex:"Audiences have grown more tolerant of long films.", exZh:"觀眾對長片變得比較能接受了。"}]}
+      ]
+    },
+
+    {
+      passage:`In movies and jokes, Russians are often shown with a bottle of vodka in hand, as if heavy drinking were simply part of who they are. Some critics even __29__ alcohol dependence as a trait that Russians are born with. History, however, tells a more complicated story. Before Russia's adoption of Christianity in the 10th century, grape wine was not widely available in the region, so it could __30__ have been a common everyday drink. Even vodka, now closely associated with Russia, is believed to have developed from a grape-based spirit introduced by European merchants in the late 14th century. According to some historical accounts, not until the 15th century __31__ their own vodka, and even then the drink remained fairly weak until the mid-1700s. Medieval accounts of Russian drinking were mixed, while the saying "drunk as a German" suggests that heavy drinking was also associated with other European peoples.
+
+A major turning point came in the late 19th century, when the Russian government tightened its control over the vodka trade through a state monopoly. Vodka soon became one of the state's richest sources of __32__ , so the government had little reason to discourage drinking. Factory production later made the drink cheaper than ever, putting it within reach of even low-income workers. Reformers launched anti-alcohol campaigns as early as the 1800s, but the expansion of these campaigns could hardly __33__ the rapid growth in demand for cheap vodka. Although alcohol consumption in Russia has declined considerably since the early 2000s, alcohol-related problems remain a public health concern.`,
+      zh:`在電影和笑話裡，俄羅斯人常常被描繪成手裡拿著一瓶伏特加的樣子，彷彿豪飲就只是他們本性的一部分。有些評論者甚至把酒精依賴描繪成俄羅斯人與生俱來的特質。然而，歷史訴說的是一個更複雜的故事。在俄羅斯於十世紀接受基督教之前，葡萄酒在這個地區並不容易取得，所以它幾乎不可能是當時常見的日常飲品。就連現在與俄羅斯密切連結的伏特加，一般也認為是從十四世紀末由歐洲商人引進的一種葡萄蒸餾酒發展而來的。根據一些史料記載，直到十五世紀俄羅斯人才開始製造自己的伏特加，而即使在那之後，這種酒的酒精濃度直到一七○○年代中期都還相當低。中世紀關於俄羅斯人飲酒的記載說法不一，而「醉得像個德國人」這句俗諺則顯示，豪飲也同樣與其他歐洲民族連結在一起。
+
+一個重大的轉捩點出現在十九世紀末，當時俄羅斯政府透過國家專賣收緊了對伏特加貿易的控制。伏特加很快就成為國家最豐厚的稅收來源之一，所以政府幾乎沒有理由去抑制飲酒。後來的工廠量產讓這種酒比以往任何時候都便宜，使它連低收入的勞工都買得起。改革者早在一八○○年代就發起了反酒精運動，但這些運動的擴張幾乎跟不上廉價伏特加需求的快速成長。雖然俄羅斯的酒精消費量自二○○○年代初以來已經大幅下降，與酒精有關的問題仍然是一項公共衛生議題。`,
+      questions:[
+        { n:29, kind:"動詞（描繪為）",
+          options:{A:"portray 描繪、刻劃（搭配 as）",B:"refer 提及、指涉（搭配 to）",C:"emerge 浮現、出現（不及物）",D:"adapt 改編、適應（搭配 for/to）"}, answer:"A",
+          translation:"有些評論者甚至把酒精依賴描繪成俄羅斯人與生俱來的特質。",
+          explain:{A:"✔ 空格後面是 alcohol dependence as a trait（把酒精依賴當成一種特質），而 portray A as B 正是「把 A 描繪成 B」的固定搭配。語意上前一句說 Russians are often shown with a bottle of vodka in hand（俄羅斯人常被描繪成手拿伏特加），shown 與 portray 同義，空格正是在延續這個「刻板印象的塑造」。",B:"✘ refer 的搭配是 refer to sth as sth（把…稱為），少了 to 就文法不成立；本句空格後面直接接受詞，所以 refer 出局。這是本題最需要留意的誘答，因為兩者都能接 as。",C:"✘ emerge 是「浮現、出現」，是不及物動詞，後面不能直接接受詞（The problem emerged.）；寫成 emerge alcohol dependence 文法不通。",D:"✘ adapt 是「改編、適應」（adapt a novel for the screen／adapt to a new environment 適應新環境）；評論者不是在「改編」酒精依賴，語意不合。"},
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) portray ← 閱讀測驗第 43-46 題組內文 Russia is widely portrayed as the most alcohol-dependent country；(B) refer ← 文意選填第 21-30 題組單字庫 (A) reference（名詞；也見於混合題第 45 題 What does This refer to）；(C) emerge ← 篇章結構第 31-34 題組內文 Chains have emerged（也見於閱讀測驗第 35-38 題組 the emergence of self-driving cars）；(D) adapt ← 閱讀測驗第 35-38 題組內文 adapted for use on the busy London intersections。本篇主題與 114 學測閱讀測驗第 43-46 題組（俄羅斯與伏特加）相同，是同一篇素材改寫成綜合測驗。"},{term:"portray A as B", pos:"v. + 搭配", gloss:"把 A 描繪成 B（portray alcohol dependence as a trait／be portrayed as a hero）。n. portrayal 描繪、刻劃；n. portrait 肖像。同義：depict A as B／present A as B／paint A as B。注意被動是 be portrayed as，學測原文用的正是被動式。", ex:"The documentary portrays him as a reluctant leader.", exZh:"這部紀錄片把他描繪成一位不情願的領袖。"},{term:"as if + 假設語氣", pos:"句型", gloss:"as if heavy drinking were simply part of who they are（彷彿豪飲就只是他們本性的一部分）。as if 後面與事實相反時用假設語氣，be 動詞一律用 were。本卷第 25 題考的正是同一個句型（behaves as if the threat were real），兩題可以並看。相關：who they are 他們的本質（what sb is 指身分地位、who sb is 指本性）／trait 特質。"}]},
+
+        { n:30, kind:"副詞（幾乎不）",
+          options:{A:"likely 可能地、很可能",B:"dominantly 佔主導地位地",C:"vicariously 間接地、透過他人經驗地",D:"hardly 幾乎不"}, answer:"D",
+          translation:"在俄羅斯於十世紀接受基督教之前，葡萄酒在這個地區並不容易取得，所以它幾乎不可能是當時常見的日常飲品。",
+          explain:{D:"✔ 關鍵是前半句的因果關係：grape wine was not widely available in the region（葡萄酒並不容易取得），所以用 so 帶出的結論必須是否定的。hardly 正是「幾乎不」，could hardly have been 意思是「幾乎不可能曾經是」。整段的目的也是在推翻「俄羅斯人天生嗜酒」的刻板印象。",A:"✘ likely 是「可能地」，方向正好相反：如果葡萄酒不容易取得，就不可能「很可能是常見飲品」，前後自相矛盾。這是本題最主要的反向陷阱。",B:"✘ dominantly 是「佔主導地位地」；它描述的是比例上的優勢，而且同樣是肯定方向，與 not widely available 衝突。",C:"✘ vicariously 是「間接地、透過他人經驗地」（learn vicariously 間接學習）；它用於描述學習或體驗的方式，無法修飾「是不是常見飲品」這件事。"},
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) likely ← 閱讀測驗第 39 題 What field of study does the research most likely belong to；(B) dominantly ← 詞彙題第 10 題 (B)；(C) vicariously ← 閱讀測驗第 40 題題幹的畫線字 learning vicariously；(D) hardly ← 綜合測驗第 17 題 (B) can hardly move。四個選項全部出自學測，而 (C) 正是學測第 40 題整題在考的那個字。"},{term:"hardly / could hardly have + p.p.", pos:"片語", gloss:"hardly 幾乎不（本身帶否定，不與 not 連用）；could hardly have been 幾乎不可能曾經是（對過去的否定推測）。同義：scarcely／barely。注意 hardly 置於句首時要倒裝（Hardly had he arrived when…）。對照 hard 當副詞是「努力地」（work hard），與 hardly 意思完全不同。", ex:"With no roads, the village could hardly have been a trading hub.", exZh:"既然沒有道路，這個村子幾乎不可能曾是貿易樞紐。"},{term:"be believed to have + p.p.", pos:"句型", gloss:"is believed to have developed from…（一般認為是從…發展而來的）。當不定詞的動作比主要動詞「更早發生」時，用 to have + 過去分詞。同類：be said to have done／be thought to have done／seem to have done。這個結構在科普與歷史文章中非常常見。", ex:"The manuscript is believed to have been written in the 12th century.", exZh:"這份手稿一般認為寫於十二世紀。"}]},
+
+        { n:31, kind:"文法（Not until 倒裝）",
+          options:{
+            A:"Russians started making 俄羅斯人開始製造（未倒裝）",
+            B:"did Russians start making 才開始製造（助動詞倒裝）",
+            C:"that Russians started making 那俄羅斯人開始製造（分裂句的後半，缺前半）",
+            D:"when Russians started making 當俄羅斯人開始製造（多出一個連接詞）"
+          }, answer:"B",
+          translation:"根據一些史料記載，直到十五世紀俄羅斯人才開始製造自己的伏特加。",
+          explain:{
+            B:"✔ 本題純考倒裝。句首是 not until the 15th century（直到十五世紀），而否定詞組 not until 置於句首時，主要子句必須倒裝成「助動詞 + 主詞 + 原形動詞」，所以是 did Russians start making。注意倒裝後動詞要還原成原形 start，不能再加 -ed。",
+            A:"✘ Russians started making 沒有倒裝。not until 放在句首時若不倒裝就是錯的，這是本題唯一的考點，也是最多人選錯的選項。",
+            C:"✘ that Russians started making 是分裂句 It was not until… that… 的後半段，但本句句首沒有 It was，少了前半就不能單獨用 that。若要改成分裂句，整句必須寫成 It was not until the 15th century that Russians started making…。",
+            D:"✘ when Russians started making 多出一個連接詞：本句已經有 not until 引導時間關係，再加 when 會造成兩個連接詞卻只有一個主要子句，結構不完整。"
+          },
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"本題是本卷新增的文法題，114 學測並未考 not until 倒裝；但學測綜合測驗第 11 題（時態與語氣）與第 18 題（aren't／won't／don't／haven't 的代動詞選擇）同屬「純文法」的題型，三題可以放在一起複習。本題的歷史內容則改寫自學測閱讀測驗第 43-46 題組第二段 The first Russian-made vodka appeared in the 15th century。"},{term:"Not until 的兩種強調寫法", pos:"句型", gloss:"① 倒裝：Not until the 15th century did Russians start making their own vodka.（not until 置首，主要子句倒裝）② 分裂句：It was not until the 15th century that Russians started making their own vodka.（用 It was…that… 包住，that 後面不倒裝）。兩種都對，但不能混用。注意倒裝版的動詞要用原形。", ex:"Not until the lights went out did we notice the storm. / It was not until the lights went out that we noticed the storm.", exZh:"直到燈熄了，我們才注意到暴風雨。"},{term:"否定副詞置首的倒裝整理", pos:"整理", gloss:"Not until／Never／Seldom／Rarely／Hardly／Little／Nowhere／Under no circumstances／No sooner 置於句首時，主詞與助動詞要倒裝。例：Never have I seen such a mess.／Little did he know what awaited him.／No sooner had she left than it began to rain. 這一組是學測文法題的常客。"}]},
+
+        { n:32, kind:"名詞（稅收）",
+          options:{A:"revenue 稅收、收益",B:"treasury 國庫、財政部",C:"consumption 消費量、消耗",D:"inspiration 靈感、啟發"}, answer:"A",
+          translation:"伏特加很快就成為國家最豐厚的稅收來源之一，所以政府幾乎沒有理由去抑制飲酒。",
+          explain:{A:"✔ 空格前面是 one of the state's richest sources of（國家最豐厚的…來源之一），而後面 so the government had little reason to discourage drinking（所以政府沒有理由抑制飲酒）說明政府從中獲利。a source of revenue 正是「收入來源」，revenue 專指政府的稅收或機構的營收。",B:"✘ treasury 是「國庫」，指的是存放錢的地方或機構（the state treasury／the Treasury 財政部）；伏特加是「填滿國庫的收入」而不是國庫本身，a source of treasury 不成立。這是本題最需要留意的誘答，因為學測原文正是 filled the state treasury with huge revenues，兩個字出現在同一句裡。",C:"✘ consumption 是「消費量」；伏特加本身不是「消費量的來源」，而且後半句的 discourage drinking 才與消費量有關，兩者位置不同。",D:"✘ inspiration 是「靈感」；政府不會把伏特加當成靈感來源，而且與稅收的因果完全無關。"},
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) revenue 與 (B) treasury ← 兩者都出自閱讀測驗第 43-46 題組內文的同一句 This soon filled the state treasury with huge revenues；(C) consumption ← 同一題組內文 it also encouraged vodka consumption；(D) inspiration ← 閱讀測驗第 41 題 (C) COVID-19 was an important source of inspiration for horror movies。本題刻意把學測同一句裡的兩個字拆成正解與誘答，考的是能不能分辨「收入」與「存放收入的地方」。"},{term:"revenue / treasury", pos:"辨析", gloss:"revenue 稅收、營收（a source of revenue／tax revenue／annual revenue；不可數或複數 revenues）／treasury 國庫、金庫（fill the treasury／the Treasury 財政部）。簡單記法：revenue 是「流進來的錢」，treasury 是「裝錢的地方」。相關：income 個人收入／profit 利潤（營收減成本）。", ex:"Tourism is the island's main source of revenue.", exZh:"觀光業是這座島主要的收入來源。"},{term:"within reach of", pos:"片語", gloss:"在…可及範圍內、買得起（putting it within reach of even low-income workers）。相關：out of reach 遙不可及／beyond one's reach 能力所不及／reach for sth 伸手去拿。相關：discourage sb from V-ing 勸阻（本句的 discourage drinking 接動名詞）／tighten control over sth 收緊對…的控制。", ex:"Cheaper models put the technology within reach of ordinary families.", exZh:"較便宜的機型讓一般家庭也買得起這項科技。"}]},
+
+        { n:33, kind:"片語（跟上）",
+          options:{A:"make up for 彌補、補償",B:"take advantage of 善加利用；佔…便宜",C:"keep pace with 跟上…的步調",D:"live up to 符合、達到（期望）"}, answer:"C",
+          translation:"改革者早在一八○○年代就發起了反酒精運動，但這些運動的擴張幾乎跟不上廉價伏特加需求的快速成長。",
+          explain:{C:"✔ 關鍵是 but 的轉折與兩個「速度」的對比：主詞是 the expansion of these campaigns（運動的擴張），受詞是 the rapid growth in demand（需求的快速成長），而 could hardly（幾乎不能）說明前者追不上後者。keep pace with 正是「跟上…的步調」，專門用來比較兩個變化的快慢。",A:"✘ make up for 是「彌補、補償」，受詞是損失或不足（make up for lost time）；需求的成長不是需要被彌補的缺口，而且它無法表達「速度上追不上」。",B:"✘ take advantage of 是「善加利用」或「佔便宜」；反酒精運動不是要利用需求的成長，方向完全相反。",D:"✘ live up to 是「符合、達到（期望或標準）」，受詞是期待或名聲（live up to expectations）；需求的成長不是一個要被達成的標準。"},
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) make up for ← 綜合測驗第 14 題 (A)；(B) take advantage of、(C) keep pace with、(D) live up to 這三個片語本身在 114 學測中未出現，是本卷新增的選項（學測第 14 題的另外三個選項是 kept track of／gave rise to／looked out for；advantage 這個字則以名詞形式出現在綜合測驗第 19 題 (D) significant advantages 與閱讀測驗第 41 題 (B) disadvantages）。本題把學測第 14 題的「片語動詞四選一」題型保留下來，但換成另一組更常考的片語。"},{term:"keep pace with", pos:"片語", gloss:"跟上…的步調（keep pace with demand／keep pace with technological change）。n. pace 步調、速度（at a slow pace／set the pace 定調／pick up the pace 加快腳步）。同義：keep up with／keep abreast of（跟上最新消息）。反義：lag behind 落後於／fall behind。", ex:"Supply simply could not keep pace with demand.", exZh:"供給根本跟不上需求。"},{term:"as early as", pos:"片語", gloss:"早在（launched anti-alcohol campaigns as early as the 1800s）。用來強調時間之早。相關：as late as 遲至／as recently as 最近才／no later than 不遲於。相關：launch 發起、推出（launch a campaign／launch a product）／reformer 改革者（v. reform）／considerably 相當大幅地。", ex:"Warnings appeared as early as 1995.", exZh:"早在一九九五年就出現了警告。"}]}
+      ]
+    }
+    ]
+  },
+  /* ===================== 四、文意選填 ===================== */
+  {
+    id:"fb", label:"四、文意選填",
+    bank:{A:"regulars 常客",B:"glaring 顯而易見的",C:"priced 定價的",D:"head for 前往",E:"borders 近乎（border on）",F:"trending 熱門的",G:"confined 被限制的",H:"in place of 代替"},
+    groups:[{
+      passage:`Picture a hotel room barely bigger than a bed, and you have a capsule hotel. The first one opened in Osaka in 1979, offering office workers who had missed the last train home a cheap place to sleep. Reasonably __34__ and located near busy business districts, capsule hotels soon drew a steady stream of guests. Some salarymen stayed so often that they became __35__ , greeted by name at the front desk.
+
+A typical capsule is long enough to lie down in and just high enough to sit up in. Each guest's sleeping area is __36__ to this narrow space, with only a thin curtain separating the capsule from the hallway.
+__37__ a closet, each guest gets a small locker, and bathrooms are shared. For some guests, the space is so restricted that their discomfort __38__ on panic.
+
+Despite these limitations, capsule hotels have become a(n) __39__ topic on social media, where travelers post photos of their futuristic pods. Newer chains offer stylish interiors, free Wi-Fi, and soft lighting. The most __40__ problem, however, is noise, as every snore next door comes through the walls. Because the lockers are tiny, travelers with bulky luggage may want to __41__ an ordinary hotel instead. Anyone thinking of booking a capsule hotel should weigh the low price against these drawbacks.`,
+      zh:`想像一間幾乎只比一張床大一點的旅館房間，那就是膠囊旅館。第一間膠囊旅館於一九七九年在大阪開幕，為那些錯過末班車回家的上班族提供一個便宜的睡覺地方。價格合理，又位於繁忙商業區附近，膠囊旅館很快就吸引了穩定的客源。有些上班族住得太頻繁，甚至成了常客，一到櫃台就被直接叫出名字。
+
+典型的膠囊長度足以躺下，高度則剛好能坐起身。每位房客的睡眠空間都被限制在這個狹窄的範圍內，只有一道薄薄的簾子把膠囊與走廊隔開。取代衣櫃的是，每位房客只拿到一個小置物櫃，浴室則是共用的。對某些房客來說，這個空間窄到讓他們的不適幾乎接近恐慌。
+
+儘管有這些限制，膠囊旅館已經成為社群媒體上的熱門話題，旅客會在上面貼出自己那充滿未來感的艙房照片。較新的連鎖旅館提供時尚的室內設計、免費無線網路和柔和的燈光。然而最明顯的問題是噪音，因為隔壁每一聲打呼都會穿牆而來。由於置物櫃很小，帶著大件行李的旅客可能會想改去一般的旅館。任何考慮預訂膠囊旅館的人，都該把低廉的價格和這些缺點放在一起衡量。`,
+      questions:[
+        { n:34, kind:"過去分詞（be reasonably priced）", answer:"C", answerText:"priced 定價的（be reasonably priced 價格合理）",
+          translation:"價格合理，又位於繁忙商業區附近，膠囊旅館很快就吸引了穩定的客源。",
+          why:"先看結構：空格前是副詞 Reasonably，後面緊接 and located near busy business districts，所以空格必須是一個能與 located 對等並列的過去分詞。單字庫裡的過去分詞只有 priced（C）與 confined（G）兩個。再看語意：be reasonably priced 是「價格合理」的固定說法，與下一句的 a cheap place to sleep（便宜的睡覺地方）以及最後一段的 the low price 完全呼應。confined 必須接 to（be confined to sth），而且 Reasonably confined 語意不通，所以刪去。",
+          notes:[{term:"單字庫選項的學測出處", pos:"學測對照", gloss:"八個選項逐一對照：(A) regulars ← 綜合測驗第 17 題 (A) are not regular；(B) glaring ← 詞彙題第 3 題 (D) glaring；(C) priced ← 閱讀測驗第 43-46 題組內文 causing its prices to drop sharply；(D) head for ← 文意選填第 21-30 題組內文 funerals of heads of state（名詞的 head）；(E) borders ← 詞彙題第 1 題 (A) border（名詞「邊界」）；(F) trending ← 詞彙題第 2 題 (D) trend；(G) confined ← 混合題第 47-50 題組內文 capture, confine, or breed other species；(H) in place of ← 114 學測中未出現，是本卷新增的選項。另外，本篇文章本身改寫自學測篇章結構第 31-34 題組（同樣是膠囊旅館），兩篇可以並看。"},{term:"be priced", pos:"用法", gloss:"定價為（be reasonably priced 價格合理／be competitively priced 價格有競爭力／be priced at $30 定價三十美元／be priced out of the market 因價格過高而被市場淘汰）。n. price 價格；adj. pricey 昂貴的；n. pricing 定價。注意「價格合理」不說 the price is reasonably，而是 be reasonably priced 或 the price is reasonable。", ex:"The hotel is modest but reasonably priced.", exZh:"這間旅館雖然簡樸，但價格合理。"},{term:"分詞片語置句首的對等並列", pos:"句型", gloss:"Reasonably priced and located near busy business districts, capsule hotels soon drew…（＝Because they were reasonably priced and located near…）。兩個過去分詞 priced 與 located 由 and 連接，共用同一個邏輯主詞 capsule hotels。解題關鍵：看到 and + 分詞，就知道空格要填同一種分詞，這是文意選填最快的刪去法。", ex:"Carefully packed and clearly labeled, the samples arrived intact.", exZh:"這些樣本包裝仔細、標示清楚，完好無損地送到了。"},{term:"a steady stream of", pos:"片語", gloss:"源源不絕的、穩定的（a steady stream of guests／a steady stream of complaints）。相關：draw 吸引（drew a steady stream of guests；三態 draw-drew-drawn）／miss the last train 錯過末班車／salaryman 上班族（日式英文，複數 salarymen）。", ex:"The new café drew a steady stream of students.", exZh:"這家新咖啡店吸引了源源不絕的學生。"}]},
+
+        { n:35, kind:"名詞（become + 補語）", answer:"A", answerText:"regulars 常客",
+          translation:"有些上班族住得太頻繁，甚至成了常客，一到櫃台就被直接叫出名字。",
+          why:"空格前面是 they became，became 是不完全不及物動詞，後面要接名詞或形容詞當主詞補語；而空格後面的 greeted by name at the front desk（在櫃台被直接叫出名字）說明這些人是旅館認得的人。單字庫裡唯一的名詞就是 regulars（常客），語意與結構同時成立。注意 regular 當形容詞是「規律的、一般的」，加 s 變成可數名詞才是「常客、老顧客」，這個名詞用法正是本題的考點。",
+          notes:[{term:"本題答案出處", pos:"學測對照", gloss:"(A) regulars ← 綜合測驗第 11-15 題組之後的第 17 題 (A) are not regular。學測考的是形容詞 regular（規律的），本卷改考它的名詞複數 regulars（常客），同一個字兩種詞性剛好對照。"},{term:"regular", pos:"n. / adj.", gloss:"① n. 常客、老顧客（become regulars／the bar's regulars）② adj. 規律的、定期的（regular exercise／on a regular basis）③ adj. 一般的、標準的（a regular coffee）。adv. regularly 定期地；n. regularity 規律性。本題考的是最容易被忽略的名詞義。", ex:"After a month of daily visits, he was one of the regulars.", exZh:"每天都來了一個月之後，他已經是常客之一。"},{term:"so + adv. + that…", pos:"句型", gloss:"如此…以至於（stayed so often that they became regulars）。注意 so 後面接形容詞或副詞，such 後面接名詞片語（such a cheap room that…）。本篇第二段還有一個 so restricted that their discomfort borders on panic，同一篇出現兩次，可以一起標給學生看。", ex:"The line moved so slowly that half the crowd left.", exZh:"隊伍移動得如此緩慢，有一半的人都走了。"},{term:"greet sb by name", pos:"片語", gloss:"直呼其名地問候（greeted by name at the front desk）。by name 是「指名、以名字」（know sb by name 只知道名字／mention sb by name 指名提到）。相關：front desk 櫃台（＝reception）／be greeted with applause 受到掌聲歡迎。", ex:"The owner greets every customer by name.", exZh:"老闆會叫得出每一位顧客的名字來招呼他們。"}]},
+
+        { n:36, kind:"過去分詞（be confined to）", answer:"G", answerText:"confined 被限制的（be confined to sth）",
+          translation:"每位房客的睡眠空間都被限制在這個狹窄的範圍內，只有一道薄薄的簾子把膠囊與走廊隔開。",
+          why:"空格前面是 is，後面是 to this narrow space，所以要填一個能構成被動語態又能搭配介系詞 to 的過去分詞。單字庫剩下的過去分詞只有 confined，而 be confined to sth 正是「被限制、被局限在…範圍內」的固定搭配。語意上前一句才說膠囊只夠躺下與坐起，後面又說只有一道薄簾隔開走廊，都在強調空間狹小，完全吻合。",
+          notes:[{term:"本題答案出處", pos:"學測對照", gloss:"(G) confined ← 混合題第 47-50 題組的網路留言內文 What gives humans the right to capture, confine, or breed other species?。學測用的是原形動詞 confine（圈養），本卷改考 be confined to 的被動搭配。"},{term:"be confined to", pos:"片語", gloss:"被限制在、局限於（be confined to a narrow space／be confined to bed 臥床不起／The damage was confined to the roof.）。n. confinement 監禁、限制（solitary confinement 單獨監禁）；adj. confined 狹小的、密閉的（a confined space）。同義：be restricted to／be limited to。", ex:"Discussion was confined to budget issues.", exZh:"討論被限制在預算問題上。"},{term:"with + O + V-ing（附帶狀況）", pos:"句型", gloss:"with only a thin curtain separating the capsule from the hallway（只有一道薄簾把膠囊與走廊隔開）。with + 受詞 + 現在分詞表「附帶的同時狀況」，受詞與分詞之間是主動關係；若是被動則用過去分詞（with the door locked）。相關：separate A from B 把 A 與 B 分開／hallway 走廊。", ex:"She sat at the window with the rain streaming down the glass.", exZh:"她坐在窗邊，雨水順著玻璃流下。"},{term:"long enough to V / high enough to V", pos:"句型", gloss:"long enough to lie down in／high enough to sit up in（長度足以躺下／高度足以坐起）。enough 修飾形容詞時要放在形容詞「後面」（good enough，不說 enough good）。注意句尾的介系詞 in 不能漏，因為 lie down in the capsule 的 in 必須保留。相關：lie down 躺下／sit up 坐起身。", ex:"The box is big enough to put a laptop in.", exZh:"這個盒子大到可以放進一台筆電。"}]},
+
+        { n:37, kind:"介系詞片語（代替）", answer:"H", answerText:"in place of 代替、取代",
+          translation:"取代衣櫃的是，每位房客只拿到一個小置物櫃，浴室則是共用的。",
+          why:"空格在句首，後面接名詞 a closet，再用逗號接完整的主要子句 each guest gets a small locker，所以空格要填一個能帶名詞受詞、置於句首當副詞用的介系詞片語。單字庫裡唯一的介系詞片語就是 in place of（代替）。語意上也完全成立：膠囊旅館沒有衣櫃，取而代之的是小置物櫃。另外要注意 head for（D）雖然也接名詞，但它是動詞片語，不能放句首當副詞修飾整句。",
+          notes:[{term:"本題答案出處", pos:"學測對照", gloss:"(H) in place of ← 114 學測全卷中未出現，是本卷新增的選項。學測篇章結構第 31-34 題組的對應段落寫的是 Each capsule is equipped with a comfortable mattress, a small light…，本卷把「設備清單」改寫成 in place of a closet 的對比句型。"},{term:"in place of / in the place of", pos:"片語", gloss:"代替、取而代之（In place of a closet, each guest gets a small locker.）。同義：instead of／in lieu of（較正式）／as a substitute for。注意區分：in place 就位、到位（Everything is in place.）／take place 發生／take the place of 取代（Robots have taken the place of workers.）。", ex:"In place of dessert, they served fresh fruit.", exZh:"他們用新鮮水果取代了甜點。"},{term:"instead of / instead 的位置", pos:"辨析", gloss:"instead of 是介系詞片語，後面一定要接名詞或動名詞（instead of a closet／instead of going）；instead 是副詞，單獨使用，放句首或句尾（…may want to head for an ordinary hotel instead.）。本篇第三段的句尾 instead 正是副詞用法，與本題的介系詞片語剛好對照。", ex:"He didn't complain; he smiled instead.", exZh:"他沒有抱怨，反而笑了。"},{term:"locker / closet", pos:"辨析", gloss:"locker 置物櫃、寄物櫃（a school locker／a coin locker）／closet 衣櫃、壁櫥（內嵌在牆裡的）／wardrobe 衣櫥（可移動的大型家具）／cabinet 櫥櫃（a filing cabinet／a medicine cabinet）。相關：bathrooms are shared 浴室共用（shared facilities 共用設施）。"}]},
+
+        { n:38, kind:"動詞（border on 近乎）", answer:"E", answerText:"borders 近乎（border on sth）",
+          translation:"對某些房客來說，這個空間窄到讓他們的不適幾乎接近恐慌。",
+          why:"空格是 that 子句裡唯一缺動詞的位置：主詞是 their discomfort（他們的不適），空格後面是 on panic。單字庫裡能當動詞又能搭配 on 的只有 borders，而 border on sth 正是「近乎、幾乎等於」。主詞 discomfort 是不可數單數，所以動詞要加 s，這也是本題為什麼給的是 borders 而不是 border。語意上前面 the space is so restricted（空間如此受限）正好導出「不適幾乎變成恐慌」的程度。",
+          notes:[{term:"本題答案出處", pos:"學測對照", gloss:"(E) borders ← 詞彙題第 1 題 (A) border。學測考的是名詞 border（邊界、邊緣），與 timer／container／marker 一起當誘答；本卷改考動詞片語 border on（近乎），同一個字從名詞換成動詞。"},{term:"border on", pos:"片語動詞", gloss:"① 近乎、幾乎等於（discomfort borders on panic／enthusiasm bordering on obsession）② 與…接壤（Spain borders on France.）。n. border 邊界、邊緣（cross the border／the border between A and B）。同義（第一義）：verge on／come close to。注意主詞是單數抽象名詞時要加 s。", ex:"His confidence borders on arrogance.", exZh:"他的自信近乎自大。"},{term:"so + adj. + that…（結果）", pos:"句型", gloss:"the space is so restricted that their discomfort borders on panic（空間如此受限，以至於…）。這是本篇第二次出現的 so…that 結構（第一次在第 35 題所在句）。注意 so 後接形容詞／副詞，such 後接名詞片語。相關：restricted 受限的（a restricted area 禁區）／discomfort 不適（dis- + comfort）／panic 恐慌（panic-panicked-panicked，拼法要加 k）。", ex:"The room was so dark that I could not read the sign.", exZh:"房間太暗，我看不清那塊牌子。"},{term:"For some guests, …", pos:"用法", gloss:"對某些房客來說（句首的 For + 人，表「就…而言」）。同義：To some guests／As far as some guests are concerned／In the eyes of some guests。注意中文「對…來說」常被誤寫成 For somebody to say，應寫成 For sb, S + V 或 To sb, S + V。"}]},
+
+        { n:39, kind:"形容詞（熱門的）", answer:"F", answerText:"trending 熱門的、正在流行的",
+          translation:"儘管有這些限制，膠囊旅館已經成為社群媒體上的熱門話題，旅客會在上面貼出自己那充滿未來感的艙房照片。",
+          why:"空格夾在 a(n) 與名詞 topic 之間，所以要填形容詞。單字庫剩下的形容詞有 trending（F）與 glaring（B）兩個。再看後半句 on social media, where travelers post photos（在社群媒體上，旅客會貼照片），a trending topic 正是「熱門話題」的固定說法。glaring 是「顯而易見的、刺眼的」，通常修飾 error／problem／omission 這類負面名詞，放在這裡語意不合，而且它要留給第 40 題的 The most ___ problem。",
+          notes:[{term:"本題答案出處", pos:"學測對照", gloss:"(F) trending ← 詞彙題第 2 題 (D) trend。學測考的是名詞 trend（趨勢、流行），與 produce／fashion／brand 一起當選項；本卷改考它的現在分詞形容詞 trending（熱門的），是社群媒體時代的新用法。"},{term:"trending", pos:"adj.", gloss:"（在社群媒體上）熱門的、正在瘋傳的（a trending topic／trending on X）。n. trend 趨勢、流行（a growing trend／set a trend 開創潮流／follow the trend 跟風）；adj. trendy 時髦的。相關：go viral 爆紅、瘋傳。注意 trending 幾乎只用在網路熱度的語境。", ex:"The hashtag was trending worldwide within an hour.", exZh:"這個標籤一小時內就在全球爆紅。"},{term:"a(n) 的提示與陷阱", pos:"技巧", gloss:"試卷寫 a(n) 是刻意不洩漏答案的字首是母音還是子音；反過來說，只要題目直接給了 a 或 an，就可以立刻刪掉一半選項。這是文意選填與克漏字最便宜的得分技巧，考生要養成先看冠詞的習慣。"},{term:"Despite / where 的用法", pos:"句型", gloss:"Despite these limitations（儘管有這些限制）：despite 是介系詞，後面接名詞，不接子句（不說 despite that）；若要接子句用 although／though。where travelers post photos 是關係副詞引導的補述用法，先行詞是 social media（地點概念）。相關：limitation 限制／futuristic 充滿未來感的／pod 艙、豆莢（capsule hotel 又叫 pod hotel）。", ex:"Despite the rain, the parade went on.", exZh:"儘管下雨，遊行還是照常進行。"}]},
+
+        { n:40, kind:"形容詞（最高級修飾）", answer:"B", answerText:"glaring 顯而易見的、再明顯不過的",
+          translation:"然而最明顯的問題是噪音，因為隔壁每一聲打呼都會穿牆而來。",
+          why:"空格位於 The most 與名詞 problem 之間，所以要填形容詞構成最高級。第 39 題已經用掉 trending，單字庫剩下的形容詞只有 glaring。語意上也最貼切：glaring 本義是「刺眼的」，引申為「明顯到無法忽視的」，最常搭配的名詞正是 problem、error、omission 這類負面字；後面 as every snore next door comes through the walls（隔壁每一聲打呼都穿牆而來）更證明這個缺點藏不住。",
+          notes:[{term:"本題答案出處", pos:"學測對照", gloss:"(B) glaring ← 詞彙題第 3 題 (D) glaring，與 blurring／trimming／draining 一起當選項（學測第 3 題的答案是 (A) blurring）。本卷把學測的誘答選項升級成正解，考的是 a glaring problem 這個固定搭配。本題對應的學測原文則是篇章結構第 31-34 題組的選項 (B) The room's thin plastic walls easily transmit the sound of snoring made by neighboring guests."},{term:"glaring", pos:"adj.", gloss:"① 顯而易見的、再明顯不過的（a glaring problem／a glaring error／a glaring omission）② 刺眼的（glaring sunlight）③ 怒目而視的。v. glare 怒視（glare at sb）、發出強光；n. glare 強光、怒視。同義（第一義）：obvious／blatant／conspicuous。", ex:"The report contained one glaring omission.", exZh:"這份報告裡有一個明顯的遺漏。"},{term:"the most + adj. 的最高級", pos:"文法", gloss:"The most glaring problem…（最明顯的問題）。三個音節以上的形容詞用 the most 構成最高級；最高級前面的 the 不可省略（除了當副詞最高級或 most 表「大多數」時）。注意 most 不加 the 時意思是「大多數的」（most problems 大多數問題），語意完全不同。", ex:"That was the most convincing argument of the night.", exZh:"那是當晚最有說服力的論點。"},{term:"come through / snore", pos:"用法", gloss:"come through the walls 穿牆而來（聲音、光線穿透）／come through 也可指「（消息）傳來、（申請）通過」。n./v. snore 打呼（every snore next door／He snores loudly.）／next door 隔壁的、在隔壁（the family next door）。相關：weigh A against B 權衡 A 與 B（weigh the low price against these drawbacks）／drawback 缺點。", ex:"I could hear every word coming through the thin wall.", exZh:"透過那道薄牆，我每一個字都聽得見。"}]},
+
+        { n:41, kind:"片語動詞（前往）", answer:"D", answerText:"head for 前往、朝…去",
+          translation:"由於置物櫃很小，帶著大件行李的旅客可能會想改去一般的旅館。",
+          why:"空格前面是 may want to，所以要填原形動詞；空格後面直接接名詞 an ordinary hotel，所以需要能帶受詞的動詞片語。單字庫剩下的就是 head for（前往、朝…去），語意與結構都成立。句尾的 instead（改為、反而）也是關鍵線索：它表示旅客放棄膠囊旅館而「改去」別處，正好與 head for 的方向性吻合。",
+          notes:[{term:"本題答案出處", pos:"學測對照", gloss:"(D) head for ← 文意選填第 21-30 題組內文 as well as funerals of heads of state（學測用的是名詞 head「元首」，head of state 國家元首）。本卷改考動詞片語 head for（前往），同一個字從名詞換成動詞片語。"},{term:"head for", pos:"片語動詞", gloss:"前往、朝…去（head for an ordinary hotel／head for home／We're heading for trouble. 我們要出事了）。也可說 head to／head toward。相關：be headed for sth 正朝…而去（The economy is headed for a slowdown.）／head off 出發；阻止。n. head 頭；元首（head of state）；v. head 率領（head a committee）。", ex:"After the meeting she headed straight for the airport.", exZh:"會議結束後她直接前往機場。"},{term:"bulky luggage", pos:"用法", gloss:"大件（而笨重）的行李。adj. bulky 體積大的、笨重的（bulky furniture）；n. bulk 體積、大批（in bulk 大量地）。注意 luggage／baggage 都是不可數名詞，不加 s，要算件數用 a piece of luggage／three pieces of luggage。相關：ordinary 一般的、普通的（an ordinary hotel）。", ex:"Travelers with bulky luggage should check in early.", exZh:"帶著大件行李的旅客應該提早報到。"},{term:"Anyone thinking of V-ing", pos:"句型", gloss:"Anyone thinking of booking a capsule hotel should weigh…（任何考慮預訂膠囊旅館的人都該權衡…）。現在分詞片語後位修飾 anyone，等於 Anyone who is thinking of booking…。think of V-ing 考慮做某事（＝consider V-ing）。相關：weigh A against B 權衡／drawback 缺點、不利之處（＝downside／disadvantage）。", ex:"Anyone wanting a refund must keep the receipt.", exZh:"任何想退款的人都必須保留收據。"}]}
+      ]
+    }]
+  },
+
+  /* ===================== 五、翻譯 ===================== */
+  {
+    id:"tr", label:"五、翻譯",
+    groups:[{
+      questions:[
+        { n:42, kind:"中譯英",
+          stem:"人類的想像和創意是科技進步最大的驅動力。",
+          answerText:"Human imagination and creativity is / are the biggest driving force for technological advancement.",
+          why:"原卷依斜線分成四個計分段落：Human imagination ∥ and creativity ∥ is/are the biggest driving force ∥ for technological advancement。① 人類的想像 → Human imagination（imagination 是不可數名詞，不加 s；不要寫成形容詞 imaginative 或 imaginary）。② 和創意 → and creativity（creativity 也是不可數，不說 creativities；寫 creative 是形容詞，錯）。③ 是…最大的驅動力 → is / are the biggest driving force（參考答案同時接受 is 與 are：把「想像和創意」當成一個整體概念時用 is，當成兩樣東西時用 are；因為有最高級 biggest，前面的 the 絕對不能漏）。④ 科技進步 → for technological advancement（也可寫 technological progress／advances in technology；介系詞用 for 或 behind 都可以）。常見錯誤：driving force 漏掉冠詞 the、advancement 誤寫成動詞 advance、或把「驅動力」直譯成 power。",
+          notes:[{term:"本題出處", pos:"學測對照", gloss:"本題與 114 學測第貳部分「一、中譯英」第 1 題完全相同（原卷照錄），連中文標點都一樣，所以出處就是學測中譯英本身。下一題（第 43 題）則對應學測中譯英第 2 題。"},{term:"driving force", pos:"片語", gloss:"驅動力、推動力（the biggest driving force for／behind sth／the driving force behind the reform）。同義：the main force behind／the key driver of／the impetus for。注意是 driving force 而不是 drive force；也可寫 the driving force behind technological advancement。", ex:"Curiosity is the driving force behind most scientific discovery.", exZh:"好奇心是多數科學發現背後的驅動力。"},{term:"imagination / creativity 的詞類變化", pos:"整理", gloss:"imagination 想像力（n. 不可數）／imagine 想像（v.）／imaginative 富想像力的（形容人或作品）／imaginary 虛構的、想像中的（形容不存在的事物）。creativity 創造力（n. 不可數）／create 創造（v.）／creative 有創意的（adj.）／creation 創作品。這兩組字的形容詞最容易被混用，翻譯題一定要先確認要填的是名詞還是形容詞。", ex:"Her imaginative use of color won the prize; an imaginary friend is not real.", exZh:"她在色彩上富有想像力的運用得了獎；而想像中的朋友並不真實。"},{term:"technological advancement", pos:"用法", gloss:"科技進步（technological advancement／technological progress／advances in technology）。n. advancement 進步、提升（也指「升遷」：career advancement）；v. advance 推進、前進；adj. advanced 先進的。注意 progress 是不可數名詞（不說 a progress／progresses），advance 當名詞時則常用複數 advances。", ex:"Few fields have seen such rapid technological advancement.", exZh:"少有領域出現過這麼快速的科技進步。"}]},
+
+        { n:43, kind:"中譯英",
+          stem:"過去在科幻電影中出現的神奇物件，現在正逐一成真。",
+          answerText:"Amazing objects that appeared in sci-fi movies in the past are now becoming reality one by one.",
+          why:"原卷依斜線分成四個計分段落：Amazing objects ∥ that appeared in sci-fi movies in the past ∥ are now becoming ∥ reality one by one。① 神奇物件 → Amazing objects（用複數，因為後面說「逐一」成真；也可寫 magical／wonderful objects 或 items／gadgets）。② 過去在科幻電影中出現的 → that appeared in sci-fi movies in the past（關係子句修飾 objects，動詞配合 in the past 用過去式 appeared；也可用分詞片語 appearing in sci-fi movies 或 that used to appear）。③ 現在正…成真 → are now becoming（現在進行式配合 now，主詞是複數所以用 are）。④ 逐一成真 → reality one by one（become reality 成為現實，此處 reality 當不可數用，不加冠詞；one by one 逐一，也可寫 one after another）。常見錯誤：主詞複數卻寫 is、把 appeared 寫成現在式與 in the past 衝突、以及把「成真」寫成 become true（正確說法是 come true 或 become a reality）。",
+          notes:[{term:"本題出處", pos:"學測對照", gloss:"本題與 114 學測第貳部分「一、中譯英」第 2 題完全相同（原卷照錄）。這兩題中譯英的主題（科技進步、科幻成真）也正好與學測閱讀測驗第 35-38 題組（交通號誌與自動駕駛車的發展）呼應，可以放在一起當作「科技」主題的複習。"},{term:"come true / become a reality", pos:"辨析", gloss:"come true 成真（主詞多為 dream／wish／prediction：His dream came true.）／become a reality 成為現實（主詞多為計畫、構想）／make sth a reality 讓某事成真。注意不說 become true（這是常見的中式英文）。本題參考答案用的是 becoming reality（不加冠詞的抽象用法），寫成 are coming true 也可以。", ex:"What was once science fiction is fast becoming reality.", exZh:"曾經只是科幻的東西，正快速成為現實。"},{term:"one by one", pos:"片語", gloss:"逐一、一個一個地（are becoming reality one by one／She checked the names one by one.）。同義：one after another 一個接一個／one at a time 一次一個。區別：little by little 漸漸地／side by side 並肩。相關：sci-fi 科幻（＝science fiction，形容詞用法：a sci-fi movie）。", ex:"The lights went out one by one.", exZh:"燈一盞一盞地熄了。"},{term:"關係子句的時態一致", pos:"文法", gloss:"Amazing objects that appeared in sci-fi movies in the past are now becoming reality.（過去出現的物件，現在正在成真。）關係子句裡的 appeared 搭配 in the past 用過去式，主要子句的 are becoming 搭配 now 用現在進行式，兩個時態刻意不同，正是本題「過去 vs. 現在」對比的關鍵。翻譯時若把兩個動詞都寫成同一個時態，就會失分。", ex:"The methods that worked ten years ago are now failing.", exZh:"十年前有效的方法，現在正逐漸失靈。"}]}
+      ]
+    }]
+  }
+  ]
+};
+
+/* ==========================================================================
+   ②  以下為程式碼，一般情況不需要修改。
+   ========================================================================== */
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const wordOf = q => q.options ? q.options[q.answer] : (q.answerText || '');
+const allQ = [];
+EXAM.sections.forEach(s => s.groups.forEach(g => g.questions.forEach(q => { q.__sid = s.id; allQ.push(q); })));
+const findQ = (n, sid) => allQ.find(q => String(q.n) === String(n) && (sid == null || q.__sid === sid));
+
+document.getElementById('brand').textContent = EXAM.brand;
+document.getElementById('examTitle').textContent = EXAM.title;
+document.getElementById('examMeta').textContent = EXAM.meta;
+
+let noteCount = 0;
+allQ.forEach(q => noteCount += (q.notes || []).length);
+
+const nav = document.getElementById('nav');
+EXAM.sections.forEach(s => {
+  const a = document.createElement('a');
+  a.className = 'chip'; a.href = '#sec-' + s.id; a.textContent = s.label.replace(/^[一二三四五六]、/, m => m);
+  nav.appendChild(a);
+});
+const noteChip = document.createElement('a');
+noteChip.className = 'chip'; noteChip.href = '#side'; noteChip.textContent = '重點表 ' + noteCount;
+nav.appendChild(noteChip);
+const toggleAll = document.createElement('button');
+toggleAll.className = 'chip solid'; toggleAll.textContent = '全部展開';
+nav.appendChild(toggleAll);
+
+function renderPassage(g, i, sid) {
+  let html = esc(g.passage);
+  g.questions.forEach(q => {
+    if (!q.evidence) return;
+    const t = esc(q.evidence);
+    if (html.includes(t)) html = html.replace(t, `<span class="hl ev" data-ev="${q.n}">${t}</span>`);
+  });
+  html = html.replace(/__(\d+)__/g, (m, n) =>
+    `<button class="blank" data-blank="${n}" aria-label="第 ${n} 題空格">${n}</button>`);
+  const body = '<div class="passage">' +
+    html.split(/\n{2,}/).map(p => '<p>' + p.replace(/\n/g, ' ') + '</p>').join('') + '</div>';
+  if (!g.zh) return body;
+  const id = sid + '-' + i;
+  return body +
+    `<button class="zhbtn" data-zh="${id}">全文中譯</button>` +
+    `<div class="zhbox" id="zh-${id}">` +
+      g.zh.split(/\n{2,}/).map(p => '<p>' + esc(p).replace(/\n/g, ' ') + '</p>').join('') +
+    '</div>';
+}
+
+function renderQ(q) {
+  const parts = [];
+  if (q.options) {
+    const ks = Object.keys(q.options);
+    parts.push('<div class="opts">' + ks.map(k =>
+      `<div class="opt"><span class="opt-k">(${k})</span><span>${esc(q.options[k])}</span></div>`).join('') + '</div>');
+  }
+  const head = `<div class="q-tag"><span class="q-n">${String(q.n).padStart(2,'0')}</span><span class="q-kind">${esc(q.kind || '')}</span></div>` +
+    (q.prompt ? `<p class="prompt">${esc(q.prompt)}</p>` : '') +
+    (q.stem ? `<p class="stem">${esc(q.stem).replace(/\n/g,'<br>')}</p>` : '');
+
+  let ans = '';
+  if (q.answers) {
+    ans = '<ul class="fills">' + q.answers.map(a =>
+      `<li class="fill"><span class="fill-k">${esc(a.k)}</span><span class="fill-w hl" data-ansmulti>${esc(a.w)}</span><span class="fill-n">${esc(a.note || '')}</span></li>`).join('') + '</ul>';
+  } else {
+    const label = q.options ? `(${q.answer}) ${esc(wordOf(q))}` :
+      (q.answer ? `(${q.answer}) ${esc(q.answerText)}` : esc(q.answerText));
+    ans = `<p class="ans"><span class="ans-k">答案</span><span class="ans-v hl" data-ans="${q.n}">${label}</span></p>`;
+  }
+
+  let expl = '';
+  if (q.explain) {
+    expl = '<ul class="lines">' + Object.keys(q.options).map(k => {
+      const right = q.multi ? q.multi.includes(k) : k === q.answer;
+      return `<li class="line ${right ? 'right' : 'wrong'}"><span class="line-k">(${k})</span><span>${esc(q.explain[k] || '')}</span></li>`;
+    }).join('') + '</ul>';
+  }
+  const why = q.why ? `<p class="why">${esc(q.why)}</p>` : '';
+  const sample = q.sample ? `<div class="sample"><p class="note-h">參考範文</p>` +
+    q.sample.split(/\n{2,}/).map(p => `<p>${esc(p).replace(/\n/g,' ')}</p>`).join('') + '</div>' : '';
+  const evid = q.evidence ? `<p class="evid"><span>文中依據</span>${esc(q.evidence)}</p>` : '';
+  const notes = (q.notes || []).length ? `<div class="note"><p class="note-h">重點整理</p>` +
+    q.notes.map(nt => `<p class="note-i"><span class="term">${esc(nt.term)}</span><span class="pos">${esc(nt.pos || '')}</span><span class="gloss">${esc(nt.gloss || '')}</span>` +
+      (nt.ex ? `<span class="ex">${esc(nt.ex)}<i>${esc(nt.exZh || '')}</i></span>` : '') + '</p>').join('') + '</div>' : '';
+
+  return `<article class="q" id="q-${q.__sid}-${q.n}" data-n="${q.n}" data-sid="${q.__sid}">
+    <div class="q-top">${head}${parts.join('')}
+      <button class="reveal" aria-expanded="false" aria-controls="body-${q.n}">看詳解</button>
+    </div>
+    <div class="body" id="body-${q.n}">
+      ${ans}${q.translation ? `<p class="zh">${esc(q.translation)}</p>` : ''}${expl}${why}${evid}${sample}${notes}
+    </div>
+  </article>`;
+}
+
+document.getElementById('main').innerHTML = EXAM.sections.map((s, i) => `
+  <section class="sec" id="sec-${s.id}">
+    <div class="sec-head">
+      <span class="sec-num">${String(i+1).padStart(2,'0')}</span>
+      <h2 class="sec-label">${esc(s.label)}</h2>
+      <span class="sec-score">${esc(s.score || '')}</span>
+    </div>
+    ${s.instruction ? `<p class="sec-inst">${esc(s.instruction)}</p>` : ''}
+    ${s.bank ? `<div class="bank${s.bankWide ? ' wide' : ''}">${Object.keys(s.bank).map(k =>
+      `<div class="bank-i" data-bank="${k}"><span>(${k})</span>${esc(s.bank[k])}</div>`).join('')}</div>` : ''}
+    ${s.groups.map((g, gi) => (g.passage ? renderPassage(g, gi, s.id) : '') + g.questions.map(renderQ).join('')).join('')}
+  </section>`).join('');
+
+const items = [];
+allQ.forEach(q => (q.notes || []).forEach(nt => items.push({ ...nt, n: q.n, sid: q.__sid })));
+document.getElementById('side').innerHTML = `
+  <p class="side-h">Notes</p>
+  <p class="side-t">本卷重點 ${items.length} 則</p>
+  <ul class="card-list">${items.map(nt => `
+    <li class="card-item"><a href="#q-${nt.sid}-${nt.n}">
+      <span class="jump">第 ${nt.n} 題</span>
+      <span class="term">${esc(nt.term)}</span><span class="pos">${esc(nt.pos || '')}</span>
+      <div class="gloss">${esc(nt.gloss || '')}</div>
+    </a></li>`).join('')}</ul>
+  <p class="side-note">點任一則可跳到出處題目。用瀏覽器列印（Ctrl／⌘ + P）會自動展開全部詳解與中譯，可直接印成講義。</p>`;
+
+document.getElementById('foot').textContent = `共 ${allQ.length} 題 · ${EXAM.footer}`;
+
+function setOpen(card, open) {
+  card.classList.toggle('open', open);
+  const btn = card.querySelector('.reveal');
+  btn.setAttribute('aria-expanded', open);
+  btn.firstChild.nodeValue = open ? '收合詳解' : '看詳解';
+  const n = card.dataset.n;
+  const sec = card.closest('.sec') || document;
+  card.querySelectorAll('.hl').forEach(h => h.classList.toggle('on', open));
+  const ev = sec.querySelector(`[data-ev="${n}"]`);
+  if (ev) ev.classList.toggle('on', open);
+  const q = findQ(n, card.dataset.sid);
+  if (q && q.answer && q.answerText) {
+    const bi = sec.querySelector(`[data-bank="${q.answer}"]`);
+    if (bi) bi.classList.toggle('used', open);
+  }
+  const bl = sec.querySelector(`[data-blank="${n}"]`);
+  if (bl) {
+    if (open) {
+      bl.classList.add('filled');
+      bl.innerHTML = `<sup>${n}</sup><span class="hl">${esc(wordOf(q))}</span>`;
+      requestAnimationFrame(() => bl.querySelector('.hl').classList.add('on'));
+    } else {
+      bl.classList.remove('filled');
+      bl.textContent = n;
+    }
+  }
+}
+document.addEventListener('click', e => {
+  const rv = e.target.closest('.reveal');
+  if (rv) { const c = rv.closest('.q'); setOpen(c, !c.classList.contains('open')); return; }
+  const zb = e.target.closest('.zhbtn');
+  if (zb) { zb.classList.toggle('on'); document.getElementById('zh-' + zb.dataset.zh).classList.toggle('on'); return; }
+  const bl = e.target.closest('.blank');
+  if (bl) {
+    const n = bl.dataset.blank;
+    const sec = bl.closest('.sec');
+    const c = (sec && sec.querySelector('.q[data-n="' + n + '"]'))
+           || document.querySelector('.q[data-n="' + n + '"]');
+    if (!c) return;
+    if (!c.classList.contains('open')) setOpen(c, true);
+    c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+});
+toggleAll.addEventListener('click', () => {
+  const open = toggleAll.textContent === '全部展開';
+  document.querySelectorAll('.q').forEach(c => setOpen(c, open));
+  toggleAll.textContent = open ? '全部收合' : '全部展開';
+});
+window.addEventListener('beforeprint', () => {
+  document.querySelectorAll('.q').forEach(c => setOpen(c, true));
+  document.querySelectorAll('.zhbox').forEach(b => b.classList.add('on'));
+  toggleAll.textContent = '全部收合';
+});
+</script>
+</body>
+</html>
