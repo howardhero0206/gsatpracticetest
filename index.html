@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>學測複習小考 詳解｜115學測</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E7EBEE; --card:#FDFDFC;
+  --ink:#10202F; --ink-2:#56687A; --ink-3:#7C8B99;
+  --rule:#C6D0D8; --pen:#17457E; --hl:#FFE773; --miss:#A34234;
+  --mono:'IBM Plex Mono',ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace;
+  --read:'Literata',Georgia,'Times New Roman',serif;
+  --han:'PingFang TC','Microsoft JhengHei','Noto Sans TC',system-ui,sans-serif;
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--han);font-size:16px;line-height:1.75}
+:focus-visible{outline:2px solid var(--pen);outline-offset:3px;border-radius:2px}
+
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule)}
+.top-in{max-width:var(--maxw);margin:0 auto;padding:14px 24px 0}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);margin:0 0 4px}
+.title{font-size:23px;font-weight:600;margin:0;line-height:1.3}
+.meta{font-family:var(--mono);font-size:12px;color:var(--ink-2);margin:4px 0 0;letter-spacing:.04em}
+.bar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:12px 0 11px;margin-top:10px;border-top:1px solid var(--rule)}
+.chip{font-family:var(--mono);font-size:12px;letter-spacing:.04em;border:1px solid var(--rule);background:transparent;color:var(--ink-2);padding:5px 10px;border-radius:999px;cursor:pointer;text-decoration:none;transition:border-color .15s,color .15s,background .15s}
+.chip:hover{border-color:var(--pen);color:var(--pen)}
+.chip.solid{margin-left:auto;border-color:var(--ink);color:var(--ink);font-weight:500}
+.chip.solid:hover{background:var(--ink);color:var(--card)}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:28px 24px 96px;display:grid;gap:36px;grid-template-columns:minmax(0,1fr) 288px}
+@media (max-width:1020px){.wrap{grid-template-columns:minmax(0,1fr);gap:44px}}
+
+.sec{margin:0 0 48px;scroll-margin-top:136px}
+.sec-head{display:flex;align-items:baseline;gap:12px;padding-bottom:9px;border-bottom:2px solid var(--ink);flex-wrap:wrap}
+.sec-num{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--ink-3)}
+.sec-label{font-size:18px;font-weight:600;margin:0}
+.sec-score{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin-left:auto}
+.sec-inst{font-size:13.5px;color:var(--ink-2);margin:9px 0 0}
+
+.bank{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin:16px 0 0}
+@media (max-width:760px){.bank{grid-template-columns:repeat(2,1fr)}}
+.bank-i{background:var(--card);padding:8px 10px;font-family:var(--read);font-size:14.5px}
+.bank-i span{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin-right:5px}
+.bank-i.used{background:#F2F5F6;color:var(--ink-3)}
+
+.passage{background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--ink);padding:22px 26px;margin:18px 0 0;font-family:var(--read);font-size:16.5px;line-height:1.95;color:#1a2836}
+.passage p{margin:0 0 1em}
+.passage p:last-child{margin-bottom:0}
+.blank{display:inline-block;min-width:70px;text-align:center;border:0;border-bottom:1.5px solid var(--ink);font-family:var(--mono);font-size:13px;color:var(--pen);cursor:pointer;background:none;padding:0 4px;line-height:1.4}
+.blank:hover{background:rgba(23,69,126,.07)}
+.blank.filled{font-family:var(--read);font-size:16.5px;color:var(--ink);border-bottom-color:transparent;min-width:0}
+.blank sup{font-family:var(--mono);font-size:10px;color:var(--ink-3);margin-right:2px}
+.zhbtn{display:block;margin:0 0 18px;background:var(--card);border:1px solid var(--rule);border-top:0;width:100%;text-align:left;padding:8px 26px;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--pen);cursor:pointer}
+.zhbtn:hover{color:var(--ink)}
+.zhbtn::after{content:' ▾'}
+.zhbtn.on::after{content:' ▴'}
+.zhbox{display:none;background:#F7F9FA;border:1px solid var(--rule);border-top:0;padding:18px 26px;margin:0 0 18px;font-size:15px;line-height:1.95;color:#22323F}
+.zhbox.on{display:block}
+.zhbox p{margin:0 0 .9em}
+.zhbox p:last-child{margin:0}
+
+.q{background:var(--card);border:1px solid var(--rule);margin:14px 0 0;scroll-margin-top:142px}
+.q-top{padding:16px 22px 14px}
+.q-tag{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.q-n{font-family:var(--mono);font-size:13px;font-weight:600}
+.q-kind{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.prompt{font-size:14.5px;line-height:1.85;color:var(--ink-2);margin:0 0 11px;padding-left:11px;border-left:2px solid var(--rule)}
+.stem{font-family:var(--read);font-size:16.5px;line-height:1.85;margin:0 0 13px;color:#1a2836}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:2px 20px}
+@media (max-width:640px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;gap:9px;font-family:var(--read);font-size:15.5px;line-height:1.6;padding:3px 0;color:#243342}
+.opt-k{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);padding-top:2px;flex:none}
+.reveal{display:block;width:100%;text-align:left;margin-top:14px;background:none;border:0;border-top:1px dashed var(--rule);padding:11px 0 0;font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--pen);cursor:pointer}
+.reveal:hover{color:var(--ink)}
+.reveal::after{content:' ▾'}
+.q.open .reveal::after{content:' ▴'}
+.q.open .reveal{color:var(--ink-3)}
+
+.body{display:none;border-top:1px solid var(--rule);background:#F7F9FA;padding:18px 22px 20px}
+.q.open .body{display:block}
+.ans{display:flex;align-items:baseline;gap:10px;margin:0 0 13px;flex-wrap:wrap}
+.ans-k{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--ink-3);flex:none;padding-top:2px}
+.ans-v{font-family:var(--read);font-size:18px;font-weight:600}
+.fills{list-style:none;margin:0 0 13px;padding:0}
+.fill{display:flex;gap:11px;align-items:baseline;padding:7px 0;border-bottom:1px dotted var(--rule)}
+.fill-k{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);flex:none;width:26px}
+.fill-w{font-family:var(--read);font-size:17px;font-weight:600;flex:none}
+.fill-n{font-size:13.5px;color:var(--ink-2);line-height:1.7}
+.zh{font-size:15px;line-height:1.85;margin:0 0 14px;color:#22323F}
+.why{font-size:14.5px;line-height:1.85;margin:0 0 4px;color:#22323F;border-top:1px solid var(--rule);padding-top:12px}
+.lines{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.line{display:flex;gap:11px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:14.5px;line-height:1.75;color:var(--ink-2)}
+.line-k{font-family:var(--mono);font-size:12.5px;flex:none;width:28px;color:var(--ink-3);padding-top:2px}
+.line.right{color:var(--ink)}
+.line.right .line-k{color:var(--ink);font-weight:600}
+.line.right .line-k::after{content:'✓';display:block;font-size:12px;line-height:1.3}
+.line.wrong .line-k{color:var(--miss);opacity:.85}
+.line.wrong .line-k::after{content:'✗';display:block;font-size:12px;line-height:1.3}
+.evid{margin:15px 0 0;font-family:var(--read);font-size:14.5px;line-height:1.8;color:var(--ink-2);padding-left:13px;border-left:2px solid var(--hl)}
+.evid span{font-family:var(--han);font-size:11px;letter-spacing:.14em;color:var(--ink-3);display:block;margin-bottom:3px}
+
+.hl{background-image:linear-gradient(transparent 12%,var(--hl) 12%,var(--hl) 90%,transparent 90%);background-repeat:no-repeat;background-size:0% 100%;transition:background-size .55s cubic-bezier(.2,.75,.3,1);border-radius:1px}
+.hl.on{background-size:100% 100%}
+
+.sample{margin:15px 0 0;border:1px solid var(--rule);border-left:3px solid var(--ink);background:var(--card);padding:16px 20px}
+.sample p:not(.note-h){font-family:var(--read);font-size:15.5px;line-height:1.9;color:#1a2836;margin:0 0 1em}
+.sample p:last-child{margin-bottom:0}
+.bank.wide{grid-template-columns:1fr}
+.bank.wide .bank-i{font-size:15px;line-height:1.7;padding:10px 14px}
+.note{margin:15px 0 0;border:1px solid var(--rule);background:var(--card);padding:13px 16px}
+.note-h{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin:0 0 9px}
+.note-i{margin:0;padding:9px 0 0;border-top:1px dotted var(--rule)}
+.note-i:first-of-type{border-top:0;padding-top:0}
+.term{font-family:var(--read);font-size:16px;font-weight:600}
+.pos{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:0 6px}
+.gloss{font-size:14.5px}
+.ex{font-family:var(--read);font-size:14px;color:var(--ink-2);line-height:1.7;margin:3px 0 0;display:block}
+.ex i{font-family:var(--han);font-style:normal;font-size:13px;color:var(--ink-3);display:block}
+
+.side{position:sticky;top:136px;align-self:start;max-height:calc(100vh - 164px);overflow:auto;padding-right:4px}
+@media (max-width:1020px){.side{position:static;max-height:none;scroll-margin-top:136px}}
+.side-h{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);margin:0 0 3px}
+.side-t{font-size:16px;font-weight:600;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.card-list{margin:0;padding:0;list-style:none}
+.card-item{border-bottom:1px solid var(--rule);padding:11px 0}
+.card-item a{display:block;text-decoration:none;color:inherit}
+.card-item a:hover .term{background:var(--hl)}
+.jump{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);float:right;padding-top:5px}
+.side-note{font-size:12.5px;color:var(--ink-3);line-height:1.7;margin:16px 0 0}
+.foot{max-width:var(--maxw);margin:0 auto;padding:0 24px 48px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink-3)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+@media print{
+  body{background:#fff;font-size:10.5pt}
+  .top,.side,.reveal,.foot,.zhbtn{display:none!important}
+  .wrap{display:block;max-width:none;padding:0}
+  .q .body{display:block!important}
+  .zhbox{display:block!important}
+  .q{break-inside:avoid;border-color:#999;margin-bottom:9pt}
+  .passage{break-inside:avoid}
+  .hl{background-size:100% 100%!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <p class="eyebrow" id="brand"></p>
+    <h1 class="title" id="examTitle"></h1>
+    <p class="meta" id="examMeta"></p>
+    <nav class="bar" id="nav"></nav>
+  </div>
+</header>
+
+<div class="wrap"><main id="main"></main><aside class="side" id="side"></aside></div>
+<p class="foot" id="foot"></p>
+
+<script>
+/* ==========================================================================
+   ①  題目與詳解全部寫在下面的 EXAM 物件裡。要改題、加題、修字，只動這裡。
+
+   section（大題）：{ id, label, score, instruction, bank?, groups: [...] }
+   group（同一篇文章的題組）：{ passage?, zh?, questions: [...] }
+       passage 裡寫 __7__ 就會變成可點的空格，數字對應題號。
+       zh 是全文中譯，會做成可展開的按鈕。
+
+   question 依題型三選一：
+     選擇題   { n, kind, stem, options:{A..D}, answer:"B", translation, explain:{A..D}, evidence?, notes? }
+     單一填答 { n, kind, stem, answerText:"prejudice", why, notes? }
+     多格填答 { n, kind, prompt, stem, answers:[{k:"①", w:"字", note:"說明"}], notes? }
+   ========================================================================== */
+const EXAM = {
+  brand: "學測複習小考",
+  title: "學測複習小考 詳解｜115學測",
+  meta: "Instructor: Howard Chang　·　範圍：115學測",
+  footer: "115-1 KGHS 115 學測小考",
+  sections: [
+
+  /* ===================== 一、詞彙題 ===================== */
+  {
+    id:"voc", label:"一、詞彙題",
+    groups:[{
+      questions:[
+        { n:1, kind:"名詞（漲價）",
+          stem:"The sudden __________ in bus fares has upset many students, who now have to spend more of their pocket money getting to school.",
+          options:{A:"crash 暴跌；撞毀",B:"drift 漂流；緩慢的變動",C:"hike（價格、費用的）大幅調漲",D:"tumble 暴跌；跌倒"}, answer:"C",
+          translation:"公車票價突然大幅調漲，讓許多學生很不高興，他們現在得花更多零用錢才能到學校。",
+          explain:{
+            C:"✔ 關鍵線索在關係子句 who now have to spend more of their pocket money（他們現在得花更多零用錢）：票價一定是往「上」走。hike 當名詞就是「（價格、費用）大幅調漲」，固定搭配是 a hike in prices／a price hike，而且特別常與 sudden、sharp 連用。",
+            A:"✘ crash 是「暴跌、崩盤」(a stock market crash) 或「撞毀」(a car crash)，方向往下，與「花更多錢」矛盾。",
+            B:"✘ drift 是「漂流」或「緩慢而不明確的變動」(a drift toward inflation)，強調慢；但題目說 sudden（突然的），語意互斥。",
+            D:"✘ tumble 也是「暴跌、跌落」(Prices tumbled after the news.)，同樣是向下，與後半句完全相反。"
+          },
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) crash ← 詞彙題第 9 題 (A)；(B) drift ← 閱讀測驗第 35-38 題組內文 drifting down south slowly／the pack ice as it drifted north；(C) hike ← 閱讀測驗第 35-38 題組內文 the group hiked for 36 hours across the island（動詞「長途徒步」）；(D) tumble ← 詞彙題第 9 題 (B)。本題把學測內文的動詞 hike（健行）換成名詞「漲價」，是典型的一字多義考法。"},{term:"hike", pos:"n. / v.", gloss:"① n.（價格、費用、稅率的）大幅調漲（a hike in bus fares／a price hike／a tax hike）② n./v. 健行、長途步行（go hiking／hiked for 36 hours，學測原文用的就是這個意思）。同義（第一義）：a sharp rise／a surge／a jump。注意「漲價」用 hike 時多半帶有「幅度大、讓人不滿」的語氣。", ex:"Commuters are angry about the sudden fare hike.", exZh:"通勤族對突然的漲價感到憤怒。"},{term:"漲跌動詞整理", pos:"整理", gloss:"上漲：rise／climb／soar 飆漲／surge 激增／skyrocket 一飛沖天／jump。下跌：fall／drop／decline／plunge 暴跌／plummet 直線下墜／tumble 跌落／dip 微幅下滑／crash 崩盤。寫作時用 soar 與 plummet 最能拉出戲劇性，但要確定方向沒選反，這也是本題四個選項的設計重點。"},{term:"fare / fee / fine / fair", pos:"辨析", gloss:"fare 交通車資（bus fare／taxi fare）／fee 專業服務費、規費（tuition fee 學費／entrance fee）／fine 罰款（a parking fine）／fair 公平的；園遊會、博覽會。相關：pocket money 零用錢（美式多說 allowance）／upset（v.）使不悅（三態同形 upset-upset-upset）。", ex:"The bus fare went up, but the entrance fee stayed the same.", exZh:"公車車資漲了，但入場費維持不變。"}]},
+
+        { n:2, kind:"動詞（做好心理準備）",
+          stem:"Since the doctor had warned her that the test results might be bad, Mia __________ herself for the worst before opening the envelope.",
+          options:{A:"steeled 使自己堅強起來、做好心理準備",B:"relaxed 使放鬆",C:"oriented 使適應環境、辨明方向",D:"forced 強迫"}, answer:"A",
+          translation:"由於醫生已經警告過她檢查結果可能不好，Mia 在拆開信封之前先讓自己做好最壞的心理準備。",
+          explain:{
+            A:"✔ 空格的受詞是反身代名詞 herself，後面接 for the worst（為最壞的情況）。steel oneself for sth 正是「讓自己堅強起來以面對某事」，字面是「把自己變得像鋼一樣硬」。前面 the doctor had warned her that the test results might be bad 正是需要做心理建設的情境。",
+            B:"✘ relax 作「放鬆」時多半是不及物（Just relax.），relax oneself 是典型的中式英文；而且「放鬆」與 for the worst（為最壞打算）語氣完全不合。",
+            C:"✘ orient oneself 是「辨明方向、熟悉新環境」(orient yourself in a new city)，指空間或情況上的定位，與心理準備無關。",
+            D:"✘ force oneself 後面必須接不定詞 to V（force yourself to smile），不能接 for the worst，文法上直接不成立。"
+          },
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) steeled ← 閱讀測驗第 39-42 題組內文 steel frames became cost-effective／steel spiral staircases（名詞「鋼」）；(B) relaxed ← 文意選填第 21-30 題組內文 create a relaxing atmosphere；(C) oriented ← 閱讀測驗第 43-46 題組內文 maps were most likely oriented to the east；(D) forced ← 篇章結構第 31-34 題組選項 (D) A genuine smile indicates contentment, while a forced smile suggests underlying distress。正解把學測的名詞 steel（鋼）轉成動詞 steel oneself，是本卷最漂亮的詞性轉換之一。"},{term:"steel oneself", pos:"片語", gloss:"（心理上）堅強起來、做好準備（steel oneself for bad news／steel oneself against criticism／steel yourself to do sth）。n. steel 鋼；adj. steely 鋼鐵般的、剛毅的（a steely determination）。同義：brace oneself for／prepare oneself for／gird oneself for。", ex:"She steeled herself for the conversation she had been avoiding.", exZh:"她讓自己堅強起來，面對那場她一直在逃避的談話。"},{term:"fear for the worst / prepare for the worst", pos:"用法", gloss:"for the worst 中的 worst 是名詞化的最高級，前面一定要加 the（prepare for the worst 做最壞打算／fear the worst 擔心最糟的結果／at worst 最糟的話，這個則不加 the）。對照：at best 充其量／if the worst comes to the worst 萬一最壞的情況發生。", ex:"Hope for the best, but prepare for the worst.", exZh:"抱最好的希望，做最壞的打算。"},{term:"warn 的句型", pos:"文法", gloss:"the doctor had warned her that…（醫生警告過她…）。warn sb that 子句／warn sb of sth／warn sb about sth／warn sb (not) to V（warned her not to drive）。注意本句用過去完成式 had warned，因為「醫生警告」發生在「Mia 做心理準備」之前。n. warning 警告。", ex:"He warned us that the trail would be slippery.", exZh:"他警告我們那條步道會很滑。"}]},
+
+        { n:3, kind:"形容詞（寬容的）",
+          stem:"A(n) __________ society accepts differences in religious beliefs and political views without discriminating against those who hold opposing opinions.",
+          options:{A:"considerate 體貼的、替人著想的",B:"responsive 反應靈敏的、有回應的",C:"intimate 親密的",D:"tolerant 寬容的、容忍異己的"}, answer:"D",
+          translation:"一個寬容的社會接受宗教信仰與政治觀點上的差異，不會歧視持相反意見的人。",
+          explain:{
+            D:"✔ 句子本身就把定義寫出來了：accepts differences in religious beliefs and political views（接受宗教與政治觀點的差異）without discriminating against those who hold opposing opinions（不歧視持相反意見的人）。這正是 tolerant（寬容的）的內涵，固定搭配是 be tolerant of sth。",
+            A:"✘ considerate 是「替別人著想、體貼的」(a considerate neighbor)，重點在細心照顧別人的感受，不是接受不同的立場。",
+            B:"✘ responsive 是「反應靈敏的、願意回應的」(responsive to customer feedback)，說的是回應速度與意願，與包容度無關。",
+            C:"✘ intimate 是「親密的」(an intimate friend／an intimate dinner)，用來形容關係親近；整個社會與異見者的關係不會用 intimate 形容。"
+          },
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) considerate ← 綜合測驗第 15 題 (C) considerate of；(B) responsive ← 綜合測驗第 15 題 (A) responsive to，另見篇章結構第 31-34 題組內文 a culture that valued perception and responsiveness；(C) intimate ← 綜合測驗第 20 題 (B) an intimate romantic dinner；(D) tolerant ← 綜合測驗第 15 題 (D) tolerant with。四個選項有三個直接取自學測綜合測驗第 15 題的同一組選項，本卷把後面的介系詞全部拿掉，純考形容詞語意。"},{term:"tolerant of 的介系詞", pos:"陷阱", gloss:"tolerant 的正確介系詞是 of（be tolerant of other religions），不是 with。學測第 15 題的誘答 (D) tolerant with 本身搭配就錯，這也是它當年被設計成誘答的原因之一。同族：v. tolerate 容忍（tolerate noise，直接接受詞，不加介系詞）；n. tolerance 寬容（zero tolerance 零容忍）；adj. intolerant 不寬容的。", ex:"A good teacher is tolerant of mistakes but not of dishonesty.", exZh:"好老師能容忍錯誤，但不能容忍不誠實。"},{term:"discriminate against", pos:"片語動詞", gloss:"歧視（discriminate against those who hold opposing opinions／discriminate against women）。另一義：discriminate between A and B 分辨、區別。n. discrimination 歧視；區辨力（racial discrimination／age discrimination）。相關：opposing opinions 相反意見（adj. opposing 對立的）／religious beliefs 宗教信仰。", ex:"The law makes it illegal to discriminate against job applicants by age.", exZh:"法律規定以年齡歧視求職者是違法的。"},{term:"those who…", pos:"句型", gloss:"those who hold opposing opinions（持相反意見的人）。those who 等於 people who，後面動詞用複數；單數對應的是 one who／a person who。同類用法：He who hesitates is lost.（遲疑者必敗，較文言）。相關：hold an opinion 持有某種看法（＝have／take a view）。", ex:"Those who arrive early will get the best seats.", exZh:"早到的人可以拿到最好的位子。"}]},
+
+        { n:4, kind:"名詞（毅力）",
+          stem:"It took years of __________ for the young scientist to develop the vaccine; she failed hundreds of times but never thought of giving up.",
+          options:{A:"contentment 滿足、知足",B:"perseverance 毅力、不屈不撓",C:"inspiration 靈感、啟發",D:"distraction 分心；令人分心的事物"}, answer:"B",
+          translation:"這位年輕科學家花了好幾年的不屈不撓才研發出疫苗；她失敗了上百次，卻從未想過放棄。",
+          explain:{
+            B:"✔ 分號後面那句就是答案的定義：she failed hundreds of times but never thought of giving up（失敗上百次卻從未想過放棄）。perseverance 正是「屢敗屢戰、不屈不撓的毅力」，而且前面的 It took years of（花了好幾年的…）也暗示這是一種長期維持的特質。",
+            A:"✘ contentment 是「滿足、知足」；一個失敗上百次還在繼續嘗試的人，狀態不是「滿足」，而且「花好幾年的滿足」語意不通。",
+            C:"✘ inspiration 是「靈感、啟發」，強調的是突然出現的好點子；但本題強調的是長時間的堅持，不是靈光一閃。",
+            D:"✘ distraction 是「分心、令人分心的事物」，與 never thought of giving up（從未想過放棄）的專注正好相反。"
+          },
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) contentment ← 篇章結構第 31-34 題組選項 (D) A genuine smile indicates contentment；(B) perseverance ← 閱讀測驗第 35-38 題組內文 a legendary story of extraordinary courage and perseverance；(C) inspiration ← 詞彙題第 3 題 (D)；(D) distraction ← 文意選填第 21-30 題組內文 A dark space with little distraction is ideal for napping。正解 perseverance 同時也是本卷文意選填第一篇 (F) 的答案（第 27 題），兩處都來自學測同一句話。"},{term:"perseverance", pos:"n.", gloss:"毅力、不屈不撓（years of perseverance／with great perseverance）。v. persevere 堅持不懈（persevere in／with sth）；adj. persevering。同義：persistence 堅持／determination 決心／grit 韌性／tenacity 頑強。注意拼字：persever + ance，中間沒有 -ance 之外的 e。", ex:"Her perseverance finally paid off after seven rejections.", exZh:"在七次被拒之後，她的毅力終於有了回報。"},{term:"It takes + 時間 + for sb to V", pos:"句型", gloss:"It took years of perseverance for the young scientist to develop the vaccine.（這位科學家花了好幾年的毅力才研發出疫苗。）take 的主詞是虛主詞 it，真正的動作者放在 for 後面。對照：sb spend 時間 (in) V-ing（She spent years developing it.）／sth cost sb 金錢。", ex:"It took three months for the team to finish the prototype.", exZh:"這個團隊花了三個月才完成原型。"},{term:"think of V-ing", pos:"用法", gloss:"never thought of giving up（從未想過放棄）。think of／about + V-ing 考慮做某事；give up V-ing 放棄做某事（give up smoking）。注意 give up 後面不能接不定詞。相關：vaccine 疫苗（v. vaccinate 接種；n. vaccination）／develop a vaccine 研發疫苗。", ex:"He never thought of quitting, even after the third failure.", exZh:"即使第三次失敗之後，他也從未想過要放棄。"}]},
+
+        { n:5, kind:"動詞（使惡化）",
+          stem:"Instead of easing the problem, the new parking policy only __________ the traffic jams downtown, so local drivers are now even angrier.",
+          options:{A:"anticipated 預期、預料",B:"compensated 補償、彌補",C:"exacerbated 使惡化、加劇",D:"manipulated 操縱、巧妙控制"}, answer:"C",
+          translation:"新的停車政策非但沒有緩解問題，反而只是讓市中心的交通阻塞更加惡化，所以當地駕駛現在更生氣了。",
+          explain:{
+            C:"✔ 句首的 Instead of easing the problem（非但沒有緩解問題）與句尾的 even angrier（更生氣）前後夾擊，空格必須是「使情況更糟」。exacerbate 正是「使惡化、加劇」，受詞典型就是 the problem／the situation／tensions 這類負面名詞。",
+            A:"✘ anticipate 是「預期、預料」(anticipate a delay)；政策不會「預期」塞車，而且它完全無法與 Instead of easing 形成對比。",
+            B:"✘ compensate 是「補償」，用法是 compensate sb for sth 或 compensate for sth（彌補不足）；直接接 the traffic jams 文法與語意都不通。",
+            D:"✘ manipulate 是「操縱、巧妙控制」(manipulate the data／manipulate public opinion)；塞車不是被人暗中操弄的對象。"
+          },
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) anticipated ← 綜合測驗第 16 題 (C) anticipate；(B) compensated ← 綜合測驗第 16 題 (B) compensate；(C) exacerbated ← 閱讀測驗第 35-38 題組內文的畫線片語 Freezing water rushed in and exacerbated the situation；(D) manipulated ← 綜合測驗第 12 題 (D) manipulate。正解正是學測第 36 題整題在考的字（問它最接近哪個成語，答案是 (D) Added fuel to the fire 火上加油），而且 exacerbated 也是本卷文意選填第一篇 (C) 的答案（第 30 題）。"},{term:"exacerbate", pos:"v.", gloss:"使惡化、加劇（exacerbate the problem／exacerbate tensions／exacerbated by poor planning）。n. exacerbation。同義：aggravate／worsen／compound／intensify。反義：alleviate 減輕／ease 緩解／mitigate 緩和（本題句首的 easing 正是它的反義）。成語說法：add fuel to the fire 火上加油。", ex:"Cutting the budget would only exacerbate the shortage of nurses.", exZh:"刪減預算只會讓護理人力短缺更加惡化。"},{term:"Instead of + V-ing", pos:"句型", gloss:"Instead of easing the problem, the new policy only exacerbated…（非但沒有緩解問題，反而…）。instead of 是介系詞，後面接名詞或動名詞；instead 是副詞，單獨使用。這個句型天生帶有「預期落空」的轉折，常與 only、actually、in fact 連用來加強反差。", ex:"Instead of saving time, the shortcut cost us an extra hour.", exZh:"那條捷徑非但沒省下時間，反而讓我們多花了一小時。"},{term:"traffic jam 相關", pos:"用法", gloss:"a traffic jam 交通阻塞（＝a traffic congestion／gridlock 全面癱瘓）／be stuck in traffic 塞在車陣中／rush hour 尖峰時段／downtown 市中心（可當副詞：drive downtown，前面不加 the）。相關：ease 緩解（ease the pain／ease congestion）。", ex:"We sat in a traffic jam downtown for forty minutes.", exZh:"我們在市中心的車陣裡坐了四十分鐘。"}]},
+
+        { n:6, kind:"副詞（比喻地）",
+          stem:"When people say they need to \"break the ice\" at a party, they are speaking __________; nobody actually means smashing real ice.",
+          options:{A:"literally 照字面地、真的",B:"figuratively 比喻地、打比方地",C:"ultimately 最終、歸根究柢",D:"specifically 具體地、明確地"}, answer:"B",
+          translation:"當人們說他們在派對上需要「破冰」時，他們是在打比方；沒有人真的是指去敲碎真正的冰塊。",
+          explain:{
+            B:"✔ 分號後面 nobody actually means smashing real ice（沒有人真的是指敲碎真冰塊）直接否定了字面意義，所以說話者是在「打比方」。figuratively 正是「比喻地」，與 literally 是最標準的一組反義詞。",
+            A:"✘ literally 是「照字面地、真的」，意思正好相反：若填 literally，就變成「他們真的要去敲冰塊」，與後半句直接牴觸。這是本題最主要的陷阱。",
+            C:"✘ ultimately 是「最終、歸根究柢」，屬於時間或結論上的順序詞，與「字面 vs. 比喻」的對比無關。",
+            D:"✘ specifically 是「具體地、明確地」，強調講得精準；但本題要表達的恰恰是「不要照字面理解」。"
+          },
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) literally ← 綜合測驗第 16-20 題組內文 designed to merely \"touch the heart,\" as the name literally means；(C) ultimately ← 同一題組內文 Ultimately, dim sum—the food—is only a small part of the dim sum experience；(D) specifically ← 文意選填第 21-30 題組內文 specifically, it can boost our cognition and memory。(B) figuratively 是本卷新增的正解，115 學測全卷未出現，正好與學測的 literally 湊成一對。另外題幹的成語 break the ice 也出自學測閱讀測驗第 36 題的選項 (A) Broke the ice。"},{term:"literally / figuratively", pos:"辨析", gloss:"literally 照字面地、不誇張地（The name literally means \"touch the heart.\"）／figuratively 比喻地（speaking figuratively／figuratively speaking）。adj. literal 字面的／figurative 比喻的（figurative language 比喻性語言）。注意口語中 literally 常被當成強調語（I literally died.），但在考試與正式寫作中要維持「字面上」的原義。", ex:"When I said I was starving, I was speaking figuratively.", exZh:"我說我快餓死了的時候，是在打比方。"},{term:"break the ice", pos:"成語", gloss:"打破僵局、化解初見面的尷尬（break the ice at a party）。n. an icebreaker 破冰活動、開場白。本成語正是 115 學測閱讀測驗第 36 題的四個成語選項之一。同組常考成語：cost an arm and a leg 貴得要命／miss the boat 錯失良機／add fuel to the fire 火上加油（第 36 題的答案）。", ex:"He told a terrible joke to break the ice.", exZh:"他講了個很爛的笑話來化解尷尬。"},{term:"smash / crash / crush / shatter", pos:"辨析", gloss:"smash 用力砸碎（smash a window）／crash 猛烈撞擊、墜毀（a plane crash）／crush 壓碎、碾碎（crush garlic）／shatter 碎成許多小片，也可指「使破滅」（shattered dreams）。學測詞彙題第 8 題的 (A) 正是 shattered。", ex:"The vase shattered the moment it hit the floor.", exZh:"花瓶一碰到地板就碎成了一地。"}]},
+
+        { n:7, kind:"名詞（條款）",
+          stem:"A new __________ in the contract allows employees to work from home twice a week if their managers agree.",
+          options:{A:"settlement 和解協議；聚落、殖民地",B:"testament 證明；遺囑（the Old Testament 舊約）",C:"reference 提及；參考資料；推薦信",D:"provision（法律或合約的）條款、規定；供應"}, answer:"D",
+          translation:"合約裡新增的一項條款允許員工在主管同意的情況下，每週有兩天在家工作。",
+          explain:{
+            D:"✔ 空格前是 A new、後是 in the contract（在合約裡），而整句說這一項東西 allows employees to work from home（允許員工在家工作）。能「允許」某件事的，只有合約中的條文。provision 當名詞正是「（法律、合約的）條款、規定」。",
+            A:"✘ settlement 是「（爭端的）和解、協議」或「聚落」；它指的是整件事的解決方案，不是合約裡的單一條文，而且 a settlement in the contract 不是慣用說法。",
+            B:"✘ testament 是「證明」(a testament to her talent) 或「遺囑」；它無法指合約中的規定。",
+            C:"✘ reference 是「提及、參考資料、推薦信」；a reference in the contract 指的是「合約裡提到的某件事」，本身不是一條規定，接不上 allows employees to...。"
+          },
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) settlement ← 閱讀測驗第 35-38 題組內文 South Georgia Island, the last settlement of civilization en route to Antarctica（聚落）；(B) testament ← 閱讀測驗第 39-42 與 43-46 兩個題組內文 In the Old Testament／Ample evidences from the Old Testament（舊約聖經）；(C) reference ← 閱讀測驗第 39-42 題組內文 reference is made to spiral staircases（也是本卷文意選填第二篇 (A) 的答案，第 37 題）；(D) provision ← 詞彙題第 5 題 (C)。四個選項全部出自學測，而且前三個都是以「另一個意思」出現，是本卷一字多義設計最密集的一題。"},{term:"provision", pos:"n.", gloss:"①（法律、合約的）條款、規定（a provision in the contract／under the provisions of the law）② 供應、提供（the provision of medical care）③ provisions（複數）糧食、補給品。v. provide。同義（第一義）：clause 條款／term 條件／stipulation 規定。", ex:"A new provision requires companies to report carbon emissions.", exZh:"新的條款要求企業申報碳排放量。"},{term:"-ment 結尾的抽象名詞", pos:"整理", gloss:"settlement 和解；聚落／testament 證明；遺囑／achievement 成就／agreement 協議／arrangement 安排／commitment 承諾／establishment 建立；機構。本題的 (A)(B) 都是 -ment 字尾，長得像但意思天差地遠，這也是詞彙題常用的「同字尾干擾」。"},{term:"work from home", pos:"用法", gloss:"在家工作（work from home twice a week；縮寫 WFH）／remote work 遠距工作／hybrid work 混合辦公／on-site 在辦公室現場。注意是 from home 不是 at home（at home 指人所在的位置，from home 指工作的起點）。相關：contract 合約（v. 收縮；感染）／employee 員工 ↔ employer 雇主。", ex:"The new policy lets staff work from home on Fridays.", exZh:"新政策讓員工星期五可以在家工作。"}]},
+
+        { n:8, kind:"動詞（譴責）",
+          stem:"Many world leaders _______ the attack, calling it a cruel act that caused unnecessary suffering among innocent people.",
+          options:{A:"condemned 譴責、強烈批評",B:"assaulted（人身）襲擊、攻擊",C:"spanned 橫跨；持續（一段時間）",D:"engaged 從事；吸引；聘用"}, answer:"A",
+          translation:"許多世界領袖譴責這場攻擊，稱它是一種造成無辜民眾不必要痛苦的殘酷行為。",
+          explain:{
+            A:"✔ 後面的分詞構句 calling it a cruel act（稱它是殘酷的行為）說明領袖們是在公開表態批評。condemn 正是「（公開、正式地）譴責」，主詞典型就是 world leaders／the government／the UN，受詞是 the attack／the violence。",
+            B:"✘ assault 是「（身體上）襲擊」，主詞應該是施暴者；世界領袖不會去「攻擊那場攻擊」，主受詞關係錯亂。",
+            C:"✘ span 是「橫跨、持續」(a bridge spanning the river／a career spanning 30 years)，用來描述時間或空間的跨度，無法表達批評。",
+            D:"✘ engage 作「從事、參與」時必須加 in（engage in a debate），直接接 the attack 文法不通；作「吸引」解時受詞是 attention／interest，語意也不合。"
+          },
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) condemned 與 (B) assaulted ← 兩者都出自學測詞彙題第 8 題 The drunk driver who shouted at passers-by and assaulted them with glass bottles…，當時 (B) assaulted 是答案、(D) condemned 是誘答，本卷把兩者的角色對調；(C) spanned ← 綜合測驗第 16-20 題組內文 an enjoyable dining experience that can span hours；(D) engaged ← 篇章結構第 31-34 題組內文 Smiling is a gesture that many people engage in dozens of times a day。本題四個選項全部出自學測。"},{term:"condemn", pos:"v.", gloss:"① 譴責、強烈批評（condemn the attack／be widely condemned as inhumane）② 判刑（be condemned to death）③ 宣告（建築）不堪使用。n. condemnation 譴責。同義：denounce 公開抨擊／criticize／censure（正式）。注意發音：結尾的 n 不發音（/kənˈdem/），但名詞 condemnation 的 n 要發。", ex:"The UN condemned the bombing as a violation of international law.", exZh:"聯合國譴責這次轟炸違反國際法。"},{term:"分詞構句表「附帶說明」", pos:"句型", gloss:"Many world leaders condemned the attack, calling it a cruel act…（＝and they called it a cruel act）。主要子句之後用現在分詞，表示同時或隨之發生的動作，邏輯主詞必須與主要子句相同（都是 world leaders）。相關：call A B 稱 A 為 B（call it a cruel act，受詞補語不加 as）。注意 call it as a cruel act 是錯的。", ex:"She left the meeting early, saying she had a flight to catch.", exZh:"她提早離開會議，說她要趕飛機。"},{term:"innocent / unnecessary", pos:"用法", gloss:"innocent 無辜的；天真的（innocent people／innocent until proven guilty 無罪推定）；n. innocence。unnecessary 不必要的（unnecessary suffering）；反義 necessary；adv. unnecessarily。相關：cruel 殘酷的（n. cruelty）／suffering 痛苦（v. suffer）／passers-by 路人（複數加在 passer 上）。", ex:"The attack caused unnecessary suffering among innocent civilians.", exZh:"這場攻擊對無辜平民造成了不必要的痛苦。"}]},
+
+        { n:9, kind:"形容詞（習慣成性的）",
+          stem:"As a(n) __________ liar, Ben finds it hard to tell the truth even about the smallest things, so no one trusts him.",
+          options:{A:"customary 依慣例的、習俗上的",B:"habitual 習慣性的、積習難改的",C:"routine 例行的、常規的",D:"amateur 業餘的"}, answer:"B",
+          translation:"身為一個慣性說謊的人，Ben 連最小的事情都很難說實話，所以沒有人信任他。",
+          explain:{
+            B:"✔ a habitual liar（慣性說謊者）是固定搭配。habitual 專門用來形容「某人改不掉、反覆出現的（多半是壞）習慣」，同類還有 a habitual smoker／a habitual offender 慣犯。後面 finds it hard to tell the truth even about the smallest things（連最小的事都說不出實話）正是這種「戒不掉」的描述。",
+            A:"✘ customary 是「依照慣例的、習俗上的」，主詞通常是做法或場合（It is customary to tip in the US.），不用來形容個人改不掉的毛病。",
+            C:"✘ routine 是「例行的、照表操課的」(a routine check／a routine meeting)，強調固定程序，不帶「積習難改」的意味，也不與 liar 搭配。",
+            D:"✘ amateur 是「業餘的」(an amateur photographer)，指技術不專業；「業餘的說謊者」反而暗示他不常說謊，與 finds it hard to tell the truth 完全相反。"
+          },
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) customary ← 綜合測驗第 16-20 題組內文 It is customary for big groups to enjoy simple dishes together；(B) habitual ← 文意選填第 21-30 題組內文 The brain size of habitual nappers, however, is found to be better preserved；(C) routine ← 詞彙題第 1 題 (D)；(D) amateur ← 詞彙題第 2 題 (C)，而且 amateur 正是學測該題的答案。本題四個選項全部出自學測。"},{term:"habitual / customary / routine", pos:"辨析", gloss:"habitual 個人改不掉的習慣，多為負面（a habitual liar／habitual nappers，學測原文用的是後者這個中性用法）／customary 社會或群體的慣例（It is customary to…）／routine 按固定程序進行的（a routine inspection）。n. habit 習慣（be in the habit of V-ing／kick the habit 戒掉）；adv. habitually。", ex:"He is a habitual latecomer; it is customary here to start without him.", exZh:"他慣性遲到，這裡的慣例就是不等他直接開始。"},{term:"find it + adj. + to V", pos:"句型", gloss:"finds it hard to tell the truth（覺得說實話很難）。it 是虛受詞，真正的受詞是後面的不定詞片語；同型動詞還有 make／think／consider／believe（I find it important to listen.）。注意不能寫成 finds hard to tell the truth，虛受詞 it 不能省略。", ex:"Many students find it difficult to speak up in class.", exZh:"許多學生覺得在課堂上發言很困難。"},{term:"liar / lier / lawyer", pos:"拼字", gloss:"liar 說謊者（v. lie-lied-lied 說謊）／lie-lay-lain 躺（進行式 lying，與說謊的 lying 同形）／lay-laid-laid 放置、下蛋。常見錯誤：把「說謊」的過去式寫成 lay。相關：tell the truth 說實話（說謊是 tell a lie，動詞都用 tell）／trust sb 信任某人。", ex:"He lied about where he had been, and no one trusts him now.", exZh:"他謊報自己去過哪裡，現在沒有人信任他。"}]},
+
+        { n:10, kind:"名詞（專欄）",
+          stem:"Besides teaching at the university, Professor Chen writes a weekly __________ for a local newspaper, in which she shares her views on education.",
+          options:{A:"column（報紙的）專欄；圓柱",B:"headline 頭條標題",C:"passage（文章的）一段；通道",D:"document 文件"}, answer:"A",
+          translation:"除了在大學教書之外，陳教授還為一家地方報紙寫每週專欄，在專欄裡分享她對教育的看法。",
+          explain:{
+            A:"✔ a weekly column（每週專欄）是固定說法。column 指報紙或雜誌上由特定作者定期撰寫、發表個人觀點的欄位，正好對應關係子句 in which she shares her views on education（在裡面分享她對教育的看法）。寫專欄的人叫 columnist。",
+            B:"✘ headline 是「頭條標題」，只有一行字；不可能「每週寫一個標題」並在裡面分享長篇看法。",
+            C:"✘ passage 是「（文章的）一段」或「通道」，指的是文章的一部分，不是報紙上固定的欄位，而且 write a weekly passage 不是慣用說法。",
+            D:"✘ document 是「文件」，泛指正式文書或檔案；報紙上的專欄不會叫 document。"
+          },
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) column ← 閱讀測驗第 39-42 題組內文 The oldest spiral staircase still standing today is at Trajan's Column in Rome（羅馬圖拉真柱，「圓柱」）；(B) headline ← 閱讀測驗第 35-38 題組內文 The news made headlines around the world；(C) passage ← 閱讀測驗三個題組的題幹 What is this passage mainly about？／Which question can the passage answer？；(D) document ← 閱讀測驗第 43-46 題組內文 Documents from ancient times indicate that…。正解把學測的「圓柱」換成「專欄」，又是一次一字多義。"},{term:"column", pos:"n.", gloss:"①（報刊的）專欄（a weekly column／an advice column；n. columnist 專欄作家）② 圓柱、柱子（Trajan's Column，學測原文用的是這個意思）③（表格的）欄、直行（↔ row 列）④ 縱隊。相關：make headlines 登上頭條／front page 頭版／editorial 社論。", ex:"She has written a weekly column on education for ten years.", exZh:"她寫教育專欄已經寫了十年。"},{term:"Besides / Beside", pos:"辨析", gloss:"Besides 除了…之外（還有），帶有「追加」的意味，後接名詞或動名詞（Besides teaching at the university, she writes…）；也可當副詞「而且」。Beside 在…旁邊（sit beside me）。另一組易混：except 除了…之外（不包含），apart from 兩義皆可。", ex:"Besides English, she teaches two elective courses.", exZh:"除了英文之外，她還教兩門選修課。"},{term:"介系詞 + which 的關係子句", pos:"句型", gloss:"a weekly column…, in which she shares her views（＝where／and in it she shares her views）。先行詞是 column，因為原句是 share her views in the column，所以介系詞用 in。注意 in which 後面接的是完整句子，不再缺受詞。相關：share one's views on sth 分享對某事的看法。", ex:"He wrote a report, in which he outlined three options.", exZh:"他寫了一份報告，在裡面提出了三個選項。"}]},
+
+        { n:11, kind:"動詞（退縮、迴避）",
+          stem:"Unlike her predecessor, the new mayor never __________ from tough decisions, even those that might cost her votes in the next election.",
+          options:{A:"differs 不同、有差異",B:"emerges 浮現、出現",C:"arises 發生、產生",D:"shrinks 退縮、畏縮；縮小"}, answer:"D",
+          translation:"與前任不同，這位新市長從不迴避艱難的決定，即使那些決定可能讓她在下次選舉中失去選票。",
+          explain:{
+            D:"✔ 空格後面是 from tough decisions，而句首 Unlike her predecessor（與前任不同）加上句尾 even those that might cost her votes（即使可能讓她失票）都在稱讚她敢於承擔。shrink from sth 正是「（因害怕或不願意而）迴避、退縮」。",
+            A:"✘ differ from 是「與…不同」，受詞必須是被比較的對象（This model differs from that one.）；說市長「與艱難決定不同」語意不通。",
+            B:"✘ emerge 作「走出、擺脫」時搭配的是 emerge from a crisis；never emerges from tough decisions 反而變成「永遠走不出艱難決定」，與讚美的語氣矛盾。",
+            C:"✘ arise 是「發生、產生」，主詞通常是事情而不是人（Problems arise.）；而且 arise from 的意思是「起因於」，語意完全不同。"
+          },
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) differs ← 閱讀測驗第 43 題 (B) How maps differ from GPS in function（學測原句用的正是 differ from）；(B) emerges ← 篇章結構第 31-34 題組內文 Paintings with white-toothed smiles emerged after the 1700s，另見閱讀測驗第 39-42 題組內文 with new materials emerging to cope with customers' needs；(C) arises ← 閱讀測驗第 43-46 題組內文 The preference for north arose during the European age of exploration；(D) shrinks ← 文意選填第 21-30 題組內文 our brain starts shrinking／age-related brain shrinkage。四個選項全部出自學測，而 (A) 在學測裡就是以 differ from 的形式出現，正好拿來跟正解的 shrink from 對照。"},{term:"shrink from", pos:"片語動詞", gloss:"迴避、不敢面對（shrink from tough decisions／shrink from responsibility／never shrink from a challenge）。shrink 另一義是「縮水、變小」（三態 shrink-shrank-shrunk；The sweater shrank in the wash.）。同義（第一義）：shy away from／back away from／flinch from。反義：face up to 勇於面對。", ex:"A good leader does not shrink from unpopular decisions.", exZh:"好的領導者不會迴避不受歡迎的決定。"},{term:"以 from 搭配的易混動詞", pos:"整理", gloss:"shrink from 迴避／differ from 與…不同／refrain from 克制不做／result from 起因於（↔ result in 導致）／benefit from 受益於／suffer from 受…之苦／derive from 源自／stem from 起源於（學測篇章結構內文 The absence of smiles stemmed partly from…）。本題四個選項裡有兩個都能接 from，所以必須靠語意判斷。"},{term:"cost sb sth", pos:"句型", gloss:"might cost her votes（可能讓她失去選票）。cost 當「使付出代價」時是雙受詞動詞：cost sb sth（The mistake cost him his job.），三態同形 cost-cost-cost。注意不用被動（不說 He was cost his job.）。相關：predecessor 前任（↔ successor 繼任者）／tough decisions 艱難的決定。", ex:"One careless remark cost the candidate thousands of votes.", exZh:"一句不小心的發言讓這位候選人失去了數千張選票。"}]},
+
+        { n:12, kind:"形容詞（確信的）",
+          stem:"Mom repeatedly asked me about the front door, but I was __________ that I had locked it, as I clearly remembered checking it twice.",
+          options:{A:"concerned 擔心的、關切的",B:"annoyed 惱怒的、不耐煩的",C:"positive 確信的；正面的",D:"guilty 有罪的、內疚的"}, answer:"C",
+          translation:"媽媽一再問我前門的事，但我很確定我已經鎖了，因為我清楚記得檢查過兩次。",
+          explain:{
+            C:"✔ 關鍵在 as 子句給的理由：as I clearly remembered checking it twice（因為我清楚記得檢查過兩次）。有清楚記憶就是「確定」的依據。be positive that... 是口語中很常用的「我很確定…」，語氣比 sure 更強，常見的還有 I'm positive.（我很確定。）",
+            A:"✘ concerned 是「擔心的」，後面接 that 子句時意思是「擔心某事會發生」；但說話者有清楚記憶，立場是篤定而非憂慮。",
+            B:"✘ annoyed 是「惱怒的」；就算被一再追問會不耐煩，annoyed that I had locked it 會變成「因為我把門鎖了而惱怒」，語意不通。",
+            D:"✘ guilty 是「有罪的、內疚的」(feel guilty about sth)；說話者沒做錯事，guilty that I had locked it 語意荒謬。"
+          },
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) concerned ← 混合題第 47-50 題組內文 Greatly concerned about the presence of fake \"green\" products on the market，另見詞彙題第 10 題題幹 have raised grave concerns；(B) annoyed ← 綜合測驗第 15 題 (B) annoyed at；(C) positive ← 篇章結構第 31-34 題組內文 smiling is associated with positive emotions（「正面的」）；(D) guilty ← 文意選填第 21-30 題組的開頭句 Are you feeling a little guilty about your daily mid-afternoon snooze？本題四個選項全部出自學測，正解把「正面的」換成「確信的」，是 positive 最常被忽略的意思。"},{term:"positive", pos:"adj.", gloss:"① 確信的、有把握的（be positive that…／I'm positive about it.）② 正面的、積極的（positive emotions，學測原文用的是這個意思）③（檢驗）陽性的（test positive for flu）④ 正數的。n. positivity。同義（第一義）：certain／sure／convinced。注意第一義只用在「人」當主詞。", ex:"Are you positive that you turned off the stove?", exZh:"你確定你把爐火關了嗎？"},{term:"remember + V-ing / to V", pos:"文法", gloss:"remembered checking it twice（記得「已經檢查過」）：remember V-ing 指記得做過的事；remember to V 指記得「要去做」（Remember to lock the door.）。同型動詞：forget／regret／stop／try（stop smoking 戒菸 vs. stop to smoke 停下來抽菸）。本題用 V-ing，正好支撐「我確定我鎖了」的推論。", ex:"I remember locking it, but I'll check again anyway.", exZh:"我記得我鎖了，不過我還是再去確認一次。"},{term:"as 的三種用法", pos:"文法", gloss:"本句 as I clearly remembered… 的 as 等於 because（因為）。as 另可表「當…的時候」（As I was leaving…）與「隨著」（As time goes by…）。判斷方法：若子句說明理由就是「因為」，若與主要子句同時發生就是「當」。相關：repeatedly 一再地（v. repeat；n. repetition）。", ex:"We took a taxi, as it was already raining hard.", exZh:"我們搭了計程車，因為雨已經下得很大。"}]},
+
+        { n:13, kind:"名詞（現象）",
+          stem:"Scientists have yet to fully explain this natural __________: large groups of whales sometimes become stranded on beaches and die.",
+          options:{A:"phenomenon 現象（複數 phenomena）",B:"discovery 發現",C:"achievement 成就",D:"expedition 探險、遠征"}, answer:"A",
+          translation:"科學家至今仍無法完全解釋這個自然現象：成群的鯨魚有時會擱淺在海灘上而死亡。",
+          explain:{
+            A:"✔ 冒號後面描述的是一件「反覆發生、但原因不明」的自然界狀況，而且空格前有形容詞 natural。a natural phenomenon（自然現象）是固定搭配，前面的 Scientists have yet to fully explain（科學家尚未能完全解釋）更是「現象」的標準語境。",
+            B:"✘ discovery 是「發現」，指人找到了先前不知道的事物；鯨魚擱淺是長期存在、大家都知道的現象，不是新發現。",
+            C:"✘ achievement 是「成就」，帶正面意涵；鯨魚成群死亡顯然不是任何人的成就。",
+            D:"✘ expedition 是「探險、遠征」，指一趟有目的的旅程；它無法用來指自然界反覆出現的狀況。"
+          },
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) phenomenon ← 篇章結構第 31-34 題組選項 (B) Various factors have thus contributed to the phenomenon of smiling；(B) discovery、(C) achievement、(D) expedition ← 三者全部出自閱讀測驗第 35-38 題組（Endurance）同一篇內文：the incredible achievement of the search team／the discovery marked the final chapter／All the members of the expedition team survived。(D) expedition 同時也是本卷文意選填第一篇 (H) 的答案（第 35 題）。"},{term:"phenomenon 的複數", pos:"文法", gloss:"phenomenon（單數）→ phenomena（複數），源自希臘文。同類變化：criterion → criteria 標準／medium → media 媒介／bacterium → bacteria 細菌／datum → data 資料。常見錯誤：把 phenomena 當單數用（×a phenomena）。adj. phenomenal 驚人的、了不起的（a phenomenal success）。", ex:"These two phenomena may share a single cause.", exZh:"這兩個現象可能有同一個成因。"},{term:"have yet to V", pos:"句型", gloss:"尚未、還沒有（Scientists have yet to fully explain…＝Scientists have not yet explained…）。語氣比 have not 更正式，常用於科學與新聞寫作。相關：be yet to be decided 尚待決定／as yet 到目前為止。注意 yet 在此不是「然而」。", ex:"The committee has yet to announce its decision.", exZh:"委員會尚未宣布決定。"},{term:"strand / stranded", pos:"用法", gloss:"be/become stranded 擱淺、受困（whales stranded on beaches／stranded passengers 受困旅客）。v. strand 使擱淺、使進退不得；n. strand 一縷（a strand of hair）、海濱。相關：a group／pod of whales 一群鯨魚（pod 是鯨豚的專用量詞）／beach 海灘；v. 使（船、鯨）擱淺。", ex:"Hundreds of travelers were stranded by the typhoon.", exZh:"數百名旅客因颱風受困。"}]},
+
+        { n:14, kind:"動詞（阻礙）",
+          stem:"For three days, heavy snow and strong winds __________ the rescue team's efforts to reach the climbers stuck near the top of the mountain.",
+          options:{A:"reinforced 強化、增援",B:"condemned 譴責",C:"hindered 阻礙、妨礙",D:"assaulted（人身）襲擊"}, answer:"C",
+          translation:"一連三天，大雪與強風阻礙了救援隊伍抵達受困在接近山頂處的登山客的努力。",
+          explain:{
+            C:"✔ 主詞是 heavy snow and strong winds（大雪與強風），受詞是 the rescue team's efforts（救援隊的努力）：惡劣天氣對救援只可能造成妨礙，而且 For three days（一連三天）強調這種妨礙持續了一段時間。hinder 正是「阻礙、妨礙」。",
+            A:"✘ reinforce 是「強化、增援」(reinforce a wall／reinforce the troops)；惡劣天氣不可能強化救援努力，方向正好相反。",
+            B:"✘ condemn 是「譴責」，主詞必須是人或組織；天氣不會譴責任何事物。",
+            D:"✘ assault 是「（人身）襲擊」，受詞通常是人。天氣可以用 batter（猛烈吹打）一個地方，但不會 assault「努力」這個抽象名詞。"
+          },
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) reinforced ← 綜合測驗第 16 題 (D) reinforce；(B) condemned 與 (D) assaulted ← 詞彙題第 8 題的 (D) 與 (B)；(C) hindered ← 閱讀測驗第 35-38 題組內文 Help was almost at hand, but ice and bad weather hindered their return（連主詞「惡劣天氣」都一樣）。本題的正解與學測原句幾乎是同一個句子，而 hindered 也是本卷文意選填第一篇 (B) 的答案（第 34 題）。"},{term:"hinder / hamper / impede", pos:"辨析", gloss:"hinder 阻礙、拖慢（bad weather hindered their return）／hamper 妨礙行動，常用被動（hampered by thick fog）／impede 妨礙進展，較正式（impede progress）／obstruct 實體阻擋（obstruct the road）。n. hindrance 障礙（be a hindrance to sb）。同義：hold back／get in the way of。", ex:"Heavy rain hindered the search for the missing hikers.", exZh:"大雨阻礙了尋找失蹤登山客的行動。"},{term:"efforts to V", pos:"用法", gloss:"the rescue team's efforts to reach the climbers（救援隊抵達登山客的努力）。effort 後面接不定詞表示努力的目標；常見搭配：make an effort to V 努力去做／in an effort to V 為了／spare no effort 不遺餘力／put effort into sth。注意 effort 可數與不可數都有（make every effort／with little effort）。", ex:"All efforts to restart the engine failed.", exZh:"所有重新發動引擎的嘗試都失敗了。"},{term:"stuck / stick", pos:"用法", gloss:"the climbers stuck near the top（受困在接近山頂的登山客）：過去分詞片語後位修飾，等於 who were stuck。be stuck 卡住、受困（be stuck in traffic／be stuck on a problem）；v. stick-stuck-stuck 黏、插、卡住。相關：rescue team 救援隊（v./n. rescue）／climber 登山者。", ex:"Two climbers were stuck on the ridge overnight.", exZh:"兩名登山者在稜線上受困了一夜。"}]},
+
+        { n:15, kind:"副詞（一絲不苟地）",
+          stem:"Since his heart surgery, Mr. Wu has __________ followed all his doctor's instructions, never once skipping his medicine or morning walk.",
+          options:{A:"initially 起初、一開始",B:"religiously 一絲不苟地、風雨無阻地",C:"fundamentally 根本上、本質上",D:"hastily 匆忙地、草率地"}, answer:"B",
+          translation:"自從心臟手術之後，吳先生一絲不苟地遵守醫生所有的指示，從未漏吃一次藥或少走一次晨間散步。",
+          explain:{
+            B:"✔ 後面的分詞構句 never once skipping his medicine or morning walk（一次都沒有漏掉）說明他執行得極為徹底。religiously 的本義是「虔誠地」，引申為「像信教一樣一絲不苟、風雨無阻地」，最常搭配的動詞正是 follow／do／check。",
+            A:"✘ initially 是「起初」，暗示後來有所改變；但 never once skipping 表示他從頭到現在都維持著，兩者互相矛盾。這是本題最主要的陷阱。",
+            C:"✘ fundamentally 是「根本上、本質上」，用來修飾性質或差異（fundamentally different）；說「根本上遵守指示」語意不自然。",
+            D:"✘ hastily 是「匆忙地、草率地」(a hastily written report)；草率與 never once skipping 的徹底執行正好相反。"
+          },
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) initially ← 詞彙題第 4 題 (A)，而且 initially 正是學測該題的答案；(B) religiously ← 閱讀測驗第 46 題 (D) Old Islamic maps put south at the top for religious purposes（形容詞「宗教的」）；(C) fundamentally ← 詞彙題第 4 題 (D)；(D) hastily ← 詞彙題第 1 題 (A) hasty（形容詞「匆忙的」）。本題四個選項全部出自學測，正解把「宗教的」轉成副詞並取其引申義「一絲不苟地」。"},{term:"religiously", pos:"adv.", gloss:"① 一絲不苟地、嚴格遵守地（follow the instructions religiously／check the figures religiously）② 虔誠地。adj. religious 宗教的；虔誠的（religious purposes，學測原文用的是這個意思）；n. religion。同義（第一義）：strictly／faithfully／without fail／meticulously。", ex:"He religiously records every expense in a notebook.", exZh:"他一絲不苟地把每一筆支出都記在本子上。"},{term:"never once + V-ing", pos:"句型", gloss:"never once skipping his medicine（一次都沒漏過藥）。once 在此加強否定的徹底性（never once＝連一次都沒有）；分詞構句補充說明主要子句的情形。類似加強語：not once／not even once／at no point。注意 never once 置於句首時要倒裝（Never once did he complain.）。", ex:"She attended every rehearsal, never once arriving late.", exZh:"她每次排練都到，而且一次都沒有遲到。"},{term:"skip", pos:"v.", gloss:"略過、漏掉（skip breakfast 不吃早餐／skip a class 翹課／skip his medicine 漏吃藥）；也指「跳繩、蹦跳」。相關：surgery 外科手術（have heart surgery，不可數；n. surgeon 外科醫師）／instructions 指示（follow the instructions；單數 instruction 指「教導」）／morning walk 晨間散步。", ex:"Don't skip your medication, even if you feel better.", exZh:"就算覺得好多了，也不要漏吃藥。"}]}
+      ]
+    }]
+  },
+  /* ===================== 二、綜合測驗 ===================== */
+  {
+    id:"cl", label:"二、綜合測驗",
+    groups:[
+    {
+      passage:`Many people smile dozens of times a day without thinking about it. Most people assume that smiling expresses happiness and friendliness, but is this true in every age and every culture?
+
+For most of history, the open smile was not popular. In Western portraits painted before the 1700s, people rarely smiled. The __16__ of smiles may have been partly due to poor dental health, as people may have wished to hide their decayed teeth. More importantly, laughing and smiling were __17__ signs of poor manners and a lack of self-control. Not until the 1700s did smiling faces begin to emerge in paintings, as society came to value sensitivity to others' feelings.
+
+Interpretations of a smile may also vary from culture to culture. In most places, a smile is linked to positive feelings. However, in some cultures, a smiling person may be considered less intelligent. __18__ , a Russian proverb says that smiling for no reason is foolish.
+
+How much people smile is shaped by culture as well. People tend to smile more in countries that value individualism, where personal rights __19__ the needs of the group. Another __20__ is immigration diversity. Newcomers who share no common language often resort to smiling to show that they are trustworthy and easy to get along with. As psychologists point out, this simple gesture is much more complicated than it looks.`,
+      zh:`許多人一天微笑數十次，卻從來沒想過這件事。大多數人認為微笑表達的是快樂與友善，但這在每個年代、每個文化裡都成立嗎？
+
+在歷史上的大部分時間裡，露齒的微笑並不受歡迎。在一七○○年代以前的西方肖像畫中，人們很少微笑。微笑的缺席可能有一部分是因為牙齒健康狀況不佳，因為人們可能希望藏住自己蛀壞的牙齒。更重要的是，大笑與微笑被視為沒有禮貌和缺乏自制力的徵象。一直要到一七○○年代，微笑的臉孔才開始出現在畫作中，因為社會開始重視對他人感受的敏感度。
+
+對微笑的詮釋也可能因文化而異。在多數地方，微笑與正面情緒連結在一起。然而在某些文化裡，微笑的人可能被認為比較不聰明。事實上，有一句俄羅斯諺語就說，無緣無故微笑是愚蠢的。
+
+人們微笑的頻率同樣受到文化形塑。在重視個人主義的國家，人們傾向於笑得比較多，在那些國家裡，個人權利優先於群體的需求。另一個促成因素是移民的多樣性。那些沒有共同語言的新移民，往往訴諸微笑來表示自己值得信賴、容易相處。正如心理學家所指出的，這個簡單的動作遠比它看起來複雜得多。`,
+      questions:[
+        { n:16, kind:"名詞（缺席、沒有）",
+          options:{A:"manifestation 表現、展現",B:"icon 偶像；圖示",C:"passion 熱情、熱愛",D:"absence 缺席、沒有、缺乏"}, answer:"D",
+          evidence:"In Western portraits painted before the 1700s, people rarely smiled.",
+          translation:"微笑的缺席可能有一部分是因為牙齒健康狀況不佳，因為人們可能希望藏住自己蛀壞的牙齒。",
+          explain:{
+            D:"✔ 前一句已經定調：people rarely smiled（人們很少微笑）。空格這句要解釋「為什麼不笑」，理由是 to hide their decayed teeth（想藏住蛀牙）。the absence of smiles 正是「微笑的缺席、畫中沒有笑容」，與前後文完全一致。",
+            A:"✘ manifestation 是「表現、展現」，the manifestation of smiles 會變成「微笑的展現」，與 rarely smiled 直接矛盾。注意學測原文確實用了 manifestations，但那是用來說「缺乏自制力的表現」，位置與用法都不同，這是本題最主要的陷阱。",
+            B:"✘ icon 是「偶像、圖示」(a fashion icon／tap the icon)；the icon of smiles 既不成搭配，也無法解釋「為什麼沒有笑容」。",
+            C:"✘ passion 是「熱情、熱愛」(a passion for music)；the passion of smiles 語意不通，更無法與 poor dental health 形成因果。"
+          },
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) manifestation ← 篇章結構第 31-34 題組內文 smiling and laughter had long been perceived in the society as manifestations of a lack of self-control and good manners；(B) icon ← 綜合測驗第 13 題 (B) icons；(C) passion ← 詞彙題第 7 題 (C)；(D) absence ← 篇章結構第 31-34 題組內文 The absence of smiles stemmed partly from the attempt to hide their decayed teeth。正解與 (A) 出自學測同一段、只隔兩句，所以本題考的是能不能分辨「有」與「沒有」。本篇文章整篇改寫自學測篇章結構第 31-34 題組（同樣談微笑），兩篇可以逐段對照。"},{term:"absence", pos:"n.", gloss:"① 缺席、不在（absence from school／in sb's absence 在某人不在時）② 缺乏、沒有（the absence of evidence／in the absence of alternatives）。adj. absent 缺席的（be absent from）。諺語：Absence makes the heart grow fonder.（小別勝新婚。）反義：presence 在場；存在（學測混合題用過 the presence of fake \"green\" products）。", ex:"The absence of street lights made the walk unnerving.", exZh:"沒有路燈讓這段路走起來令人不安。"},{term:"due to / because of / owing to", pos:"用法", gloss:"may have been partly due to poor dental health（可能有一部分是因為牙齒健康不佳）。due to 後面接名詞；嚴格的文法書要求 due to 修飾名詞（放在 be 動詞後），because of／owing to 修飾動詞，但現代英文中 due to 當「因為」已被廣泛接受。相關：partly 部分地／decayed teeth 蛀牙（v. decay 腐壞；n. tooth decay）。", ex:"The delay was due to a signal failure.", exZh:"誤點是因為號誌故障。"},{term:"may have + p.p.", pos:"句型", gloss:"The absence may have been partly due to…／people may have wished to hide…（對過去的推測：「可能曾經…」）。同組：must have p.p. 一定曾經／can't have p.p. 不可能曾經／should have p.p. 早該卻沒有。本段短短幾行就用了兩次 may have p.p.，是科普與歷史文章推論語氣的典型寫法。", ex:"They may have left before the storm hit.", exZh:"他們可能在暴風雨來襲前就離開了。"}]},
+
+        { n:17, kind:"片語（被視為）",
+          options:{A:"meant to be 注定是、本來應該是",B:"perceived as 被視為、被認為是",C:"brought up as 被當作…撫養長大",D:"passed on to 被傳給（某人）"}, answer:"B",
+          translation:"更重要的是，大笑與微笑被視為沒有禮貌和缺乏自制力的徵象。",
+          explain:{
+            B:"✔ 主詞是 laughing and smiling，空格後面接 signs of poor manners and a lack of self-control（沒禮貌與缺乏自制的徵象），所以要表達的是「當時的社會怎麼看待笑」。be perceived as 正是「被視為、被認為是」，受詞補語接名詞片語，文法與語意都吻合。",
+            A:"✘ be meant to be 是「注定是、本來應該是」，表達的是意圖或命定，而不是社會的觀感；說「笑注定是沒教養的表現」語氣既怪又太絕對。",
+            C:"✘ be brought up as 是「被當作…撫養長大」(She was brought up as a Catholic.)，主詞必須是人；laughing and smiling 不是人，文法上直接不成立。",
+            D:"✘ be passed on to 是「被傳給某人」，後面必須接「接收者」(The recipe was passed on to her daughter.)；接 signs of poor manners 完全接不起來。"
+          },
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) meant to be ← 綜合測驗第 18 題 (D)（也是學測該題的答案）；(C) brought up as ← 綜合測驗第 18 題 (B)；(D) passed on to ← 綜合測驗第 18 題 (A)。三個誘答全部取自學測綜合測驗第 18 題的同一組選項。正解 (B) perceived as 則直接來自篇章結構第 31-34 題組的原句 smiling and laughter had long been perceived in the society as manifestations of…，所以本題是把「學測的選項組」與「學測的原文」合併成一題。"},{term:"perceive A as B", pos:"v. + 搭配", gloss:"把 A 視為 B（be perceived as a threat／perceive it as an insult）。n. perception 認知、看法（學測原文 a culture that valued perception and responsiveness）；adj. perceptive 觀察力敏銳的。同義：regard A as B／view A as B／see A as B／look on A as B。注意 as 不可省略。", ex:"Hesitation is often perceived as a lack of confidence.", exZh:"猶豫常被視為缺乏自信。"},{term:"sign / symptom / symbol / signal", pos:"辨析", gloss:"sign 徵象、跡象（signs of poor manners／a sign of stupidity，學測篇章結構選項 (E) 用的正是後者）／symptom 症狀（醫學上的徵兆）／symbol 象徵、符號（a symbol of peace）／signal 訊號（send a signal）。相關：a lack of self-control 缺乏自制力／manners（複數）禮貌（單數 manner 是「方式、態度」）。", ex:"Fidgeting can be a sign of nervousness.", exZh:"坐立不安可能是緊張的徵象。"},{term:"Not until… 倒裝", pos:"句型", gloss:"Not until the 1700s did smiling faces begin to emerge in paintings.（一直到一七○○年代，微笑的臉孔才開始出現在畫作中。）否定詞組 not until 置於句首時，主要子句要倒裝成「助動詞 + 主詞 + 原形動詞」。另一種寫法是分裂句 It was not until the 1700s that smiling faces began to emerge…。", ex:"Not until the lights went out did we notice the storm.", exZh:"直到燈熄了，我們才注意到暴風雨。"}]},
+
+        { n:18, kind:"轉折語（進一步舉證）",
+          options:{A:"In fact 事實上（進一步舉證）",B:"As such 因此；就這樣的身分而言",C:"By contrast 相較之下",D:"Worse still 更糟的是"}, answer:"A",
+          translation:"事實上，有一句俄羅斯諺語就說，無緣無故微笑是愚蠢的。",
+          explain:{
+            A:"✔ 前一句說 in some cultures, a smiling person may be considered less intelligent（某些文化裡愛笑的人可能被認為不聰明），空格後面的俄羅斯諺語 smiling for no reason is foolish（無故微笑是愚蠢的）正是這句話的具體例證。In fact 用來「再補上一個更具體、更有力的事實」，方向與前句一致，完全吻合。",
+            B:"✘ As such 意思是「因此、以這樣的身分而言」，用在「根據前面提到的身分或性質推出結論」；但諺語不是從前句推論出來的結果，而是支持前句的證據。",
+            C:"✘ By contrast 表示相反或對照；俄羅斯諺語與前句方向完全一致，沒有任何對比關係。這是本題最主要的陷阱，因為本段前面確實有一個 However 的轉折，容易讓人誤以為還要再轉一次。",
+            D:"✘ Worse still 用於一連串負面事項的遞進（更糟的是）；這裡只是舉例佐證，不是在累加壞消息。"
+          },
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) In fact ← 篇章結構第 31-34 題組選項 (E) In fact, there is a well-known Russian proverb that goes, \"Smiling with no reason is a sign of stupidity.\"（連後面接的俄羅斯諺語都一模一樣，而且該選項正是學測第 32 題的答案），另見文意選填第 21-30 題組內文 In fact, you are giving your brain and your body some time to recharge；(B) As such ← 綜合測驗第 19 題 (B) as such；(C) By contrast 與 (D) Worse still ← 115 學測全卷未出現，是本卷新增的誘答。"},{term:"In fact 的三種功能", pos:"整理", gloss:"① 進一步舉證、加強前句（本題用法：…may be considered less intelligent. In fact, a Russian proverb says…）② 修正或推翻前句（I thought he was angry. In fact, he was just tired.）③ 補充更精確的說法。同義：as a matter of fact／actually／indeed。解題關鍵：先判斷前後句是「同向加強」還是「反向修正」，兩者都可以用 In fact，但不可以用 By contrast。", ex:"The test was not easy. In fact, half the class failed it.", exZh:"那次考試並不簡單。事實上，全班有一半不及格。"},{term:"proverb 的引述句型", pos:"句型", gloss:"a Russian proverb says that…（有一句俄羅斯諺語說…）／a proverb that goes, \"…\"（學測原文的寫法，goes 在此是「（話、歌詞）是這樣說的」）。相關：as the saying goes 俗話說／quote 引述／cite 引用。n. proverb 諺語；adj. proverbial。", ex:"As the saying goes, a picture is worth a thousand words.", exZh:"俗話說，一張圖勝過千言萬語。"},{term:"vary from culture to culture", pos:"片語", gloss:"因文化而異（Interpretations of a smile may vary from culture to culture.）。同型：vary from person to person 因人而異／from place to place／from year to year。v. vary 變化、不同；n. variety 多樣性；adj. various 各式各樣的。相關：be linked to 與…有關聯（＝be associated with，學測原文用的是後者）。", ex:"Table manners vary from culture to culture.", exZh:"餐桌禮儀因文化而異。"}]},
+
+        { n:19, kind:"片語（優先於）",
+          options:{A:"put emphasis on 強調、重視",B:"have great impacts on 對…有重大影響",C:"take precedence over 優先於、比…更重要",D:"have high expectations for 對…抱有高度期待"}, answer:"C",
+          translation:"在重視個人主義的國家，人們傾向於笑得比較多，在那些國家裡，個人權利優先於群體的需求。",
+          explain:{
+            C:"✔ 空格所在的關係子句在解釋 individualism（個人主義）這個字：個人主義的定義就是「個人擺在群體前面」。主詞是 personal rights（個人權利），受詞是 the needs of the group（群體的需求），take precedence over 正是「優先於、比…更重要」，精準表達兩者的高下關係。",
+            A:"✘ put emphasis on 是「強調、重視」，主詞應該是人或制度；說「個人權利重視群體需求」主受詞顛倒，而且它只說「被重視」，講不出誰優先。",
+            B:"✘ have great impacts on 是「對…有重大影響」，只表達有影響力，沒有「誰排在前面」的意思，無法定義 individualism。",
+            D:"✘ have high expectations for 是「對…抱有高度期待」，主詞必須是人；權利不會對群體需求抱持期待。"
+          },
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(C) take precedence over ← 篇章結構第 31-34 題組內文 These are often places where the needs and rights of the individual take precedence over those of the group（本卷把主詞與受詞對調改寫，但片語一字不差）；(A) 的核心字 emphasis ← 詞彙題第 7 題 (D)；(B) 的核心字 impact ← 詞彙題第 7 題 (B)；(D) 的核心字 expectation ← 詞彙題第 3 題 (C)。三個誘答的名詞都取自學測詞彙題的選項，再各自配上動詞與介系詞組成片語。"},{term:"take precedence over", pos:"片語", gloss:"優先於、比…更重要（Safety takes precedence over speed.）。n. precedence 優先、優先權（in order of precedence 依優先順序）。注意與 precedent 區分：precedent 是「先例」（set a precedent 開先例／an unprecedented decision 史無前例的決定）。同義：take priority over／come before／outweigh。", ex:"Family commitments take precedence over work on weekends.", exZh:"週末時家庭的事優先於工作。"},{term:"individualism / collectivism", pos:"用法", gloss:"individualism 個人主義（countries that value individualism；adj. individualistic）↔ collectivism 集體主義。相關：individual 個人（n.）、個別的（adj.）；personal rights 個人權利；the needs of the group 群體需求。學測原文的寫法是 countries that are high in individualism and low in population，high／low in sth 是描述社會指標的常用說法。", ex:"Advertising in individualistic cultures tends to stress personal choice.", exZh:"個人主義文化中的廣告往往強調個人選擇。"},{term:"where 引導的補述關係子句", pos:"句型", gloss:"in countries that value individualism, where personal rights take precedence over…（在重視個人主義的國家，在那些國家裡…）。先行詞是地點 countries，用關係副詞 where（＝in which）。注意本句連用了兩個關係子句：that value individualism 是限定用法，where… 是補述用法，前面要加逗號。", ex:"She moved to a small town, where everyone knew her name.", exZh:"她搬到一個小鎮，在那裡每個人都知道她的名字。"}]},
+
+        { n:20, kind:"名詞片語（促成因素）",
+          options:{A:"typical example 典型的例子",B:"contributing factor 促成因素、助長原因",C:"physical evidence 實體證據",D:"critical decision 關鍵決定"}, answer:"B",
+          evidence:"How much people smile is shaped by culture as well.",
+          translation:"另一個促成因素是移民的多樣性。",
+          explain:{
+            B:"✔ 本段開頭先說 How much people smile is shaped by culture as well（微笑的頻率受文化形塑），接著舉出第一個原因（個人主義），空格這句以 Another 開頭，顯然是要接「第二個原因」。a contributing factor 正是「促成因素」，而且 Another contributing factor is… 是說明文列舉原因時的標準句型。",
+            A:"✘ typical example 是「典型的例子」；移民多樣性是造成微笑多寡的「原因」，不是微笑現象的「例子」，而且前面列的個人主義也是原因而非例子。",
+            C:"✘ physical evidence 是「實體證據」，指看得到摸得到的物證；移民多樣性是抽象的社會條件，不是證據。",
+            D:"✘ critical decision 是「關鍵決定」，必須有人做出決定；移民多樣性不是任何人的決定。"
+          },
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(B) contributing factor ← 篇章結構第 31-34 題組的兩個選項合成：選項 (A) Another crucial factor is a society's immigration diversity.（第 33 題的答案，連後面的 immigration diversity 都照搬）與選項 (B) Various factors have thus contributed to the phenomenon of smiling.；(A) 的 typical ← 同一題組內文 portraits of men and women before the 1700s typically depicted them with a serious, unsmiling expression；(C) physical evidence ← 閱讀測驗第 43-46 題組內文 there is no physical evidence to support this，也是第 44 題的選項 (B)；(D) critical decision ← 閱讀測驗第 45 題 (C) A critical decision。本題是本卷與學測重疊最明顯的一題。"},{term:"contributing factor", pos:"片語", gloss:"促成因素、助長原因（a contributing factor in the accident／Another contributing factor is…）。v. contribute to 促成、導致（也可指「捐獻、投稿」）；n. contribution。相關：a crucial factor 關鍵因素／a decisive factor 決定性因素／a determining factor。注意 contribute to 的 to 是介系詞，後面接名詞或動名詞。", ex:"Lack of sleep is a major contributing factor in traffic accidents.", exZh:"睡眠不足是交通事故的一大促成因素。"},{term:"resort to", pos:"片語動詞", gloss:"訴諸、不得已採取（often resort to smiling to show that they are trustworthy／resort to violence）。to 是介系詞，後面接名詞或動名詞（resort to lying，不是 resort to lie）。n. resort 度假勝地；最後手段（as a last resort 作為最後手段）。", ex:"When words failed, they resorted to gestures.", exZh:"言語行不通時，他們就訴諸手勢。"},{term:"get along with", pos:"片語動詞", gloss:"與…相處融洽（easy to get along with 很好相處）。相關：get along 進展（How are you getting along?）／get on with（英式）。本段其他好用的字：newcomer 新來者／trustworthy 值得信賴的（trust + worthy，本卷文意選填第 29 題考的正是 worthy）／gesture 手勢、動作。", ex:"She is easy to get along with, even under pressure.", exZh:"即使在壓力下，她也很好相處。"}]}
+      ]
+    },
+    {
+      passage:`Most modern maps place north at the top. While it may seem a natural choice today, that was not always the case. Documents from ancient times suggest that maps were often oriented toward the east, where the sun rose. In ancient India, __21__ , the word dakshina , meaning "south," also meant "right," indicating that people faced east. Ample evidence from the Old Testament suggests that east once held a position of special importance, and the connection between east and direction can still be seen in words such as "Orient" and "orientation."
+
+Some of the oldest surviving maps place south at the top. Ancient Egyptians did so because the Nile, vital to their livelihood, __22__ in the south. Since rivers were believed to flow downward, "up" was thus considered south. Early Arab mapmakers positioned south on top so that Muslims living north of Mecca would __23__ toward their holy city.
+
+The preference for north grew during Europe's Age of Exploration. Back then, sailors relied on the North Star to navigate. When the search for trade routes reached its peak, north-oriented maps became widespread. The __24__ of European imperialism further established north-up maps as the global standard.
+
+Today, map orientation is taking on a new perspective. With modern GPS technology, maps no longer need to follow a fixed orientation. Instead, many digital maps have a __25__ layout that rotates to match our direction of travel. We often find ourselves at the center of the map, with the route ahead displayed at the top.`,
+      zh:`現代大多數的地圖都把北方放在上面。雖然這在今天看起來是個很自然的選擇，但情況並非一直如此。古代的文獻顯示，地圖往往是朝向東方的，也就是太陽升起的方向。舉例來說，在古印度，dakshina 這個字意思是「南方」，同時也有「右邊」的意思，顯示當時的人是面向東方的。舊約聖經裡大量的證據顯示，東方曾經佔有特殊的重要地位，而東方與方向之間的連結，至今仍可以在 Orient（東方）與 orientation（方位、定向）這兩個字裡看到。
+
+現存最古老的一些地圖是把南方放在上面的。古埃及人之所以這麼做，是因為對他們的生計至關重要的尼羅河發源於南方。既然河水被認為是往下流的，「上方」因此就被視為南方。早期的阿拉伯製圖者把南方放在上面，好讓住在麥加以北的穆斯林能夠朝著他們的聖城往上看。
+
+對北方的偏好在歐洲的大航海時代逐漸形成。當時的水手仰賴北極星來導航。當尋找貿易路線的風潮達到高峰時，以北方為上的地圖就變得普及了。歐洲帝國主義的擴張，更進一步把「北方在上」的地圖確立為全球的標準。
+
+今天，地圖的方位正呈現出新的面貌。有了現代的 GPS 技術，地圖不再需要遵循固定的方位。取而代之的是，許多數位地圖採用動態的版面，會隨著我們行進的方向旋轉。我們常常發現自己位在地圖的中央，而前方的路線則顯示在上方。`,
+      questions:[
+        { n:21, kind:"轉折語（舉例）",
+          options:{A:"nevertheless 然而、儘管如此",B:"therefore 因此",C:"for instance 舉例來說",D:"by coincidence 巧合地"}, answer:"C",
+          evidence:"Documents from ancient times suggest that maps were often oriented toward the east, where the sun rose.",
+          translation:"舉例來說，在古印度，dakshina 這個字意思是「南方」，同時也有「右邊」的意思，顯示當時的人是面向東方的。",
+          explain:{
+            C:"✔ 前一句是一個通則：maps were often oriented toward the east（地圖往往朝向東方）。空格這句接著用古印度 dakshina 一字同時表示「南方」與「右邊」來支持它，是典型的「通則 + 實例」結構。for instance 正是「舉例來說」。",
+            A:"✘ nevertheless 是「然而、儘管如此」，表示讓步或轉折；但古印度的例子是在支持前句，不是反駁它。",
+            B:"✘ therefore 是「因此」，表示因果推論；dakshina 這個字的存在不是前句推論出來的「結果」，而是用來佐證前句的「證據」。這是本題最主要的陷阱，因為本段稍後確實有一個 therefore 式的推論。",
+            D:"✘ by coincidence 是「巧合地」；作者明確用這個語言現象當作證據，若說是巧合，反而削弱了自己的論證。"
+          },
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(C) for instance ← 閱讀測驗第 43-46 題組內文 In ancient India, for example, maps were most likely oriented to the east（學測原文用的是同義的 for example，本卷換成 for instance）；(B) therefore ← 同一題組內文 therefore south was on their right-hand side，另見綜合測驗第 16-20 題組內文 Teahouse owners therefore began providing bite-sized snacks；(A) nevertheless 與 (D) by coincidence ← 115 學測全卷未出現，是本卷新增的誘答。本篇文章整篇改寫自學測閱讀測驗第 43-46 題組（同樣談地圖方位），兩篇可以逐段對照。"},{term:"舉例與轉折的訊號詞", pos:"整理", gloss:"舉例：for instance／for example／such as／to illustrate／take … as an example。轉折：however／nevertheless／nonetheless／on the contrary／by contrast。因果：therefore／thus／hence／consequently／as a result。遞進：moreover／furthermore／what is more。解題步驟：先判斷前後句是「通則→實例」「同向加強」還是「反向修正」，再選對應家族的詞。"},{term:"Orient / orientation", pos:"字源", gloss:"orient 的字根來自拉丁文 oriri（升起），因為太陽從東方升起，所以 the Orient 就是「東方」（↔ the Occident 西方）。延伸：v. orient 定方位、使適應（orient oneself）；n. orientation 方位；新生訓練（freshman orientation）；adj. oriented 以…為導向的（north-oriented maps／customer-oriented）。本卷詞彙題第 2 題的 (C) oriented 考的正是同一個字。", ex:"New employees attend a two-day orientation.", exZh:"新進員工要參加兩天的新人訓練。"},{term:"分詞片語當插入語", pos:"句型", gloss:"the word dakshina, meaning \"south,\" also meant \"right,\" indicating that people faced east.（dakshina 這個字意思是「南方」，也指「右邊」，顯示當時的人面向東方。）兩個現在分詞片語分別補充說明主詞與整句：meaning 修飾 the word，indicating 則補述整件事的意涵。寫作時用 indicating that… 可以漂亮地帶出推論。", ex:"Sales fell 12%, indicating that the campaign had failed.", exZh:"銷售下滑了百分之十二，顯示這波行銷失敗了。"}]},
+
+        { n:22, kind:"文法（子句的主要動詞）",
+          options:{A:"originated 發源（過去式，限定動詞）",B:"originating 發源（現在分詞，非限定）",C:"would originate 將會發源（過去未來式）",D:"to originate 發源（不定詞，非限定）"}, answer:"A",
+          translation:"古埃及人之所以這麼做，是因為對他們的生計至關重要的尼羅河發源於南方。",
+          explain:{
+            A:"✔ 本題純考文法。空格所在的是 because 引導的副詞子句，主詞是 the Nile，中間插入的 vital to their livelihood 只是形容詞片語，所以子句還缺一個限定動詞。又因為主要子句用 did（過去式），時態要一致，答案就是過去式 originated。",
+            B:"✘ originating 是現在分詞，屬於非限定動詞，不能單獨當子句的主要動詞；填進去會讓整個 because 子句變成沒有動詞的片段。這是本題最多人選錯的選項，因為前面剛好有一個插入語，容易誤以為空格也是修飾語。",
+            C:"✘ would originate 是過去未來式，表示「（從過去的角度看）將會發源」；但尼羅河發源於南方是一直都成立的地理事實，不是未來才發生的事。",
+            D:"✘ to originate 是不定詞，同樣是非限定動詞，不能當子句的主要動詞。"
+          },
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"(A) originated ← 閱讀測驗第 43-46 題組內文 Early Egyptian maps showed south on top, most likely because the Nile, vital to Egyptian livelihood, originated in the south（整句幾乎原封不動搬過來）。(B)(C)(D) 是由同一個字變出的文法誘答，115 學測並未考這個文法點；但學測綜合測驗第 17 題（had yet to develop／would hardly develop／was fast developing／had almost developed）同樣是「純文法的動詞形式四選一」，兩題可以放在一起複習。"},{term:"限定動詞 vs. 非限定動詞", pos:"文法", gloss:"每個子句都必須有一個限定動詞（有時態、與主詞一致）。限定：originated／has originated／would originate。非限定：to originate（不定詞）／originating（現在分詞、動名詞）／originated（過去分詞）。解題口訣：先找出這個子句有沒有「其他動詞」，沒有就一定要填限定動詞。本題的 because 子句除了空格之外沒有別的動詞，所以 (B)(D) 直接出局。"},{term:"originate", pos:"v.", gloss:"起源、發源（originate in／from a place）；originate 是不及物動詞，不說 be originated（×The custom was originated in Japan.）。n. origin 起源（the origin of the universe）；adj. original 原本的、原創的；n. originality 原創性。相關：vital to sth 對…至關重要（vital to their livelihood）／livelihood 生計。", ex:"The tradition originated in a small fishing village.", exZh:"這個傳統起源於一個小漁村。"},{term:"插入的形容詞片語", pos:"句型", gloss:"the Nile, vital to their livelihood, originated in the south（尼羅河，對他們的生計至關重要，發源於南方）。兩個逗號之間是補述主詞的形容詞片語（＝which was vital to their livelihood）。閱讀時可以先把兩個逗號中間的部分蓋掉，句子的骨架就會露出來：the Nile originated in the south。這是解本題最快的方法。", ex:"The bridge, built in 1890, still carries traffic today.", exZh:"這座建於一八九○年的橋，今天仍然通車。"}]},
+
+        { n:23, kind:"片語動詞（往上看）",
+          options:{A:"look up 往上看、抬頭看",B:"end up 最後落得、結果變成",C:"hold up 撐住、支撐；耽擱",D:"spring up 迅速冒出、湧現"}, answer:"A",
+          translation:"早期的阿拉伯製圖者把南方放在上面，好讓住在麥加以北的穆斯林能夠朝著他們的聖城往上看。",
+          explain:{
+            A:"✔ 關鍵在空間關係：地圖把南方畫在上面，而麥加位於這些穆斯林的「南邊」，所以在這種地圖上，他們必須朝「上方」看才看得到聖城。look up toward their holy city 既是字面上的「往上看」，也帶有「仰望」的敬意，與 so that（目的）的語氣完全吻合。",
+            B:"✘ end up 是「最後落得、結果變成」，後面接形容詞、V-ing 或 in + 地點（end up lost／end up living alone）；它無法接 toward 來表示看的方向。",
+            C:"✘ hold up 是「撐住、支撐」或「耽擱、搶劫」（The vessel held up for nine months.）；它與「朝聖城的方向」毫無關係。",
+            D:"✘ spring up 是「迅速冒出、湧現」，主詞通常是事物（Teahouses sprang up.）；說穆斯林「朝聖城冒出來」語意荒謬。"
+          },
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"四個選項全部出自學測，而且每一個都換了時態或型態：(A) look up ← 閱讀測驗第 43-46 題組內文 a south-oriented map would show the followers looking up toward their holy city（連 toward their holy city 都一樣）；(B) end up ← 同一題組最後一段 it seems we've ended up right where we began in ancient times；(C) hold up ← 閱讀測驗第 35-38 題組內文 The worthy vessel held up for nine months；(D) spring up ← 綜合測驗第 16-20 題組內文 Teahouses thus sprang up to accommodate the weary travelers，另見混合題第 47-50 題組內文 numerous new restaurants and shops have sprung up in recent years。這是本卷「四個選項全取自學測」最漂亮的一題。"},{term:"up 結尾的片語動詞", pos:"整理", gloss:"look up 往上看；查閱（look up a word）；好轉（Things are looking up.）／end up 最後落得／hold up 撐住；耽擱；搶劫／spring up 湧現／show up 出現／take up 開始從事；佔據（空間、時間）／come up with 想出／make up for 彌補／put up with 忍受。注意同一個片語常有多義，要靠受詞與語境判斷。"},{term:"so that 表目的", pos:"句型", gloss:"positioned south on top so that Muslims … would look up toward their holy city（把南方放在上面，好讓…能往上看）。so that 引導目的副詞子句時，子句裡常出現 can／could／will／would／may。注意與「so + adj. + that（如此…以致於）」的結果用法區分，後者的 so 與 that 中間一定夾著形容詞或副詞。", ex:"She left early so that she would not miss the train.", exZh:"她提早出發，以免錯過火車。"},{term:"holy / sacred / Mecca", pos:"用法", gloss:"holy 神聖的（the Holy Land 聖地／a holy city）／sacred 神聖不可侵犯的（a sacred duty）。Mecca 麥加，伊斯蘭教聖城；小寫的 a mecca 可引申為「某領域的聖地」(a mecca for surfers)。相關：Muslim 穆斯林／the Old Testament 舊約聖經（本卷詞彙題第 7 題的 (B) testament 考的正是這個字）。", ex:"Kyoto is a mecca for anyone interested in temple architecture.", exZh:"對任何對寺廟建築有興趣的人來說，京都都是聖地。"}]},
+
+        { n:24, kind:"名詞（擴張）",
+          options:{A:"function 功能、作用",B:"expansion 擴張、擴展",C:"shrinkage 縮小、縮水",D:"dimension 面向、維度；尺寸"}, answer:"B",
+          translation:"歐洲帝國主義的擴張，更進一步把「北方在上」的地圖確立為全球的標準。",
+          explain:{
+            B:"✔ 空格後面是 of European imperialism（歐洲帝國主義的…），而這件事的結果是 further established north-up maps as the global standard（進一步把北上地圖確立為全球標準）。要讓一種做法推廣到全世界，需要的是向外散布的力量，expansion（擴張）正好對應帝國主義往外殖民的歷史事實。",
+            A:"✘ function 是「功能、作用」；the function of imperialism 指「帝國主義的功能」，語意含糊，而且無法解釋為什麼北上地圖會「進一步」變成全球標準。",
+            C:"✘ shrinkage 是「縮小、縮水」，方向正好相反；帝國主義萎縮不可能讓北上地圖推廣到全世界。",
+            D:"✘ dimension 是「面向、維度、尺寸」(a new dimension to the problem)；它與「推廣為全球標準」之間建立不起因果關係。"
+          },
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"四個選項全部出自學測：(A) function ← 文意選填第 21-30 題組單字庫 (G) function，另見閱讀測驗第 43 題 (B) How maps differ from GPS in function；(B) expansion ← 閱讀測驗第 43-46 題組內文 The expansion of European imperialism in the following centuries further established the \"north up\" practice as the standard（整句幾乎原封不動）；(C) shrinkage ← 文意選填第 21-30 題組內文 napping may significantly delay age-related brain shrinkage（本卷詞彙題第 11 題的 (D) shrinks 也來自這裡）；(D) dimension ← 詞彙題第 5 題 (A)。"},{term:"expansion", pos:"n.", gloss:"擴張、擴展（the expansion of the empire／business expansion／thermal expansion 熱膨脹）。v. expand 擴大、擴展（expand into new markets）；adj. expansive 廣闊的；健談的。反義：contraction 收縮／shrinkage 縮水。相關：imperialism 帝國主義（n. empire 帝國；adj. imperial 帝國的）。", ex:"Rapid expansion left the company short of cash.", exZh:"快速擴張讓這家公司現金吃緊。"},{term:"establish A as B", pos:"v. + 搭配", gloss:"把 A 確立為 B（established north-up maps as the global standard／establish oneself as a leading expert）。n. establishment 建立；機構；adj. established 既有的、公認的（a well-established feature，學測閱讀測驗第 39-42 題組用過這個說法）。相關：further（adv.）進一步地；（v.）促進（further one's career）。", ex:"The ruling established the case as a legal precedent.", exZh:"這項裁決把該案確立為法律先例。"},{term:"reach its peak / at its peak", pos:"片語", gloss:"When the search for trade routes reached its peak（當尋找貿易路線的風潮達到高峰時）。學測原文的寫法是 when Europe's search for trading routes was at its peak。兩種都正確：reach a peak／hit a peak 達到高峰（動態）；be at its peak 處於高峰（狀態）。相關：trade route 貿易路線／navigate 導航（n. navigation）／the North Star 北極星。", ex:"Ticket sales reached their peak the week before the show.", exZh:"票房在演出前一週達到高峰。"}]},
+
+        { n:25, kind:"形容詞（動態的）",
+          options:{A:"dramatic 戲劇性的、劇烈的",B:"temporary 暫時的",C:"habitual 習慣性的",D:"dynamic 動態的、會隨情況變動的"}, answer:"D",
+          evidence:"maps no longer need to follow a fixed orientation",
+          translation:"取而代之的是，許多數位地圖採用動態的版面，會隨著我們行進的方向旋轉。",
+          explain:{
+            D:"✔ 空格要修飾 layout（版面），而後面的關係子句 that rotates to match our direction of travel（會旋轉以配合我們的行進方向）就是它的定義。再加上前一句的 no longer need to follow a fixed orientation（不再需要固定方位），dynamic（動態的）正好與 fixed（固定的）形成對比。",
+            A:"✘ dramatic 是「戲劇性的、劇烈的」(a dramatic increase)，強調變化的幅度大到令人驚訝；但地圖旋轉是常態運作，不是戲劇性事件。",
+            B:"✘ temporary 是「暫時的」，暗示過一陣子就會消失；但這種會旋轉的版面是 GPS 地圖固定的設計，不是臨時措施。",
+            C:"✘ habitual 是「習慣性的」，用來形容人反覆的行為(a habitual liar)，不能用來形容一個版面的運作方式。"
+          },
+          notes:[{term:"本題選項出處", pos:"學測對照", gloss:"四個選項全部出自學測：(A) dramatic ← 文意選填第 21-30 題組單字庫 (I) dramatic；(B) temporary ← 閱讀測驗第 45 題 (A) A temporary state（該題問畫線的 a blip 最接近什麼意思，答案正是這個選項）；(C) habitual ← 文意選填第 21-30 題組內文 The brain size of habitual nappers（本卷詞彙題第 9 題的正解也來自這裡）；(D) dynamic ← 閱讀測驗第 43-46 題組內文 The layouts are dynamic, oriented toward our travel path。"},{term:"dynamic / static / fixed", pos:"辨析", gloss:"dynamic 動態的、會隨情況變動的（a dynamic layout／dynamic pricing 動態定價）；也指人「充滿活力的」(a dynamic speaker)；n. dynamics 動力學；（群體的）互動關係（team dynamics）。反義：static 靜止不變的／fixed 固定的（a fixed orientation，本段前一句用的正是這個字）。", ex:"The seating chart is dynamic and updates as people arrive.", exZh:"座位表是動態的，會隨著人員到場而更新。"},{term:"take on a new perspective", pos:"片語", gloss:"呈現出新的面貌、有了新的觀點（map orientation is taking on a new perspective）。take on 的多義：承擔（take on a new role）／呈現（take on a new meaning）／雇用（take on staff）／與…較量。n. perspective 觀點、視角（from a different perspective／put things in perspective）。", ex:"After the trip, the whole problem took on a different perspective.", exZh:"旅行回來之後，整個問題有了不一樣的樣貌。"},{term:"with + O + p.p.（附帶狀況）", pos:"句型", gloss:"We often find ourselves at the center of the map, with the route ahead displayed at the top.（我們常發現自己在地圖中央，而前方的路線顯示在上方。）with + 受詞 + 過去分詞表被動的附帶狀況；若是主動則用現在分詞（with the map rotating）。相關：rotate 旋轉（n. rotation）／match 配合、相符／the route ahead 前方路線。", ex:"He sat quietly, with his eyes fixed on the screen.", exZh:"他靜靜坐著，眼睛盯著螢幕。"}]}
+      ]
+    }
+    ]
+  },
+  /* ===================== 三、文意選填（第一篇） ===================== */
+  {
+    id:"fb1", label:"三、文意選填（第一篇）",
+    bank:{A:"escaped 逃離、脫身",B:"hindered 阻礙、妨礙",C:"exacerbated 使惡化",D:"attempt 嘗試、企圖（n.）",E:"trapped 被困住的",F:"perseverance 毅力、不屈不撓",G:"abandon 棄（船）、放棄",H:"expedition 遠征（隊）",I:"legendary 傳奇的",J:"worthy 不負…之名的（be worthy of）"},
+    groups:[{
+      passage:`Exploring the frozen continent of Antarctica has always been a test of human strength and determination. In 2022, the discovery of the Endurance made headlines worldwide, bringing the final chapter of a(n)
+__26__ journey to light. It reminded the world of the extraordinary courage and __27__ shown by its crew.
+
+In 1914, Ernest Shackleton and 27 men set sail to cross Antarctica. After leaving South Georgia, their last port of call before heading toward the icy continent, they faced their greatest challenge. Their ship soon encountered floating ice, leaving it __28__ in pack ice.
+
+The vessel proved __29__ of its name, Endurance, as it continued to drift with the ice for months. However, the increasing pressure caused its planks to buckle, while freezing water further __30__ the damage. Shackleton finally ordered his men to __31__ the ship and pitch tents on the ice. Weeks later, they watched it sink. For months, the crew struggled to survive on drifting ice until it began to break up. They
+__32__ in lifeboats to uninhabited Elephant Island, yet safety was still not at hand. Shackleton then made a daring __33__ to find help.
+
+With five men, he sailed 800 miles across stormy seas to South Georgia. He and two companions then crossed the island on foot to reach a whaling station. Unfortunately, ice and bad weather __34__ their rescue efforts. In August 1916, Shackleton eventually returned to Elephant Island. All 28 members of Shackleton's __35__ team aboard the Endurance survived, though the wreck remained undiscovered until 2022.`,
+      zh:`探索南極這片冰封的大陸，向來都是對人類體力與意志的考驗。二○二二年，堅忍號的發現登上了全球新聞頭條，讓一趟傳奇旅程的最後一章得以重見天日。它讓世人重新想起船上全體船員所展現的非凡勇氣與毅力。
+
+一九一四年，Ernest Shackleton 與二十七名船員啟航，要橫越南極大陸。離開南喬治亞島（他們在前往這片冰封大陸之前的最後一個停泊港）之後，他們面臨了最大的挑戰。他們的船很快就遇上了浮冰，使它被困在密集的浮冰群之中。
+
+這艘船證明了自己不負「堅忍號」之名，因為它隨著冰層持續漂流了好幾個月。然而，不斷增加的壓力使船板彎曲變形，而冰冷的海水更進一步讓損害惡化。Shackleton 最後下令船員棄船，在冰上紮營。幾個星期後，他們眼睜睜看著船沉沒。接下來的好幾個月，船員們在漂流的浮冰上掙扎求生，直到冰層開始碎裂。他們搭乘救生艇逃到了無人居住的象島，但仍然談不上安全。於是 Shackleton 做了一次大膽的嘗試去求援。
+
+他帶著五名船員，航行八百英里越過狂暴的海域抵達南喬治亞島。接著他和兩名同伴徒步橫越該島，抵達一座捕鯨站。不幸的是，冰層與惡劣天候阻礙了他們的救援行動。一九一六年八月，Shackleton 終於回到象島。Shackleton 遠征隊中搭乘堅忍號的二十八名成員全數生還，不過這艘沉船一直到二○二二年才被發現。`,
+      questions:[
+        { n:26, kind:"形容詞（傳奇的）", answer:"I", answerText:"legendary 傳奇的",
+          translation:"二○二二年，堅忍號的發現登上了全球新聞頭條，讓一趟傳奇旅程的最後一章得以重見天日。",
+          why:"先看結構：空格夾在冠詞 a(n) 與名詞 journey 之間，所以要填形容詞。單字庫裡能當形容詞用的只有 legendary（I）、worthy（J）與過去分詞 trapped（E）。worthy 必須接 of 才有意義（而且它要留給第 29 題），trapped journey 語意不通。再看語境：這趟旅程 made headlines worldwide（登上全球頭條）、充滿 extraordinary courage（非凡勇氣），legendary（傳奇的）完全吻合。",
+          notes:[{term:"單字庫選項的學測出處", pos:"學測對照", gloss:"本篇十個選項全部出自 115 學測閱讀測驗第 35-38 題組（Endurance 堅忍號）同一篇文章，可以說是把那篇閱讀測驗整個拆成十個空格：(A) escaped ← the ice broke up enough for them to escape in lifeboats；(B) hindered ← ice and bad weather hindered their return；(C) exacerbated ← Freezing water rushed in and exacerbated the situation（也是學測第 36 題的畫線考點）；(D) attempt ← Shackleton made a dangerous attempt to get help；(E) trapped ← was soon completely trapped in pack ice；(F) perseverance ← a legendary story of extraordinary courage and perseverance；(G) abandon ← Shackleton ordered his crew to abandon the ship；(H) expedition ← All the members of the expedition team survived；(I) legendary ← 同前的 a legendary story；(J) worthy ← The worthy vessel held up for nine months。"},{term:"legendary", pos:"adj.", gloss:"傳奇的、極富盛名的（a legendary journey／a legendary coach／the legendary polar explorer，學測原文用的正是 the famed polar explorer 與 a legendary story）。n. legend 傳說；傳奇人物（a living legend 活傳奇）。同義：fabled／mythical（偏向「神話中的」）／iconic。", ex:"His comeback in the final set is now legendary.", exZh:"他在決勝盤的逆轉如今已成傳奇。"},{term:"bring sth to light", pos:"片語", gloss:"使曝光、讓…重見天日（bringing the final chapter of a legendary journey to light）。相關：come to light 曝光（New evidence has come to light.）／shed light on sth 闡明、使人了解（這一組三個片語常一起考）。注意不是 bring sth to the light。", ex:"The investigation brought several errors to light.", exZh:"這次調查揭露了好幾項錯誤。"},{term:"a(n) 的提示", pos:"技巧", gloss:"試卷寫 a(n) 是刻意不洩漏答案的字首是母音還是子音。反過來說，只要題目直接給了 a 或 an，就可以立刻刪掉一半選項。本篇第 39 題（第二篇）與綜合測驗都用得到這個技巧，養成先看冠詞的習慣。"}]},
+
+        { n:27, kind:"名詞（毅力）", answer:"F", answerText:"perseverance 毅力、不屈不撓",
+          translation:"它讓世人重新想起船上全體船員所展現的非凡勇氣與毅力。",
+          why:"空格前面是 the extraordinary courage and，所以 and 後面必須接一個與 courage（勇氣）同詞性、同語意範疇的抽象名詞——也就是一種「人格特質」。單字庫裡的名詞有 perseverance（F）、attempt（D）、expedition（H）：attempt 是「一次嘗試」、expedition 是「遠征（隊）」，兩者都是事件而不是特質，只有 perseverance（毅力）能與 courage 並列。學測原文就是 courage and perseverance，本卷一字未改。",
+          notes:[{term:"本題答案出處", pos:"學測對照", gloss:"(F) perseverance ← 閱讀測驗第 35-38 題組第一段 the discovery marked the final chapter in a legendary story of extraordinary courage and perseverance。本題與上一題（legendary）的答案出自學測的同一句話，而且 perseverance 也是本卷詞彙題第 4 題的答案。"},{term:"and 的對等原則", pos:"解題技巧", gloss:"對等連接詞 and／or／but 的前後必須是「同詞性、同層級」：courage and perseverance（名詞 + 名詞）／quick and decisive（形容詞 + 形容詞）／to read and (to) write（不定詞 + 不定詞）。文意選填看到 and，先看前面是什麼詞性，答案的詞性就定了一半，這是最快的刪去法。"},{term:"remind sb of sth", pos:"v. + 搭配", gloss:"使某人想起某事（It reminded the world of the extraordinary courage…）。對照：remind sb to V 提醒某人去做（Remind me to call her.）／remind sb that 子句。n. reminder 提醒物、通知。注意「想起」用 of，「提醒去做」用 to V，兩者不可混用。", ex:"This song reminds me of my first year abroad.", exZh:"這首歌讓我想起我在國外的第一年。"},{term:"shown by its crew（過去分詞後位修飾）", pos:"句型", gloss:"the extraordinary courage and perseverance shown by its crew（船員所展現出來的非凡勇氣與毅力）＝ …that was shown by its crew。過去分詞片語放在名詞後面表被動。相關：crew 全體船員（集合名詞，不加 s 也指全體）／aboard 在（船、飛機）上（aboard the Endurance）。", ex:"The skills demonstrated by the team impressed everyone.", exZh:"這支隊伍展現出來的技術讓所有人印象深刻。"}]},
+
+        { n:28, kind:"過去分詞（受困）", answer:"E", answerText:"trapped 被困住的（be trapped in）",
+          translation:"他們的船很快就遇上了浮冰，使它被困在密集的浮冰群之中。",
+          why:"空格位在 leaving it ___ in pack ice 裡面。leave 在此是「使…處於某種狀態」，句型是 leave + 受詞 + 受詞補語；受詞 it（指船）與空格之間是被動關係（船「被」困住），所以補語要用過去分詞。單字庫裡符合的是 trapped，而且 be/leave sth trapped in 正是「困在…之中」的固定搭配，與 pack ice（密集浮冰）完全吻合。",
+          notes:[{term:"本題答案出處", pos:"學測對照", gloss:"(E) trapped ← 閱讀測驗第 35-38 題組第二段 Two days after leaving South Georgia in December, the Endurance encountered floating ice, and was soon completely trapped in pack ice（連 encountered floating ice 與 pack ice 都照搬，只是把被動句改寫成 leaving it trapped 的分詞構句）。"},{term:"leave + O + OC", pos:"句型", gloss:"使…處於某種狀態（leaving it trapped in pack ice／The news left us speechless.／Don't leave the door open.）。受詞補語可以是形容詞、過去分詞（被動）或現在分詞（主動：left the engine running）。同型動詞：keep／find／make／get。本句的 leaving 又是分詞構句，等於 and it left the ship trapped…。", ex:"The storm left thousands stranded at the airport.", exZh:"這場風暴讓數千人受困機場。"},{term:"trap", pos:"v. / n.", gloss:"v. 困住、使陷入（be trapped in a lift／trapped in a bad contract）；n. 陷阱（set a trap／fall into a trap／a speed trap 測速陷阱）。相關：pack ice 密集浮冰（整片連在一起的海冰）／floating ice 浮冰／iceberg 冰山（the tip of the iceberg 冰山一角）。", ex:"Three miners were trapped underground for sixty hours.", exZh:"三名礦工在地下受困了六十個小時。"},{term:"port of call", pos:"片語", gloss:"（航程中的）停靠港；引申為「順道造訪的地方」（their last port of call before heading toward the icy continent）。學測原文的說法是 the last settlement of civilization en route to Antarctica（本卷詞彙題第 7 題的 (A) settlement 正是從那裡來的）。相關：set sail 啟航／head toward 朝…前進。", ex:"Our first port of call will be Lisbon.", exZh:"我們第一個停靠港會是里斯本。"}]},
+
+        { n:29, kind:"形容詞（不負其名）", answer:"J", answerText:"worthy 不負…之名的（be worthy of）",
+          translation:"這艘船證明了自己不負「堅忍號」之名，因為它隨著冰層持續漂流了好幾個月。",
+          why:"空格前面是 The vessel proved，後面是 of its name。prove 在此是不完全不及物動詞（＝turn out to be），後面要接形容詞當主詞補語；而這個形容詞還必須能搭配介系詞 of。單字庫裡只有 worthy 符合：be worthy of sth 是「配得上、不負…」。語意上也很巧妙：這艘船的名字叫 Endurance（忍耐、堅忍），而它真的 continued to drift with the ice for months（隨冰漂流數月），確實對得起這個名字。",
+          notes:[{term:"本題答案出處", pos:"學測對照", gloss:"(J) worthy ← 閱讀測驗第 35-38 題組第三段開頭 The worthy vessel held up for nine months, drifting down south slowly and then pushed northward by the ice。學測是直接用形容詞修飾名詞（the worthy vessel），本卷改成 prove worthy of its name 的搭配，難度明顯提高。"},{term:"worthy / worth / worthwhile", pos:"辨析", gloss:"be worthy of + 名詞（be worthy of its name／worthy of attention；也可說 be worthy to be remembered）／be worth + 名詞或動名詞（be worth $50／be worth reading，注意 worth 後面不加 of）／be worthwhile（值得花時間的；It is worthwhile to V／V-ing）。n. worth 價值。這三個字是閱卷時最常見的錯誤組合。", ex:"The detour was worth the trouble and proved worthy of the hype.", exZh:"繞這段路值得，而且證明它對得起外界的吹捧。"},{term:"prove 當連綴動詞", pos:"文法", gloss:"The vessel proved worthy of its name.（這艘船證明自己不負其名。）prove 在此等於 turn out to be，後面接形容詞或名詞，不加 to be 也可以。同類連綴動詞：seem／appear／remain／turn out／come true。對照 prove 當及物動詞時是「證明」（prove a theory／prove him wrong）。", ex:"The plan proved far more expensive than expected.", exZh:"這個計畫結果比預期昂貴得多。"},{term:"endurance", pos:"n.", gloss:"忍耐力、耐久力（a test of endurance／beyond endurance 令人無法忍受）。v. endure 忍受；持續（endure hardship／a reputation that endures）；adj. enduring 持久的。船名 Endurance 正是取自 Shackleton 家族的格言 \"By endurance we conquer\"（憑忍耐我們得勝），這也是本題雙關的由來。", ex:"Marathon running is as much a test of endurance as of speed.", exZh:"跑馬拉松既是速度的考驗，也是耐力的考驗。"}]},
+
+        { n:30, kind:"動詞（使惡化）", answer:"C", answerText:"exacerbated 使惡化、加劇",
+          translation:"然而，不斷增加的壓力使船板彎曲變形，而冰冷的海水更進一步讓損害惡化。",
+          why:"空格在 while 引導的子句裡：主詞是 freezing water（冰冷的海水），受詞是 the damage（損害），中間還有副詞 further（更進一步地），所以要填一個及物動詞的過去式。單字庫剩下的及物動詞過去式只有 exacerbated。語意上也最準確：前半句說壓力已經讓船板彎曲，海水灌入只會讓情況「更糟」。",
+          notes:[{term:"本題答案出處", pos:"學測對照", gloss:"(C) exacerbated ← 閱讀測驗第 35-38 題組第三段 Gradually, the pressure from the ice buckled the planks. Freezing water rushed in and exacerbated the situation.（學測把這個片語加粗，第 36 題整題就在問它最接近哪個成語，答案是 (D) Added fuel to the fire 火上加油）。本卷把受詞從 the situation 換成 the damage，其餘幾乎一致；exacerbated 同時也是本卷詞彙題第 5 題的答案。"},{term:"exacerbate", pos:"v.", gloss:"使惡化、加劇（exacerbate the damage／exacerbate tensions／exacerbated by poor planning）。同義：aggravate／worsen／compound／intensify。反義：alleviate 減輕／ease 緩解／mitigate 緩和。成語說法：add fuel to the fire 火上加油（這正是學測第 36 題的答案）。", ex:"Ignoring the leak only exacerbated the damage.", exZh:"對漏水視而不見只會讓損害更加惡化。"},{term:"cause sth to V", pos:"句型", gloss:"the increasing pressure caused its planks to buckle（不斷增加的壓力使船板彎曲）。cause + 受詞 + to V 是「導致…做某事」；同型動詞：force／allow／enable／get／lead（lead sb to do sth）。注意 make／let／have 作使役動詞時後面接原形動詞，不加 to。", ex:"The heat caused the rails to expand.", exZh:"高溫使鐵軌膨脹。"},{term:"while 的兩種用法", pos:"文法", gloss:"本句 while freezing water further exacerbated the damage 的 while 是「而、同時」，用來連接兩件同時發生的事；while 也可表「雖然、儘管」（While I agree with you, I can't help.）。判斷方法：若前後句是對比或讓步就是「雖然」，若只是並列同時發生就是「而」。相關：buckle（金屬、木板受壓）彎曲變形；扣上（buckle your seatbelt）。", ex:"She handled the phones while he dealt with the paperwork.", exZh:"她負責接電話，而他處理文書工作。"}]},
+
+        { n:31, kind:"原形動詞（棄船）", answer:"G", answerText:"abandon 棄（船）、放棄",
+          translation:"Shackleton 最後下令船員棄船，在冰上紮營。",
+          why:"空格前面是 ordered his men to，所以要填原形動詞；空格後面直接接受詞 the ship，所以必須是及物動詞。單字庫裡唯一符合「原形及物動詞」的就是 abandon。語意上也完全合理：船板已經彎曲、海水灌入，船長下令的只會是「棄船」，而且後面緊接 and pitch tents on the ice（在冰上紮營）更是棄船之後的動作。abandon ship 本身就是航海術語。",
+          notes:[{term:"本題答案出處", pos:"學測對照", gloss:"(G) abandon ← 閱讀測驗第 35-38 題組第三段 On October 27, 1915, Shackleton ordered his crew to abandon the ship, pitching tents on the ice a mile and a half away（連 ordered…to abandon the ship 與 pitch tents on the ice 都照搬，只把 crew 換成 men、把分詞構句改成對等的 and 句）。"},{term:"abandon", pos:"v.", gloss:"① 棄（船、車、建築）而去（abandon ship／an abandoned building 廢棄建築）② 放棄（abandon the plan／abandon hope）③ 拋棄（人）（abandon a pet）。n. abandonment。同義：desert（desert one's post 擅離職守）／give up（放棄的口語說法）／forsake（文言）。注意 abandon 是及物動詞，後面一定要有受詞。", ex:"The crew was ordered to abandon the sinking vessel.", exZh:"船員接獲命令棄下這艘正在下沉的船。"},{term:"order sb to V", pos:"句型", gloss:"命令某人做某事（ordered his men to abandon the ship）。同型：tell／ask／advise／allow／force／persuade + 受詞 + to V。注意 order 也可接 that 子句，但子句要用原形動詞的假設語氣（ordered that the ship be abandoned）。被動：be ordered to V。", ex:"The captain ordered everyone to put on life jackets.", exZh:"船長命令所有人穿上救生衣。"},{term:"pitch a tent", pos:"片語", gloss:"紮營、搭帳篷（pitch tents on the ice）。v. pitch 搭（帳篷）；投擲；n. 音高；（英）球場。相關：camp out 露營過夜（學測原文 the crew camped out on the pack ice）／break camp 拔營。注意「紮營」不說 build a tent。", ex:"We pitched our tent beside the river before dark.", exZh:"天黑前我們在河邊紮了營。"}]},
+
+        { n:32, kind:"動詞（逃離）", answer:"A", answerText:"escaped 逃離、脫身",
+          translation:"他們搭乘救生艇逃到了無人居住的象島，但仍然談不上安全。",
+          why:"空格是本句唯一缺動詞的位置：主詞是 They，後面接 in lifeboats（搭救生艇）與 to uninhabited Elephant Island（到無人島），兩個都是介系詞片語，所以空格要填一個過去式的不及物動詞。單字庫剩下的動詞過去式只有 escaped，而且 escape in lifeboats to...（搭救生艇逃到…）語意完全吻合前一句的 until it began to break up（直到冰層碎裂）。",
+          notes:[{term:"本題答案出處", pos:"學測對照", gloss:"(A) escaped ← 閱讀測驗第 35-38 題組第四段 Finally, the ice broke up enough for them to escape in lifeboats. For seven days, they sailed more than a hundred miles to the uninhabited Elephant Island.（學測把「逃」與「抵達象島」寫成兩句，本卷合併成一句 They escaped in lifeboats to uninhabited Elephant Island）。"},{term:"escape 的用法", pos:"文法", gloss:"escape from a place 從某地逃出／escape to a place 逃往某地／escape (doing) sth 逃過、免於（escape punishment／narrowly escape being hit）。注意 escape 後面接名詞時不加 from（escape the fire 逃離火場）但接地點時多半要介系詞。n. escape 逃脫（a narrow escape 死裡逃生／a fire escape 逃生梯）。", ex:"They escaped in a small boat before the storm closed in.", exZh:"他們在暴風合圍之前搭小船逃了出來。"},{term:"uninhabited / inhabitant", pos:"構詞", gloss:"uninhabited 無人居住的（un- + inhabit + -ed）／inhabit（v.）居住於（及物，不加 in：inhabit the island）／inhabitant（n.）居民／habitat（n.）棲地。相關字首 un-：unfashionable 不流行的（學測篇章結構選項 (C) 用過 deeply unfashionable）／unproductive 沒有生產力的（學測文意選填 (E)）。", ex:"The island has been uninhabited since the 1950s.", exZh:"這座島從一九五○年代起就無人居住。"},{term:"not at hand / at hand", pos:"片語", gloss:"safety was still not at hand（安全仍然談不上）。at hand 近在眼前、即將到來（Help is at hand.）；學測原文的句子正是 Help was almost at hand, but ice and bad weather hindered their return。相關：on hand 在場、可取得／by hand 手工／out of hand 失控。", ex:"With the deadline at hand, everyone worked late.", exZh:"截止期限近在眼前，大家都加班到很晚。"}]},
+
+        { n:33, kind:"名詞（嘗試）", answer:"D", answerText:"attempt 嘗試、企圖（make an attempt to V）",
+          translation:"於是 Shackleton 做了一次大膽的嘗試去求援。",
+          why:"空格前面是 a daring（一個大膽的），後面是不定詞 to find help，所以空格要填一個能被形容詞修飾、又能接不定詞的單數可數名詞。單字庫裡的名詞有 attempt（D）與 expedition（H），但 make an attempt to V（做一次嘗試去做某事）是固定搭配，而 expedition 要留給第 35 題，且 a daring expedition to find help 會變成「一支遠征隊」，與單獨帶五個人出海求援的語境不合。",
+          notes:[{term:"本題答案出處", pos:"學測對照", gloss:"(D) attempt ← 閱讀測驗第 35-38 題組第四段 So, Shackleton made a dangerous attempt to get help: With five crew members, he sailed 800 miles over 16 days…（本卷把 dangerous 換成同義的 daring、get help 換成 find help，句型一模一樣）。"},{term:"make an attempt to V", pos:"片語", gloss:"嘗試去做（made a daring attempt to find help／make an attempt at sth）。也可說 attempt to V（動詞用法）／in an attempt to V 為了（In an attempt to cut costs, they closed two branches.）。注意 attempt 當名詞時是可數，前面要有冠詞。同義：make an effort to V／endeavor to V（正式）。", ex:"In an attempt to save time, he skipped the final check.", exZh:"為了節省時間，他跳過了最後的檢查。"},{term:"daring / dare", pos:"用法", gloss:"adj. daring 大膽的、冒險的（a daring attempt／a daring escape）；v. dare 膽敢（How dare you!／I dare say 我敢說）；dare sb to V 激某人做某事。相關：bold 勇敢直率的／reckless 魯莽的（負面）／adventurous 愛冒險的。", ex:"It was a daring plan, and it very nearly failed.", exZh:"那是個大膽的計畫，而且差一點就失敗了。"},{term:"stormy seas / on foot", pos:"用法", gloss:"sailed 800 miles across stormy seas（航行八百英里越過狂暴海域）；crossed the island on foot（徒步橫越該島）。on foot 步行（＝walk），是固定說法，不加冠詞也不加 s。同類交通方式：by car／by train／on horseback／by sea／by air。相關：companion 同伴／whaling station 捕鯨站。", ex:"The only way up to the monastery is on foot.", exZh:"上到那座修道院的唯一方式就是步行。"}]},
+
+        { n:34, kind:"動詞（阻礙）", answer:"B", answerText:"hindered 阻礙、妨礙",
+          translation:"不幸的是，冰層與惡劣天候阻礙了他們的救援行動。",
+          why:"空格是本句唯一缺動詞的位置：主詞是 ice and bad weather（冰層與惡劣天候），受詞是 their rescue efforts（他們的救援行動），所以要填一個及物動詞的過去式。單字庫剩下的只有 hindered，而句首的 Unfortunately（不幸地）也早就預告了這是一個負面的轉折。",
+          notes:[{term:"本題答案出處", pos:"學測對照", gloss:"(B) hindered ← 閱讀測驗第 35-38 題組最後一段 Help was almost at hand, but ice and bad weather hindered their return（連主詞 ice and bad weather 都一字不差，只把受詞 their return 換成 their rescue efforts）。hindered 同時也是本卷詞彙題第 14 題的答案。"},{term:"hinder", pos:"v.", gloss:"阻礙、妨礙（hinder their rescue efforts／hindered by heavy snow）。n. hindrance 障礙（be a hindrance to sb）。同義：hamper（常用被動）／impede（正式）／obstruct（實體阻擋）／hold back。反義：facilitate 促進／aid 助長。注意 hinder 的受詞常是「進展、努力」這類抽象名詞。", ex:"Thick fog hindered the search for the missing boat.", exZh:"濃霧阻礙了搜尋失蹤船隻的行動。"},{term:"rescue", pos:"n. / v.", gloss:"救援（a rescue team／a rescue mission／come to sb's rescue 出手相救）；v. rescue sb from sth 從…救出。相關：survive 生還（及物：survive the crash，不加 from）／wreck 殘骸、沉船（v. 使失事；n. a shipwreck）／remain undiscovered 一直未被發現。", ex:"A helicopter was sent to rescue the climbers from the ridge.", exZh:"一架直升機被派去從稜線上救出那些登山者。"},{term:"Unfortunately 的句首用法", pos:"用法", gloss:"Unfortunately, ice and bad weather hindered their rescue efforts.（不幸的是…）置於句首加逗號，用來預告壞消息。同類：Sadly／Regrettably／To make matters worse／As luck would have it（視語境可正可負）。相反方向：Fortunately／Luckily／Thankfully。寫作時善用這類句首副詞，可以讓段落的情緒轉折一目了然。", ex:"Unfortunately, the last ferry had already left.", exZh:"不幸的是，最後一班渡輪已經開走了。"}]},
+
+        { n:35, kind:"名詞當形容詞（遠征隊）", answer:"H", answerText:"expedition 遠征（隊）",
+          translation:"Shackleton 遠征隊中搭乘堅忍號的二十八名成員全數生還，不過這艘沉船一直到二○二二年才被發現。",
+          why:"空格夾在所有格 Shackleton's 與名詞 team 之間，所以要填一個能當形容詞用的名詞（英文裡名詞直接修飾名詞很常見）。單字庫剩下的只有 expedition，而 expedition team（遠征隊）正是固定說法，與全篇「橫越南極的探險」主題完全吻合。也可回頭驗算人數：第二段說 Ernest Shackleton and 27 men，加起來正好是本句的 All 28 members。",
+          notes:[{term:"本題答案出處", pos:"學測對照", gloss:"(H) expedition ← 閱讀測驗第 35-38 題組最後一段 All the members of the expedition team survived, but the Endurance remained lost under the sea until its discovery in 2022（本卷把 All the members 寫成更精確的 All 28 members，其餘幾乎一致）。expedition 同時也是本卷詞彙題第 13 題的 (D)。"},{term:"名詞當形容詞（複合名詞）", pos:"文法", gloss:"expedition team 遠征隊／rescue efforts 救援行動／whaling station 捕鯨站／lifeboat 救生艇。英文中前面的名詞當修飾語時一律用單數（a three-hour meeting／a ten-dollar bill），這是作文常見的扣分點。本篇短短四段就出現了四組，可以一起整理給學生。"},{term:"expedition", pos:"n.", gloss:"遠征、探險（隊）（an Antarctic expedition／go on an expedition／a rescue expedition）。v. 無常用動詞形，相關的是 explore 探索（n. exploration 探險；n. explorer 探險家，學測原文 the famed polar explorer Ernest Shackleton）。相關：polar 極地的／continent 大陸（adj. continental）。", ex:"The 1914 expedition never reached the pole.", exZh:"一九一四年的那次遠征從未抵達極點。"},{term:"though 置於句尾或句中", pos:"文法", gloss:"…survived, though the wreck remained undiscovered until 2022.（雖然沉船一直到二○二二年才被發現。）though 當連接詞時與 although 同義，但 though 還可以當副詞放句尾表「不過」（It's expensive. I'll take it, though.），although 不行。相關：remain + 形容詞（remain undiscovered／remain lost，學測原文用的是後者）。", ex:"The plan worked, though not quite as we expected.", exZh:"這個計畫奏效了，不過不完全是我們預期的那樣。"}]}
+      ]
+    }]
+  },
+  /* ===================== 三、文意選填（第二篇） ===================== */
+  {
+    id:"fb2", label:"三、文意選填（第二篇）",
+    bank:{A:"reference 提及（make reference to）",B:"confines 狹窄範圍、界限之內",C:"affordable 負擔得起的",D:"cope with 應付、因應",E:"retreat 撤退、退回",F:"come in 有…的款式／種類",G:"carved 被雕鑿出來的",H:"uneven 高低不平的",I:"materials 材料、材質",J:"ascend 往上走、攀登"},
+    groups:[{
+      passage:`In many European castles, visitors are drawn to spiral staircases that wind up through the buildings. This prominent feature has a rich heritage, combining beauty with practical design. Its history reveals how architectural design can help people __36__ changing needs.
+
+Ancient writings made __37__ to spiral staircases in Solomon's Temple, suggesting they were already in use around 1,000 BC. One of the oldest surviving examples of spiral staircases can be found inside Trajan's Column in Rome. Completed in 113 AD, the monument contains a staircase with 185 steps __38__ from marble. Later, spiral staircases became a well-established feature of Roman and European architecture.
+
+During the Middle Ages, these staircases may also have offered defensive advantages. Their narrow design forced enemies to __39__ toward the upper floors one by one, making it difficult to launch a mass attack. Some historians have suggested that clockwise turns may have made it harder for attackers to use their swords effectively.
+
+__40__ steps could further complicate their movement. Defenders who were familiar with the layout could __41__ to safer areas when necessary. Meanwhile, enemies might stumble and fall in the dark
+__42__ of the stairway.
+
+Over time, spiral staircases gained popularity as new __43__ emerged. In Victorian times, cast iron was widely used, with builders creating elegant staircases for wealthy homes and public buildings. Later, steel became more widely available and __44__ , allowing more people to enjoy spiral staircases. Today, spiral staircases __45__ many designs and can be made of materials such as wood, concrete, steel, and glass. Their timeless appeal makes them a much-desired feature in modern homes, offices, and public spaces.`,
+      zh:`在許多歐洲城堡裡，遊客都會被那些盤旋而上、貫穿整棟建築的螺旋梯所吸引。這個醒目的特色有著豐富的歷史淵源，把美感與實用的設計結合在一起。它的歷史揭示了建築設計如何能幫助人們因應不斷改變的需求。
+
+古代的文獻曾提及所羅門聖殿中的螺旋梯，顯示它們早在西元前一千年左右就已經在使用。現存最古老的螺旋梯範例之一，可以在羅馬的圖拉真柱內部找到。這座紀念柱完成於西元一一三年，裡面有一道以大理石雕鑿而成、共一百八十五階的樓梯。後來，螺旋梯成為羅馬與歐洲建築中一項確立已久的特色。
+
+中世紀期間，這些樓梯可能還具備防禦上的優勢。它們狹窄的設計迫使敵人只能一個接一個往上層攀爬，使大規模進攻變得困難。有些歷史學家認為，順時針的旋轉方向可能讓攻擊者更難有效地使用他們的劍。
+
+高低不平的階梯可能進一步讓他們的行動更加困難。熟悉格局的防守者在必要時可以撤退到比較安全的區域。另一方面，敵人則可能在樓梯間那昏暗狹窄的空間裡絆倒摔跤。
+
+隨著時間推移，螺旋梯隨著新材料的出現而愈來愈受歡迎。在維多利亞時代，鑄鐵被廣泛使用，建造者為富人的住宅與公共建築打造出優雅的樓梯。後來，鋼材變得更容易取得、也更負擔得起，讓更多人能享受螺旋梯。今天，螺旋梯有許多款式，而且可以用木頭、混凝土、鋼材和玻璃等材料製成。它們歷久不衰的魅力，使它們成為現代住宅、辦公室與公共空間中極受歡迎的設計元素。`,
+      questions:[
+        { n:36, kind:"原形動詞片語（因應）", answer:"D", answerText:"cope with 應付、因應",
+          translation:"它的歷史揭示了建築設計如何能幫助人們因應不斷改變的需求。",
+          why:"空格前面是 can help people，help 後面的受詞補語用原形動詞（to 可省略），所以空格要填原形動詞；空格後面直接接名詞 changing needs，所以還必須能帶受詞。單字庫裡的原形動詞有 cope with（D）、come in（F）、ascend（J）、retreat（E），其中 ascend 與 retreat 在本篇都是不及物用法（ascend toward／retreat to），come in 後面要接款式或種類，只有 cope with 能直接接 needs，而且「因應不斷改變的需求」正是全篇的主旨句。",
+          notes:[{term:"單字庫選項的學測出處", pos:"學測對照", gloss:"本篇十個選項同樣全部出自 115 學測閱讀測驗第 39-42 題組（螺旋梯）同一篇文章：(A) reference ← In the Old Testament, reference is made to spiral staircases；(B) confines ← in the dimly lit confines of the staircase（也是第 40 題的選項 (B)）；(C) affordable ← steel frames became cost-effective, and thus affordable；(D) cope with ← with new materials emerging to cope with customers' needs；(E) retreat ← could retreat up them very swiftly（也是第 42 題選項 (A) 的 quick retreat）；(F) come in ← spiral staircases come in a wide variety of materials；(G) carved ← 185 steps carved in stone and marble；(H) uneven ← the uneven steps of the staircase；(I) materials ← new materials emerging／a wide variety of materials；(J) ascend ← attackers would have to ascend one at a time。"},{term:"cope with", pos:"片語動詞", gloss:"應付、因應（得來）（cope with changing needs／cope with stress／hard to cope with）。cope 是不及物動詞，後面一定要加 with 才能接受詞（×cope the problem）。同義：deal with／handle／manage／come to terms with（接受並適應）。注意 cope 帶有「在困難中勉力應付」的語氣。", ex:"Small shops struggled to cope with the surge in orders.", exZh:"小店家難以應付訂單暴增。"},{term:"help + O + (to) V", pos:"文法", gloss:"help people (to) cope with changing needs。help 後面的不定詞可以省略 to，這是 help 的特殊之處；另有 help (to) do sth（help build a house）。同型省略 to 的還有使役動詞 make／let／have 與感官動詞 see／hear／watch + 原形動詞。", ex:"The app helps users track their spending.", exZh:"這個應用程式幫助使用者追蹤自己的花費。"},{term:"be drawn to / wind up", pos:"用法", gloss:"visitors are drawn to spiral staircases（遊客被螺旋梯吸引；be drawn to sth 被…吸引，draw-drew-drawn）／staircases that wind up through the buildings（盤旋而上貫穿建築；wind 在此唸 /waɪnd/，wind-wound-wound 蜿蜒、纏繞）。注意 wind up 另有「結束、落得」之意。相關：prominent 醒目的、顯著的／heritage 遺產、傳統。", ex:"The path winds up through the forest to the summit.", exZh:"這條小徑蜿蜒穿過森林直上山頂。"}]},
+
+        { n:37, kind:"名詞（提及）", answer:"A", answerText:"reference 提及（make reference to）",
+          translation:"古代的文獻曾提及所羅門聖殿中的螺旋梯，顯示它們早在西元前一千年左右就已經在使用。",
+          why:"空格前面是 made、後面是 to，所以要填一個能構成「make ___ to」的名詞。單字庫裡的名詞有 reference（A）、confines（B）、materials（I），而 make reference to sth 正是「提及、提到某事」的固定搭配（＝refer to sth）。語意上也完全吻合：後面的分詞構句 suggesting they were already in use around 1,000 BC（顯示它們早在西元前一千年就已在使用）正是「古代文獻提到過」才能推論出來的。",
+          notes:[{term:"本題答案出處", pos:"學測對照", gloss:"(A) reference ← 閱讀測驗第 39-42 題組第二段 In the Old Testament, reference is made to spiral staircases in the Temple of Solomon, suggesting that they were already in use by around 1,000 BC。學測用的是被動 reference is made to，本卷改成主動的 Ancient writings made reference to，難度略高一點；reference 同時也是本卷詞彙題第 7 題的 (C)。"},{term:"make reference to / refer to", pos:"片語", gloss:"提及、提到（make reference to the report＝refer to the report）。n. reference 提及；參考資料；推薦信（a reference book 參考書／a letter of reference 推薦信）；v. refer to 提到；指的是（What does \"them\" refer to? 正是學測第 40 題的問法）；refer sb to sb 轉介。注意 refer 的三態要雙寫 r：refer-referred-referred。", ex:"The judge made reference to an earlier ruling.", exZh:"法官提到了一項較早的裁決。"},{term:"現在分詞構句表「結果或推論」", pos:"句型", gloss:"…in Solomon's Temple, suggesting they were already in use around 1,000 BC.（…，顯示它們早在西元前一千年就已在使用。）分詞構句放在主要子句之後，表示由前句自然推出的結論。同類常用字：indicating／showing／meaning／implying／leading to。寫作時非常好用，可以避免連寫兩個完整句。", ex:"Sales doubled in a month, suggesting the campaign worked.", exZh:"銷售一個月內翻倍，顯示這波行銷奏效了。"},{term:"BC / AD 的寫法", pos:"用法", gloss:"around 1,000 BC（西元前一千年左右）／Completed in 113 AD（完成於西元一一三年）。BC（Before Christ）放在年份之後；AD（Anno Domini）傳統上放在年份之前（AD 113），但現代英文放後面也很常見。中性寫法：BCE／CE。相關：surviving 現存的（one of the oldest surviving examples）／monument 紀念碑、紀念性建築。"}]},
+
+        { n:38, kind:"過去分詞（雕鑿）", answer:"G", answerText:"carved 被雕鑿出來的（be carved from/in）",
+          translation:"這座紀念柱完成於西元一一三年，裡面有一道以大理石雕鑿而成、共一百八十五階的樓梯。",
+          why:"空格前面是名詞 185 steps，後面是 from marble（用大理石），而這個句子已經有主要動詞 contains，所以空格不能再填限定動詞，只能是後位修飾的分詞。階梯是「被雕鑿出來的」，屬於被動，因此用過去分詞 carved（＝which were carved from marble）。be carved from／out of sth 正是「由…雕鑿而成」。",
+          notes:[{term:"本題答案出處", pos:"學測對照", gloss:"(G) carved ← 閱讀測驗第 39-42 題組第二段 The staircase was built in 113 AD, with a total of 185 steps carved in stone and marble（連 185 steps 這個數字都照搬；學測用 carved in，本卷改成 carved from）。"},{term:"carve", pos:"v.", gloss:"雕刻、雕鑿（carve a statue from marble／carve one's name into a desk／carve out a career 開創出一番事業）。n. carving 雕刻品；adj. carved。介系詞：carve sth from／out of + 材料（強調從整塊材料挖出來）／carve sth in + 材料（強調刻在上面）。相關：engrave 鐫刻（金屬、玻璃）／sculpt 雕塑。", ex:"The whole altar was carved from a single block of stone.", exZh:"整座祭壇是從一整塊石頭雕鑿出來的。"},{term:"過去分詞 vs. 現在分詞的後位修飾", pos:"文法", gloss:"steps carved from marble（被雕鑿出來的階梯，被動）／staircases winding up through the buildings（盤旋而上的樓梯，主動）。判斷方法：被修飾的名詞是動作的「承受者」就用過去分詞，是「執行者」就用現在分詞。本篇兩種都出現了，很適合拿來對照教學。", ex:"The letters written in pencil had faded; the ones using ink survived.", exZh:"用鉛筆寫的字跡褪了，用墨水寫的則保存下來。"},{term:"Completed in 113 AD（過去分詞構句）", pos:"句型", gloss:"Completed in 113 AD, the monument contains a staircase…（＝Because it was completed in 113 AD／After it was completed in 113 AD）。因為主詞 the monument 是「被完成」的一方，所以用過去分詞開頭。注意分詞構句的邏輯主詞必須與主要子句的主詞一致，這是作文最常見的錯誤之一（垂懸分詞）。", ex:"Built in the 1920s, the theater still hosts weekly concerts.", exZh:"這座建於一九二○年代的劇院，至今仍每週舉辦音樂會。"}]},
+
+        { n:39, kind:"原形動詞（往上攀登）", answer:"J", answerText:"ascend 往上走、攀登",
+          translation:"它們狹窄的設計迫使敵人只能一個接一個往上層攀爬，使大規模進攻變得困難。",
+          why:"空格前面是 forced enemies to，force sb to V 後面要接原形動詞；空格後面是 toward the upper floors（朝上層），是介系詞片語而不是受詞，所以要填一個能不及物使用、而且帶有「向上」意味的動詞。單字庫裡只有 ascend（往上走、攀登）符合。後面 one by one（一個接一個）與 making it difficult to launch a mass attack（使大規模進攻變得困難）也都指向「只能魚貫往上爬」的畫面。",
+          notes:[{term:"本題答案出處", pos:"學測對照", gloss:"(J) ascend ← 閱讀測驗第 39-42 題組第三段 these staircases were quite narrow, so attackers would have to ascend one at a time, making it impossible to launch a mass attack（學測寫 one at a time，本卷換成同義的 one by one；impossible 則放寬成 difficult）。學測同段還出現名詞 ascenders（往上爬的人）。"},{term:"ascend / descend", pos:"辨析", gloss:"ascend 上升、攀登（ascend the stairs／the plane ascended）↔ descend 下降（descend the stairs／be descended from 是…的後裔）。n. ascent 上升、攀登（a steep ascent）↔ descent 下降；血統。adj. ascending 遞增的（in ascending order 由小到大）↔ descending。注意 ascend 可及物也可不及物。", ex:"We ascended slowly, stopping every hundred meters to rest.", exZh:"我們緩慢往上爬，每一百公尺就停下來休息。"},{term:"force sb to V", pos:"句型", gloss:"迫使某人做某事（forced enemies to ascend one by one）。被動：be forced to V（They were forced to retreat.）。同型：compel／oblige／require／enable／allow + 受詞 + to V。注意使役動詞 make 作「迫使」時接原形（made them ascend），但被動後要還原 to（were made to ascend）。", ex:"The landslide forced drivers to take a detour.", exZh:"坍方迫使駕駛改道。"},{term:"launch a mass attack", pos:"用法", gloss:"發動大規模攻擊（launch an attack／launch a campaign／launch a product 推出產品）。adj. mass 大規模的、大眾的（mass production 量產／mass media 大眾媒體／a mass attack）。相關：defensive advantages 防禦上的優勢（n. defense；v. defend；n. defender 防守者，本篇第 41 題所在句用的就是它）／clockwise 順時針的（↔ counterclockwise／anticlockwise）。", ex:"The company launched its new model ahead of schedule.", exZh:"這家公司提前推出了新款。"}]},
+
+        { n:40, kind:"形容詞（高低不平）", answer:"H", answerText:"uneven 高低不平的",
+          translation:"高低不平的階梯可能進一步讓他們的行動更加困難。",
+          why:"空格在句首，後面緊接名詞 steps，所以要填形容詞當修飾語。單字庫裡的形容詞有 uneven（H）、affordable（C）與過去分詞 carved（G）：affordable（負擔得起的）要留給第 44 題，而且不能形容階梯；carved 已用於第 38 題，且「被雕鑿的階梯」無法解釋為什麼會 complicate their movement（讓行動更困難）。只有 uneven（高低不平的）能造成攻擊者絆倒，與下一段的 stumble and fall（絆倒摔跤）前後呼應。",
+          notes:[{term:"本題答案出處", pos:"學測對照", gloss:"(H) uneven ← 閱讀測驗第 39-42 題組第三段 The attackers' challenge was further complicated by the uneven steps of the staircase, often strategically designed by the castle owners（連副詞 further 與動詞 complicate 都照搬，只是把被動改寫成主動）。uneven steps 也是學測第 42 題選項 (C) 的關鍵字。"},{term:"uneven", pos:"adj.", gloss:"① 高低不平的、不平坦的（uneven steps／uneven ground）② 不均勻的、水準參差的（uneven quality／an uneven performance）。構詞：un- + even（平的、偶數的）。反義：even 平坦的、均勻的／level 水平的／smooth 平滑的。相關：odd 奇數的（↔ even 偶數的）。", ex:"The uneven paving makes the sidewalk tricky after dark.", exZh:"天黑後高低不平的鋪面讓人行道變得不好走。"},{term:"complicate / complex / complicated", pos:"辨析", gloss:"v. complicate 使複雜、使更棘手（complicate their movement／Don't complicate things.）；adj. complicated 複雜難懂的（a complicated procedure）／complex 由許多部分組成而複雜的（a complex system）；n. complexity 複雜性。本卷綜合測驗第一篇結尾的 much more complicated than it looks 用的正是形容詞。", ex:"The new rules only complicated an already messy process.", exZh:"新規定只是讓本來就一團亂的流程更加複雜。"},{term:"may have + p.p. 的推測", pos:"句型", gloss:"these staircases may also have offered defensive advantages（這些樓梯可能也具備防禦優勢）／clockwise turns may have made it harder…（順時針方向可能讓…更困難）。本段連用兩次 may have p.p.，加上 Some historians have suggested（有些歷史學家認為），整段都維持「這只是推測」的謹慎語氣，這正是學術寫作的典型手法。", ex:"The fire may have started in the kitchen.", exZh:"火可能是從廚房開始燒起來的。"}]},
+
+        { n:41, kind:"原形動詞（撤退）", answer:"E", answerText:"retreat 撤退、退回",
+          translation:"熟悉格局的防守者在必要時可以撤退到比較安全的區域。",
+          why:"空格前面是助動詞 could，所以要填原形動詞；空格後面是 to safer areas（到比較安全的區域），是表示方向的介系詞片語，所以要填不及物動詞。單字庫剩下的原形動詞只有 retreat（撤退、退回），而 retreat to a place 正是標準搭配。語意上也與前一句形成對比：攻擊者在陌生的樓梯上絆倒，熟悉格局的防守者卻能從容後撤。",
+          notes:[{term:"本題答案出處", pos:"學測對照", gloss:"(E) retreat ← 閱讀測驗第 39-42 題組第三段 The defenders, living in the castles, were familiar with the stair pattern and could retreat up them very swiftly（學測寫 retreat up them，本卷改成 retreat to safer areas；familiar with 也原封不動保留）。retreat 同時也是學測第 42 題選項 (A) The staircase was too narrow to allow any quick retreat 裡的名詞。"},{term:"retreat", pos:"v. / n.", gloss:"v. 撤退、後退（retreat to safer areas／retreat from the battlefield）；n. 撤退；靜修、避靜之所（a weekend retreat／a mountain retreat）。相關：beat a retreat 撤退、打退堂鼓。反義：advance 前進／charge 衝鋒。注意 retreat 是不及物動詞，後面要加介系詞才能接地點。", ex:"Outnumbered, the troops retreated to higher ground.", exZh:"寡不敵眾，部隊撤退到地勢較高處。"},{term:"be familiar with / be familiar to", pos:"辨析", gloss:"Defenders who were familiar with the layout（熟悉格局的防守者）：人 + be familiar with + 事物（我熟悉它）；事物 + be familiar to + 人（它對我來說很熟悉）。兩者主詞剛好相反，是常考的介系詞陷阱。相關：layout 格局、配置（學測原文用的是 the stair pattern）。", ex:"The name is familiar to me, but I'm not familiar with her work.", exZh:"這名字我耳熟，但我不熟悉她的作品。"},{term:"when necessary（副詞子句的省略）", pos:"句型", gloss:"could retreat to safer areas when necessary（＝when it was necessary）。when／while／if／though 引導的子句，若主詞是 it 或與主要子句相同、且動詞是 be 動詞，可同時省略主詞與 be 動詞。同類：if possible／when young／though tired／while waiting。", ex:"Please call me when necessary.", exZh:"必要時請打電話給我。"}]},
+
+        { n:42, kind:"名詞（狹窄的空間）", answer:"B", answerText:"confines 狹窄範圍、界限之內",
+          translation:"另一方面，敵人則可能在樓梯間那昏暗狹窄的空間裡絆倒摔跤。",
+          why:"空格前面是 in the dark、後面是 of the stairway，所以要填一個被形容詞 dark 修飾、又能接 of 片語的名詞。單字庫剩下的名詞只有 confines（複數形，指「有限的狹小範圍」）與 materials（I，要留給第 43 題）。the confines of sth 是固定說法，意思是「在…的侷限範圍之內」，用來描述樓梯間又窄又暗的空間最貼切，而且正好解釋了敵人為什麼會 stumble and fall（絆倒摔跤）。",
+          notes:[{term:"本題答案出處", pos:"學測對照", gloss:"(B) confines ← 閱讀測驗第 39-42 題組第三段結尾 while the attackers were much more likely to stumble and fall, particularly in the dimly lit confines of the staircase（連 stumble and fall 都照搬，只把 dimly lit 換成 dark、staircase 換成 stairway）。Confines 同時也是學測第 40 題的選項 (B)。"},{term:"confines", pos:"n. (pl.)", gloss:"侷限的範圍、界限之內（the confines of the staircase／within the confines of the law／beyond the confines of the city）。這個意思一律用複數。v. confine 限制、關住（be confined to bed 臥床／confine your answer to two minutes）；adj. confined 狹小密閉的（a confined space）；n. confinement 監禁。", ex:"They were never allowed beyond the confines of the camp.", exZh:"他們從來不被允許離開營區的範圍。"},{term:"stumble / trip / slip", pos:"辨析", gloss:"stumble 絆了一下、踉蹌（stumble and fall／stumble over a word 說話結巴）／trip 被絆倒（trip over a cable）／slip 滑倒（slip on the ice）。相關片語：stumble upon／across sth 偶然發現（＝come across）。相關：dimly lit 光線昏暗的（本卷換成 dark）／stairway 樓梯間（＝staircase／stairwell）。", ex:"He stumbled on the loose step but caught the railing.", exZh:"他在鬆動的那階絆了一下，但抓住了扶手。"},{term:"Meanwhile", pos:"用法", gloss:"另一方面、與此同時（Meanwhile, enemies might stumble and fall…）。本段用 Defenders…could retreat 與 Meanwhile, enemies might stumble 形成攻守雙方的對照，Meanwhile 在此偏向「相對地」。同義：In the meantime（偏重時間）／By contrast（偏重對比）／On the other hand。", ex:"The front office was calm; meanwhile, the kitchen was in chaos.", exZh:"前台很平靜，另一邊的廚房卻一團混亂。"}]},
+
+        { n:43, kind:"名詞（新材料）", answer:"I", answerText:"materials 材料、材質",
+          translation:"隨著時間推移，螺旋梯隨著新材料的出現而愈來愈受歡迎。",
+          why:"空格前面是形容詞 new、後面是動詞 emerged，所以空格要填一個當主詞用的名詞，而且因為動詞沒有加 s，主詞必須是複數。單字庫剩下的複數名詞只有 materials。語意上也完全成立：接下來兩句分別舉出 cast iron（鑄鐵）與 steel（鋼），正是「新材料陸續出現」的例證。",
+          notes:[{term:"本題答案出處", pos:"學測對照", gloss:"(I) materials ← 閱讀測驗第 39-42 題組第四段 spiral staircases gradually won popularity in European architecture, with new materials emerging to cope with customers' needs（連 new materials emerg- 與 gained/won popularity 都對應）。learn 一次賺兩題：同一句的 cope with 正是本篇第 36 題的答案。"},{term:"material", pos:"n. / adj.", gloss:"n. 材料、材質（building materials／raw materials 原物料）；素材（material for a novel）；adj. 物質的（material wealth ↔ spiritual）；重大的（material evidence 重要證據）。相關：be made of + 材料（看得出原料：made of wood）／be made from + 材料（已變質：wine is made from grapes）／be made into。", ex:"The museum uses recycled materials throughout the new wing.", exZh:"這間博物館的新側翼全部使用回收材料。"},{term:"as 表「隨著」", pos:"文法", gloss:"spiral staircases gained popularity as new materials emerged（隨著新材料出現，螺旋梯愈來愈受歡迎）。as 在此表「隨著、當…時」，兩件事同步進行。對照本卷詞彙題第 12 題的 as（因為）。相關：Over time 隨著時間推移／gain popularity 愈來愈受歡迎（＝win popularity，學測用的是後者）。", ex:"As the city grew, rents climbed sharply.", exZh:"隨著城市擴張，租金急遽攀升。"},{term:"with + O + V-ing（附帶狀況）", pos:"句型", gloss:"with builders creating elegant staircases for wealthy homes（建造者為富人住宅打造優雅的樓梯）。with + 受詞 + 現在分詞表主動的附帶狀況；學測原文同段也用了同一結構：with new materials emerging to cope with customers' needs。相關：cast iron 鑄鐵／Victorian times 維多利亞時代／elegant 優雅的。", ex:"The hall filled quickly, with latecomers standing at the back.", exZh:"大廳很快就坐滿了，遲到的人站在後面。"}]},
+
+        { n:44, kind:"形容詞（負擔得起）", answer:"C", answerText:"affordable 負擔得起的",
+          translation:"後來，鋼材變得更容易取得、也更負擔得起，讓更多人能享受螺旋梯。",
+          why:"空格前面是 steel became more widely available and，所以 and 後面要接一個與 available 對等的形容詞，而且共用前面的 more（比較級）。單字庫剩下的形容詞只有 affordable。語意上也最通順：後半句 allowing more people to enjoy spiral staircases（讓更多人能享受螺旋梯）正是「價格變得負擔得起」才會有的結果。",
+          notes:[{term:"本題答案出處", pos:"學測對照", gloss:"(C) affordable ← 閱讀測驗第 39-42 題組第四段 In the latter half of the 20th century, steel frames became cost-effective, and thus affordable for a much wider staircase market（連 steel became … and affordable 的句構都保留，只把 cost-effective 換成 more widely available）。"},{term:"affordable", pos:"adj.", gloss:"（價格）負擔得起的（affordable housing 平價住宅／an affordable price）。v. afford 負擔得起（can afford to buy a car；注意幾乎只用在 can／could／be able to 的句子裡，而且後面接 to V 或名詞）。n. affordability。同義：reasonably priced／within reach／budget-friendly。相關：cost-effective 具成本效益的（學測原文用的字）。", ex:"They finally found an affordable flat near the station.", exZh:"他們終於在車站附近找到負擔得起的公寓。"},{term:"and 連接比較級", pos:"文法", gloss:"steel became more widely available and (more) affordable（鋼材變得更容易取得也更負擔得起）。當兩個形容詞共用同一個 more 時，第二個 more 可以省略。注意比較級的形式要一致：不能寫 more available and cheaper 這種一個用 more、一個加 -er 的混搭（雖然口語可見，但考試應避免）。", ex:"The new model is lighter, faster, and more affordable.", exZh:"新款更輕、更快，也更負擔得起。"},{term:"allowing more people to…（分詞構句表結果）", pos:"句型", gloss:"…and affordable, allowing more people to enjoy spiral staircases.（…，讓更多人得以享受螺旋梯。）現在分詞片語放在主要子句之後，表示由前面自然帶出的結果。同類好用字：enabling／making it possible for／leading to／resulting in。注意邏輯主詞是前面「整件事」，這在科普寫作裡是被接受的用法。", ex:"Prices fell sharply, allowing smaller firms to enter the market.", exZh:"價格大幅下跌，讓較小的公司得以進入市場。"}]},
+
+        { n:45, kind:"動詞片語（有…款式）", answer:"F", answerText:"come in 有…的款式／種類",
+          translation:"今天，螺旋梯有許多款式，而且可以用木頭、混凝土、鋼材和玻璃等材料製成。",
+          why:"空格是本句唯一缺動詞的位置：主詞是複數的 spiral staircases，時間副詞是 Today，所以要填現在式的複數動詞；空格後面接名詞 many designs。單字庫剩下的只有 come in，而 come in 正是「（商品）有…的款式、尺寸、顏色」的固定用法（This shirt comes in three colors.）。後半句的 and can be made of materials such as…（可以用…材料製成）也與「款式多樣」互相呼應。",
+          notes:[{term:"本題答案出處", pos:"學測對照", gloss:"(F) come in ← 閱讀測驗第 39-42 題組最後一段 Today, spiral staircases come in a wide variety of materials: steel, wood, concrete, and recently even glass（學測是 come in … materials，本卷把 come in 的受詞換成 many designs，再把材料清單移到後半句用 be made of 帶出來，是很細緻的改寫）。"},{term:"come in", pos:"片語動詞", gloss:"① 有…的款式、尺寸、顏色（come in many designs／It comes in three sizes.）② 進來；（潮水）上漲；（消息）傳入（Reports are coming in.）③ come in handy 派得上用場。注意第一義的主詞是商品，不能用被動。", ex:"The jacket comes in navy, olive, and black.", exZh:"這件外套有海軍藍、橄欖綠和黑色三種顏色。"},{term:"timeless appeal", pos:"用法", gloss:"Their timeless appeal makes them a much-desired feature…（它們歷久不衰的魅力使它們成為極受歡迎的設計元素。）adj. timeless 永不過時的、歷久彌新的；n. appeal 吸引力（have wide appeal）；v. appeal to sb 吸引某人（This design appeals to younger buyers.）。相關：much-desired 極受歡迎的（複合形容詞要加連字號）／feature 特色。", ex:"The building's timeless appeal has survived four changes of ownership.", exZh:"這棟建築歷久不衰的魅力，撐過了四次易主。"},{term:"such as / like / for example", pos:"辨析", gloss:"materials such as wood, concrete, steel, and glass（像木頭、混凝土、鋼材和玻璃這類材料）。such as 用來舉出同類中的幾個例子，後面直接接名詞，不加逗號也不接句子；for example 可以接完整句子，前後通常有逗號；like 在口語中可與 such as 互換，但正式寫作偏好 such as。", ex:"Soft woods such as pine are easier to carve.", exZh:"像松木這類軟木比較容易雕刻。"}]}
+      ]
+    }]
+  },
+  /* ===================== 四、篇章結構 ===================== */
+  {
+    id:"st", label:"四、篇章結構",
+    bankWide:true,
+    bank:{
+      A:"There are two main landing sites on the island.　島上有兩個主要的登陸點。",
+      B:"The town provides a wide range of services, including hotels, restaurants, and banks.　這個城鎮提供各式各樣的服務，包括旅館、餐廳和銀行。",
+      C:"Such population changes have created a growing demand for housing and public facilities on both islands.　這樣的人口變化在兩座島上都造成了對住房與公共設施日益增加的需求。（未使用）",
+      D:"Despite sharing the same name, each island features distinct ecosystems and patterns of human activity.　儘管共用同一個名字，兩座島各自擁有截然不同的生態系與人類活動樣貌。",
+      E:"However, they must bring their own supplies, as there are no hotels, restaurants, or grocery stores on the island.　然而，他們必須自備補給，因為島上沒有旅館、餐廳或雜貨店。"
+    },
+    groups:[{
+      passage:`Geographical names often reveal historical connections across regions and countries. The name "Santa Cruz," meaning "Holy Cross" in Spanish, appears in multiple locations worldwide due to Spanish colonial influence. Two notable examples are Santa Cruz Island in California's Channel Islands and Santa Cruz Island in Ecuador's Galápagos archipelago. __46__
+
+Santa Cruz Island in California is the largest of all the Channel Islands, stretching over 24 miles in length and up to six miles at its widest point. Situated about 20 miles off the coast of Ventura Harbor, this impressive landmass spans over 62,000 acres with 77 miles of rugged shoreline. __47__ One is Scorpion Anchorage at the eastern end, and the other is Prisoners Harbor on the northern coast.
+
+This California island is an ideal destination for day trips and camping adventures, offering the most accessible experience within Channel Islands National Park. Visitors can enjoy favorable weather and diverse recreational activities. __48__
+
+In contrast, Santa Cruz Island in the Galápagos presents an entirely different world. As the second-largest island in the archipelago and its main tourism hub, this volcanic island is home to around 12,000 residents. It covers over 380 square miles and rises to a maximum elevation of 2,835 feet. Puerto Ayora, the island's largest town, sits on the southern coast and acts as the heart of Galápagos tourism. __49__ It also houses the headquarters of both the Galápagos National Park and the Charles Darwin Research Station.
+
+The island boasts remarkable biodiversity, with six different vegetation zones, giant tortoises, marine and land iguanas, and numerous native species found nowhere else. Unlike its California counterpart, Ecuador's Santa Cruz Island supports a thriving human community while serving as a major center for conservation research and environmental education.`,
+      zh:`地名常常透露出跨越區域與國家的歷史連結。「Santa Cruz」這個名字在西班牙文裡的意思是「聖十字」，由於西班牙殖民的影響，它出現在世界各地許多地方。兩個著名的例子是加州海峽群島的 Santa Cruz 島，以及厄瓜多加拉巴哥群島的 Santa Cruz 島。儘管共用同一個名字，兩座島各自擁有截然不同的生態系與人類活動樣貌。
+
+加州的 Santa Cruz 島是海峽群島中最大的一座，長度超過二十四英里，最寬處達六英里。這塊令人印象深刻的陸塊位於 Ventura 港外海約二十英里處，面積超過六萬兩千英畝，擁有七十七英里崎嶇的海岸線。島上有兩個主要的登陸點。一個是東端的 Scorpion Anchorage，另一個則是北岸的 Prisoners Harbor。
+
+這座加州的島嶼是一日遊與露營探險的理想去處，提供了海峽群島國家公園中最容易抵達的體驗。遊客可以享受宜人的天氣與多樣的休閒活動。然而，他們必須自備補給，因為島上沒有旅館、餐廳或雜貨店。
+
+相較之下，加拉巴哥群島的 Santa Cruz 島呈現出截然不同的世界。身為群島中第二大的島嶼，也是主要的觀光樞紐，這座火山島上住著大約一萬兩千名居民。它的面積超過三百八十平方英里，最高海拔達兩千八百三十五英尺。島上最大的城鎮 Puerto Ayora 坐落於南岸，是加拉巴哥觀光的核心。這個城鎮提供各式各樣的服務，包括旅館、餐廳和銀行。它同時也設有加拉巴哥國家公園與達爾文研究站兩者的總部。
+
+這座島擁有驚人的生物多樣性，有六種不同的植被帶、巨龜、海鬣蜥與陸鬣蜥，以及許多在別處找不到的原生物種。與它在加州的同名島嶼不同，厄瓜多的 Santa Cruz 島既維繫著一個興盛的人類社群，同時也是保育研究與環境教育的重要中心。`,
+      questions:[
+        { n:46, kind:"段落銜接（主旨預告）", answer:"D",
+          answerText:"Despite sharing the same name, each island features distinct ecosystems and patterns of human activity.",
+          translation:"儘管共用同一個名字，兩座島各自擁有截然不同的生態系與人類活動樣貌。",
+          why:"空格在第一段的段末。前一句剛介紹完 Two notable examples are Santa Cruz Island in California… and Santa Cruz Island in Ecuador…（兩個同名的例子），所以空格需要一句承上啟下、預告全文走向的話。(D) 一開頭的 Despite sharing the same name（儘管共用同一個名字）直接回指前一句的「同名」，後半的 distinct ecosystems and patterns of human activity（不同的生態系與人類活動）則預告了第二至五段「加州島 vs. 加拉巴哥島」的對比架構，也正好對應最後一段的 Unlike its California counterpart。其餘選項的問題：(A) 講「兩個登陸點」是單島細節，但第一段尚未進入任何一座島；(B) 的 The town 在第一段找不到先行詞，前文從未提及任何城鎮；(C) 的 Such population changes 要求前文先出現人口「變化」，但第一段只談地名由來；(E) 的 they 指遊客，而且 there are no hotels（島上沒有旅館）與第四段加拉巴哥島有一萬兩千名居民的描述衝突，只能放在加州島那一段。",
+          notes:[{term:"本大題出處", pos:"學測對照", gloss:"本篇 Santa Cruz 雙島文章並非 115 學測原文（學測全卷沒有任何一篇以 Santa Cruz、Galápagos 或 Channel Islands 為主題），是本卷自編的新文章。題型則完全對應學測篇章結構第 31-34 題組（微笑那一篇）：同樣是五個選項選四個、同樣在段落的開頭與結尾挖空、同樣要靠代名詞與連接詞回扣上下文。學測那一篇的內容已經被本卷拿去改寫成綜合測驗第一篇（第 16-20 題），所以篇章結構只好另外找素材。"},{term:"段落銜接題的三大線索", pos:"解題技巧", gloss:"① 代名詞與指示詞：they／it／the town／such changes 都必須在前文找得到對象。② 連接詞與轉折語：However／In contrast／Also／One… the other… 會限定前後句的關係。③ 主旨位置：段首的空格多半是「主題句」，段末的空格多半是「總結或轉場句」。本題是第一段段末，所以要找「預告全文對比架構」的句子。"},{term:"Despite / In spite of / Although", pos:"文法", gloss:"Despite sharing the same name（儘管共用同一個名字）：despite 與 in spite of 都是介系詞，後面接名詞或動名詞，不接子句（×despite they share）。要接子句必須用 although／though／even though。常見錯誤：寫成 despite of（多了 of）。", ex:"Despite arriving late, she gave a flawless presentation.", exZh:"儘管遲到了，她的簡報依然無懈可擊。"},{term:"feature / distinct / counterpart", pos:"用法", gloss:"v. feature 以…為特色（each island features distinct ecosystems）；n. feature 特色。adj. distinct 截然不同的；清楚明顯的（n. distinction 區別；adj. distinctive 有特色的，兩字易混）。n. counterpart 對應的人或物（its California counterpart 它在加州的同名島嶼）。相關：ecosystem 生態系／biodiversity 生物多樣性。", ex:"The report drew a clear distinction between the two distinct groups.", exZh:"這份報告清楚區分了兩個截然不同的族群。"}]},
+
+        { n:47, kind:"段落銜接（先行概念）", answer:"A",
+          answerText:"There are two main landing sites on the island.",
+          translation:"島上有兩個主要的登陸點。",
+          why:"這一題的關鍵全在空格「後面」那一句：One is Scorpion Anchorage at the eastern end, and the other is Prisoners Harbor on the northern coast.（一個是…另一個是…）。「One… and the other…」這個句型要求前面必須先出現「剛好兩個同類的東西」，而且必須是「地點」，因為 Scorpion Anchorage（錨地）與 Prisoners Harbor（港灣）都是登陸地點。(A) There are two main landing sites on the island. 正好提供了 two main landing sites 這個先行概念，數量與類別完全吻合。其餘選項的問題：(B) 提供的是城鎮服務，而錨地與港灣不可能是 services 的細項，何況第二段從未提到任何 town；(C) 談人口變化與住房需求，與登陸點無關；(E) 的 However 與「自備補給」要接在「遊客可享受什麼」之後，放在這裡沒有可轉折的對象。",
+          notes:[{term:"本題解題出處", pos:"學測對照", gloss:"本篇文章雖非學測原文，但解法與學測篇章結構第 31-34 題組完全相同。學測第 32 題也是靠「空格前一句的具體說法」來決定答案：前句說 the same person can be judged as less intelligent when smiling，答案 (E) 就接著舉俄羅斯諺語佐證。本題則是靠「空格後一句」的 One… the other… 回推，方向相反但原理一樣——答案永遠藏在緊鄰的那一句。"},{term:"One… the other… 的數量規則", pos:"文法", gloss:"兩個東西：one… the other…（the other 特指剩下的那一個）。三個以上：one… another… the other／the third…；一部分與其餘：some… the others…。本題正是靠 the other 判定「總共只有兩個」，所以答案的數字一定是 two。這個句型是篇章結構最常見的數量線索。", ex:"I have two sisters: one lives in Tainan, and the other is studying abroad.", exZh:"我有兩個姊妹：一個住在台南，另一個在國外念書。"},{term:"Situated… / Stretching…（分詞構句）", pos:"句型", gloss:"第二段連用兩種分詞構句：stretching over 24 miles in length（主動，現在分詞）與 Situated about 20 miles off the coast（被動，過去分詞，＝Being situated／Which is situated）。描述地理位置時，be situated／be located 幾乎一定用過去分詞。相關：off the coast of 在…外海／at its widest point 在最寬處。", ex:"Situated on a hill, the village overlooks the whole valley.", exZh:"這座村莊位於山丘上，俯瞰整座山谷。"},{term:"span / stretch / cover", pos:"辨析", gloss:"spans over 62,000 acres（面積超過六萬兩千英畝）／stretching over 24 miles in length（長度超過二十四英里）／It covers over 380 square miles（第四段，面積超過三百八十平方英里）。三個字都能講「涵蓋、延伸」：span 強調橫跨兩端（a bridge spanning the river；也可跨時間：a career spanning 30 years，本卷詞彙題第 8 題的 (C) 考的正是這個字）／stretch 強調延展的長度／cover 強調覆蓋的面積。", ex:"The park covers 300 hectares and stretches along the riverbank.", exZh:"這座公園佔地三百公頃，沿著河岸延伸。"}]},
+
+        { n:48, kind:"段落銜接（轉折）", answer:"E",
+          answerText:"However, they must bring their own supplies, as there are no hotels, restaurants, or grocery stores on the island.",
+          translation:"然而，他們必須自備補給，因為島上沒有旅館、餐廳或雜貨店。",
+          why:"空格在第三段的段末，而這一段全部在講加州島的好處：an ideal destination for day trips and camping adventures（一日遊與露營的理想去處）、the most accessible experience（最容易抵達的體驗）、Visitors can enjoy favorable weather and diverse recreational activities（遊客可享受好天氣與多樣活動）。整段只有優點，所以結尾最自然的安排就是補上一個限制。(E) 以 However 開頭提供轉折，句中的 they 正好回指前一句的 Visitors，而 no hotels, restaurants, or grocery stores（沒有旅館、餐廳、雜貨店）更與下一段加拉巴哥島的描述形成全文最重要的對比。其餘選項的問題：(B) 說「城鎮提供旅館、餐廳和銀行」，與加州島的實況直接矛盾，而且第三段沒有任何 town 可以被 The town 回指；(C) 的人口變化與露營體驗無關；(A) 的登陸點已在第二段交代過，重複且不成轉折。",
+          notes:[{term:"本題解題出處", pos:"學測對照", gloss:"本題的設計邏輯對應學測篇章結構第 31-34 題組第 33 題：該題空格也在「列舉一個原因之後」，答案 (A) Another crucial factor is a society's immigration diversity 以 Another 承接上文並轉入下一個面向。本題則是以 However 從「優點」轉入「限制」，同樣是靠段落內的語意走向決定。另外，(E) 的內容與第四段 (B) 的 hotels, restaurants, and banks 正好相反，這種「兩個選項互為對照」的設計在學測篇章結構中也很常見。"},{term:"However 的位置與標點", pos:"文法", gloss:"However 是連接副詞，不能像 but 一樣直接連接兩個子句。正確寫法：…activities. However, they must bring their own supplies.（句號後另起一句）或 …activities; however, they must…（分號）。錯誤寫法：×…activities, however, they must…（逗點連句）。同類連接副詞：therefore／moreover／nevertheless／in contrast。", ex:"The hotel was cheap. However, it was an hour from the station.", exZh:"這間旅館便宜，然而它離車站有一小時路程。"},{term:"as 表原因", pos:"文法", gloss:"as there are no hotels, restaurants, or grocery stores（因為島上沒有旅館、餐廳或雜貨店）。as 在此等於 because／since。注意否定列舉時用 or 而不是 and：there are no A, B, or C（沒有 A、沒有 B，也沒有 C）。若用 and 反而會被理解成「沒有三者同時具備」。", ex:"Bring cash, as there are no ATMs or card readers on site.", exZh:"請帶現金，因為現場沒有提款機也沒有刷卡機。"},{term:"supplies / supply", pos:"用法", gloss:"bring their own supplies（自備補給品）：supplies 複數形指「補給品、物資」（office supplies 辦公用品／medical supplies 醫療物資）；單數 supply 指「供應」（the supply of water／in short supply 供應短缺／supply and demand 供需）。v. supply sb with sth／supply sth to sb。相關：grocery store 雜貨店（grocery shopping 採買日用品）。", ex:"Relief supplies reached the island three days after the storm.", exZh:"救援物資在風暴過後三天抵達該島。"}]},
+
+        { n:49, kind:"段落銜接（代名詞回指）", answer:"B",
+          answerText:"The town provides a wide range of services, including hotels, restaurants, and banks.",
+          translation:"這個城鎮提供各式各樣的服務，包括旅館、餐廳和銀行。",
+          why:"前後兩句把答案夾得非常緊。前一句是 Puerto Ayora, the island's largest town, sits on the southern coast and acts as the heart of Galápagos tourism.（島上最大的城鎮 Puerto Ayora 位於南岸，是加拉巴哥觀光的核心）；後一句是 It also houses the headquarters of both the Galápagos National Park and the Charles Darwin Research Station.（它「也」設有兩個機構的總部）。那個 also 代表空格裡必須先講出這個城鎮的「第一項功能」，而且主詞要能被後句的 It 接續。(B) 的 The town 正好回指 Puerto Ayora，提供服務又正好是可以被 also 再加一項的功能。其餘選項的問題：(C) 的 Such population changes 需要前文先出現人口「變化」，但本段只給了 around 12,000 residents 這個靜態數字，而且 (C) 說 on both islands（兩座島），本段卻只在談加拉巴哥島；(A) 的登陸點屬於加州島第二段的內容；(E) 說島上沒有旅館餐廳，與本段「觀光樞紐、一萬兩千名居民」完全衝突。",
+          notes:[{term:"本題解題出處與未使用的選項", pos:"學測對照", gloss:"本題靠「後句的 also」反推答案，解法對應學測篇章結構第 31-34 題組第 34 題：該題空格後面是 As many psychologists now point out…，答案 (B) Various factors have thus contributed to the phenomenon of smiling 正是靠 thus 與總結語氣選出來的。至於本大題未使用的選項：(C) Such population changes have created a growing demand for housing and public facilities on both islands. 是本大題唯一沒有用到的選項。它的致命傷有兩個：全文從頭到尾沒有提到任何人口「變化」（只有一個靜態數字 around 12,000 residents），而且 on both islands 要求前文同時談到兩座島的人口，但第二、三段的加州島根本沒有常住人口。篇章結構的誘答常常就是用 Such／These／Another 這類「回指詞」來誘人上當，解題時一定要回文章確認那個「指涉對象」真的存在。"},{term:"also 與 too 的位置", pos:"文法", gloss:"It also houses the headquarters…（它也設有…總部）。also 通常放在一般動詞之前、be 動詞與助動詞之後；too 與 as well 放句尾（It houses the headquarters, too.）。解題關鍵：看到 also／too／as well，就知道前面一定已經講過「第一件事」，這正是本題能夠反推答案的原因。", ex:"She speaks Japanese; she also reads classical Chinese.", exZh:"她會說日文，也讀得懂文言文。"},{term:"house 當動詞", pos:"用法", gloss:"It also houses the headquarters of…（它也設有…的總部）。v. house 容納、收藏、provides space for（The building houses a library and a gallery.）；注意動詞的 house 讀作 /haʊz/，名詞讀 /haʊs/。同義：accommodate（學測綜合測驗第 16 題的答案正是 accommodate the weary travelers）／be home to（本段前面用的就是 is home to around 12,000 residents）。", ex:"The old mill now houses a museum and a café.", exZh:"這座老磨坊現在是一間博物館和一家咖啡館的所在地。"},{term:"a wide range of / a variety of", pos:"用法", gloss:"a wide range of services（各式各樣的服務）／a wide variety of materials（學測閱讀測驗第 39-42 題組用過）／a diversity of／an array of。這類片語後面接複數名詞或不可數名詞，動詞通常跟著後面的名詞走。相關：including 包括（介系詞，後接名詞；不要寫成 include 當動詞用在句中）／headquarters 總部（字尾固定有 s，單複數同形）。", ex:"The store offers a wide range of imported teas.", exZh:"這家店提供各式各樣的進口茶。"}]}
+      ]
+    }]
+  },
+
+  /* ===================== 五、翻譯 ===================== */
+  {
+    id:"tr", label:"五、翻譯",
+    groups:[{
+      questions:[
+        { n:50, kind:"中譯英（3%）",
+          stem:"現在越來越多高中英文老師已經增加在課堂上使用英文的百分比。",
+          answerText:"Now, / Nowadays, more and more senior high school English teachers have increased the percentage of English use / using English in class.",
+          why:"原卷依斜線分成三個計分段落：Now,／Nowadays, more and more senior high school English teachers ∥ have increased the percentage of ∥ English use／using English in class。① 現在越來越多高中英文老師 → Now,／Nowadays, more and more senior high school English teachers（more and more 後面接複數名詞；也可寫 an increasing number of senior high school English teachers，但要注意這個主詞雖然形式上是 number，動詞仍跟著複數走）。② 已經增加 → have increased（「已經」用現在完成式，主詞是複數所以用 have，不是 has）。③ 在課堂上使用英文的百分比 → the percentage of English use in class 或 the percentage of using English in class（percentage 前面的 the 不能漏，of 後面接名詞或動名詞皆可）。常見錯誤：percentage 寫成 percent（percent 必須與數字連用，如 50 percent）；in class 寫成 in the class（in class 是「上課時」，in the class 是「在那個班級裡」）；teachers 漏掉複數 s 導致主詞動詞不一致；把「增加」寫成 add（add 是「添加」，百分比要用 increase／raise）。",
+          notes:[{term:"本題出處", pos:"學測對照", gloss:"本題與 115 學測第參部分「一、中譯英」第 1 題完全相同（原卷照錄），連中文標點都一樣，所以出處就是學測中譯英本身。下一題（第 51 題）則對應學測中譯英第 2 題。兩題的主題（英文課堂教學）也正好與這份小考的使用情境互相呼應。"},{term:"more and more / an increasing number of", pos:"用法", gloss:"越來越多（more and more teachers／an increasing number of teachers／a growing number of teachers）。注意 an increasing number of + 複數名詞 + 複數動詞（An increasing number of students are…），這與 the number of + 複數名詞 + 單數動詞（The number of students is rising.）剛好相反，是作文最常見的主詞動詞一致陷阱。", ex:"An increasing number of schools are adopting bilingual materials.", exZh:"越來越多學校正在採用雙語教材。"},{term:"percentage / percent / proportion", pos:"辨析", gloss:"percentage 百分比（不與數字連用：the percentage of English use／a high percentage of students）／percent 百分之…（必須與數字連用：30 percent of the class）／proportion 比例（a large proportion of）／rate 比率（the unemployment rate）。常見錯誤：×the percent of students。", ex:"The percentage of students taking the exam rose by five percent.", exZh:"參加考試的學生百分比上升了百分之五。"},{term:"in class / in the class / after class", pos:"用法", gloss:"in class 在課堂上、上課時（speak English in class）／in the class 在那個班級裡（the tallest boy in the class）／after class 下課後／take a class 上一門課／attend class 出席上課。這一組「零冠詞的場所名詞」還有：at school 在求學／at the school 在學校建築物／go to bed 就寢／go to the bed 走向那張床。", ex:"We are only allowed to speak English in class.", exZh:"我們在課堂上只能說英文。"}]},
+
+        { n:51, kind:"中譯英（4%）",
+          stem:"他們將學生依英語能力分成不同組別，進行多樣的聽、說活動。",
+          answerText:"They divide students into different groups based on their English ability / proficiency and conduct various / diverse / a variety of listening and speaking activities.",
+          why:"原卷依斜線分成四個計分段落：They divide students into different groups ∥ based on their English ability／proficiency ∥ and conduct various／diverse／a variety of listening ∥ and speaking activities。① 將學生分成不同組別 → divide students into different groups（divide A into B 是固定搭配，into 不可寫成 to；也可用 group students into／separate students into）。② 依英語能力 → based on their English ability／proficiency（based on 根據，是過去分詞片語；也可寫 according to their English ability）。③④ 進行多樣的聽、說活動 → and conduct various／diverse／a variety of listening and speaking activities（conduct 進行、舉辦，也可用 carry out／hold／organize；注意 a variety of 後面要接複數名詞）。時態用現在式 divide／conduct，因為描述的是常態的做法。常見錯誤：寫成 divide students to different groups（介系詞錯）；base on 少了 -d（必須是 based on）；listening and speaking 寫成 listen and speaking（對等連接詞前後詞性不一致）；activities 漏掉複數。",
+          notes:[{term:"本題出處", pos:"學測對照", gloss:"本題與 115 學測第參部分「一、中譯英」第 2 題完全相同（原卷照錄）。這兩題合起來描述的正是「依程度分組、進行多樣聽說活動」的英語教學現場，與學測英文作文那一年的命題方向（生活化、貼近學生經驗）一致。"},{term:"divide A into B", pos:"v. + 搭配", gloss:"把 A 分成 B（divide students into different groups／be divided into four parts）。介系詞一定是 into，不是 to。同義：separate A into B／split A into B／group A into B／break sth down into。相關：divide A from B 把 A 與 B 分開（意思不同，要小心）。n. division 分割；部門。", ex:"The teacher divided the class into pairs for the role-play.", exZh:"老師把全班分成兩人一組做角色扮演。"},{term:"based on / according to", pos:"用法", gloss:"based on their English ability（根據他們的英語能力）：based on 是過去分詞片語，用來修飾前面的動作（＝which is based on）；寫作時務必加 -d（×base on）。according to 根據（消息來源或標準：according to the report）。注意 Based on… 放句首時，主詞必須是「被根據的那件事的對象」，否則會變成垂懸分詞。", ex:"Students are placed in groups based on a short diagnostic test.", exZh:"學生依一份簡短的診斷測驗結果分組。"},{term:"conduct / various / proficiency", pos:"用法", gloss:"v. conduct 進行、舉辦（conduct a survey／conduct activities；也指「指揮樂團」與「行為舉止」，n. conduct 品行）。adj. various 各式各樣的（various activities；n. variety；a variety of + 複數名詞）／diverse 多元的（n. diversity，本卷綜合測驗第 20 題考過 immigration diversity）。n. proficiency 精熟度、能力（English proficiency／a proficiency test；adj. proficient in sth）。", ex:"The department conducts a proficiency test at the start of each term.", exZh:"系上在每學期初舉行一次能力測驗。"}]}
+      ]
+    }]
+  }
+  ]
+};
+
+/* ==========================================================================
+   ②  以下為程式碼，一般情況不需要修改。
+   ========================================================================== */
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const wordOf = q => q.options ? q.options[q.answer] : (q.answerText || '');
+const allQ = [];
+EXAM.sections.forEach(s => s.groups.forEach(g => g.questions.forEach(q => { q.__sid = s.id; allQ.push(q); })));
+const findQ = (n, sid) => allQ.find(q => String(q.n) === String(n) && (sid == null || q.__sid === sid));
+
+document.getElementById('brand').textContent = EXAM.brand;
+document.getElementById('examTitle').textContent = EXAM.title;
+document.getElementById('examMeta').textContent = EXAM.meta;
+
+let noteCount = 0;
+allQ.forEach(q => noteCount += (q.notes || []).length);
+
+const nav = document.getElementById('nav');
+EXAM.sections.forEach(s => {
+  const a = document.createElement('a');
+  a.className = 'chip'; a.href = '#sec-' + s.id; a.textContent = s.label.replace(/^[一二三四五六]、/, m => m);
+  nav.appendChild(a);
+});
+const noteChip = document.createElement('a');
+noteChip.className = 'chip'; noteChip.href = '#side'; noteChip.textContent = '重點表 ' + noteCount;
+nav.appendChild(noteChip);
+const toggleAll = document.createElement('button');
+toggleAll.className = 'chip solid'; toggleAll.textContent = '全部展開';
+nav.appendChild(toggleAll);
+
+function renderPassage(g, i, sid) {
+  let html = esc(g.passage);
+  g.questions.forEach(q => {
+    if (!q.evidence) return;
+    const t = esc(q.evidence);
+    if (html.includes(t)) html = html.replace(t, `<span class="hl ev" data-ev="${q.n}">${t}</span>`);
+  });
+  html = html.replace(/__(\d+)__/g, (m, n) =>
+    `<button class="blank" data-blank="${n}" aria-label="第 ${n} 題空格">${n}</button>`);
+  const body = '<div class="passage">' +
+    html.split(/\n{2,}/).map(p => '<p>' + p.replace(/\n/g, ' ') + '</p>').join('') + '</div>';
+  if (!g.zh) return body;
+  const id = sid + '-' + i;
+  return body +
+    `<button class="zhbtn" data-zh="${id}">全文中譯</button>` +
+    `<div class="zhbox" id="zh-${id}">` +
+      g.zh.split(/\n{2,}/).map(p => '<p>' + esc(p).replace(/\n/g, ' ') + '</p>').join('') +
+    '</div>';
+}
+
+function renderQ(q) {
+  const parts = [];
+  if (q.options) {
+    const ks = Object.keys(q.options);
+    parts.push('<div class="opts">' + ks.map(k =>
+      `<div class="opt"><span class="opt-k">(${k})</span><span>${esc(q.options[k])}</span></div>`).join('') + '</div>');
+  }
+  const head = `<div class="q-tag"><span class="q-n">${String(q.n).padStart(2,'0')}</span><span class="q-kind">${esc(q.kind || '')}</span></div>` +
+    (q.prompt ? `<p class="prompt">${esc(q.prompt)}</p>` : '') +
+    (q.stem ? `<p class="stem">${esc(q.stem).replace(/\n/g,'<br>')}</p>` : '');
+
+  let ans = '';
+  if (q.answers) {
+    ans = '<ul class="fills">' + q.answers.map(a =>
+      `<li class="fill"><span class="fill-k">${esc(a.k)}</span><span class="fill-w hl" data-ansmulti>${esc(a.w)}</span><span class="fill-n">${esc(a.note || '')}</span></li>`).join('') + '</ul>';
+  } else {
+    const label = q.options ? `(${q.answer}) ${esc(wordOf(q))}` :
+      (q.answer ? `(${q.answer}) ${esc(q.answerText)}` : esc(q.answerText));
+    ans = `<p class="ans"><span class="ans-k">答案</span><span class="ans-v hl" data-ans="${q.n}">${label}</span></p>`;
+  }
+
+  let expl = '';
+  if (q.explain) {
+    expl = '<ul class="lines">' + Object.keys(q.options).map(k => {
+      const right = q.multi ? q.multi.includes(k) : k === q.answer;
+      return `<li class="line ${right ? 'right' : 'wrong'}"><span class="line-k">(${k})</span><span>${esc(q.explain[k] || '')}</span></li>`;
+    }).join('') + '</ul>';
+  }
+  const why = q.why ? `<p class="why">${esc(q.why)}</p>` : '';
+  const sample = q.sample ? `<div class="sample"><p class="note-h">參考範文</p>` +
+    q.sample.split(/\n{2,}/).map(p => `<p>${esc(p).replace(/\n/g,' ')}</p>`).join('') + '</div>' : '';
+  const evid = q.evidence ? `<p class="evid"><span>文中依據</span>${esc(q.evidence)}</p>` : '';
+  const notes = (q.notes || []).length ? `<div class="note"><p class="note-h">重點整理</p>` +
+    q.notes.map(nt => `<p class="note-i"><span class="term">${esc(nt.term)}</span><span class="pos">${esc(nt.pos || '')}</span><span class="gloss">${esc(nt.gloss || '')}</span>` +
+      (nt.ex ? `<span class="ex">${esc(nt.ex)}<i>${esc(nt.exZh || '')}</i></span>` : '') + '</p>').join('') + '</div>' : '';
+
+  return `<article class="q" id="q-${q.__sid}-${q.n}" data-n="${q.n}" data-sid="${q.__sid}">
+    <div class="q-top">${head}${parts.join('')}
+      <button class="reveal" aria-expanded="false" aria-controls="body-${q.n}">看詳解</button>
+    </div>
+    <div class="body" id="body-${q.n}">
+      ${ans}${q.translation ? `<p class="zh">${esc(q.translation)}</p>` : ''}${expl}${why}${evid}${sample}${notes}
+    </div>
+  </article>`;
+}
+
+document.getElementById('main').innerHTML = EXAM.sections.map((s, i) => `
+  <section class="sec" id="sec-${s.id}">
+    <div class="sec-head">
+      <span class="sec-num">${String(i+1).padStart(2,'0')}</span>
+      <h2 class="sec-label">${esc(s.label)}</h2>
+      <span class="sec-score">${esc(s.score || '')}</span>
+    </div>
+    ${s.instruction ? `<p class="sec-inst">${esc(s.instruction)}</p>` : ''}
+    ${s.bank ? `<div class="bank${s.bankWide ? ' wide' : ''}">${Object.keys(s.bank).map(k =>
+      `<div class="bank-i" data-bank="${k}"><span>(${k})</span>${esc(s.bank[k])}</div>`).join('')}</div>` : ''}
+    ${s.groups.map((g, gi) => (g.passage ? renderPassage(g, gi, s.id) : '') + g.questions.map(renderQ).join('')).join('')}
+  </section>`).join('');
+
+const items = [];
+allQ.forEach(q => (q.notes || []).forEach(nt => items.push({ ...nt, n: q.n, sid: q.__sid })));
+document.getElementById('side').innerHTML = `
+  <p class="side-h">Notes</p>
+  <p class="side-t">本卷重點 ${items.length} 則</p>
+  <ul class="card-list">${items.map(nt => `
+    <li class="card-item"><a href="#q-${nt.sid}-${nt.n}">
+      <span class="jump">第 ${nt.n} 題</span>
+      <span class="term">${esc(nt.term)}</span><span class="pos">${esc(nt.pos || '')}</span>
+      <div class="gloss">${esc(nt.gloss || '')}</div>
+    </a></li>`).join('')}</ul>
+  <p class="side-note">點任一則可跳到出處題目。用瀏覽器列印（Ctrl／⌘ + P）會自動展開全部詳解與中譯，可直接印成講義。</p>`;
+
+document.getElementById('foot').textContent = `共 ${allQ.length} 題 · ${EXAM.footer}`;
+
+function setOpen(card, open) {
+  card.classList.toggle('open', open);
+  const btn = card.querySelector('.reveal');
+  btn.setAttribute('aria-expanded', open);
+  btn.firstChild.nodeValue = open ? '收合詳解' : '看詳解';
+  const n = card.dataset.n;
+  const sec = card.closest('.sec') || document;
+  card.querySelectorAll('.hl').forEach(h => h.classList.toggle('on', open));
+  const ev = sec.querySelector(`[data-ev="${n}"]`);
+  if (ev) ev.classList.toggle('on', open);
+  const q = findQ(n, card.dataset.sid);
+  if (q && q.answer && q.answerText) {
+    const bi = sec.querySelector(`[data-bank="${q.answer}"]`);
+    if (bi) bi.classList.toggle('used', open);
+  }
+  const bl = sec.querySelector(`[data-blank="${n}"]`);
+  if (bl) {
+    if (open) {
+      bl.classList.add('filled');
+      bl.innerHTML = `<sup>${n}</sup><span class="hl">${esc(wordOf(q))}</span>`;
+      requestAnimationFrame(() => bl.querySelector('.hl').classList.add('on'));
+    } else {
+      bl.classList.remove('filled');
+      bl.textContent = n;
+    }
+  }
+}
+document.addEventListener('click', e => {
+  const rv = e.target.closest('.reveal');
+  if (rv) { const c = rv.closest('.q'); setOpen(c, !c.classList.contains('open')); return; }
+  const zb = e.target.closest('.zhbtn');
+  if (zb) { zb.classList.toggle('on'); document.getElementById('zh-' + zb.dataset.zh).classList.toggle('on'); return; }
+  const bl = e.target.closest('.blank');
+  if (bl) {
+    const n = bl.dataset.blank;
+    const sec = bl.closest('.sec');
+    const c = (sec && sec.querySelector('.q[data-n="' + n + '"]'))
+           || document.querySelector('.q[data-n="' + n + '"]');
+    if (!c) return;
+    if (!c.classList.contains('open')) setOpen(c, true);
+    c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+});
+toggleAll.addEventListener('click', () => {
+  const open = toggleAll.textContent === '全部展開';
+  document.querySelectorAll('.q').forEach(c => setOpen(c, open));
+  toggleAll.textContent = open ? '全部收合' : '全部展開';
+});
+window.addEventListener('beforeprint', () => {
+  document.querySelectorAll('.q').forEach(c => setOpen(c, true));
+  document.querySelectorAll('.zhbox').forEach(b => b.classList.add('on'));
+  toggleAll.textContent = '全部收合';
+});
+</script>
+</body>
+</html>
